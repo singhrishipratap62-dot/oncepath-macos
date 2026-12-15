@@ -6,11 +6,11 @@ Edges point from prerequisite to dependent. [CSV](edges.csv) contains every edge
 
 **MVP** at midpoint engineering times, 27.8 agent hours excluding human checks, waits and rework.
 
-A01 → A04 → A06 → A09 → G01 → B03 → B06 → B09 → B08 → B10 → B11 → G02 → C09 → C10 → C11 → C12 → C13 → G03 → D01 → D07 → D09 → D10 → G04 → F05 → F07 → F08 → F11 → F12 → F13 → G05 → V01 → V06 → V07 → V08 → V09 → V10 → V11 → V13 → G06
+A01 → A04 → A06 → A09 → G01 → B03 → B06 → B09 → B08 → B10 → B11 → G02 → C09 → C10 → C11 → C12 → C13 → G03 → D01 → D07 → D09 → D10 → G04 → F05 → F07 → F08 → F11 → F12 → F13 → G05 → V02 → V06 → V07 → V08 → V09 → V10 → V11 → V13 → G06
 
 **Entire exploratory graph** at midpoint engineering times, 35.4 agent hours excluding human checks, waits and rework.
 
-A01 → A04 → A06 → A09 → G01 → B03 → B06 → B09 → B08 → B10 → B11 → G02 → C09 → C10 → C11 → C12 → C13 → G03 → D01 → D07 → D09 → D10 → G04 → F05 → F07 → F08 → F11 → F12 → F13 → G05 → V01 → V06 → V07 → V08 → V09 → V10 → V11 → V13 → G06 → Q02 → Q04 → Q06 → Q07 → Q08 → Q09 → Q10 → Q11 → Q14 → Q15 → Q16
+A01 → A04 → A06 → A09 → G01 → B03 → B06 → B09 → B08 → B10 → B11 → G02 → C09 → C10 → C11 → C12 → C13 → G03 → D01 → D07 → D09 → D10 → G04 → F05 → F07 → F08 → F11 → F12 → F13 → G05 → V02 → V06 → V07 → V08 → V09 → V10 → V11 → V13 → G06 → Q02 → Q04 → Q06 → Q07 → Q08 → Q09 → Q10 → Q11 → Q14 → Q15 → Q16
 
 These are representative longest chains. Ties can create additional critical branches. Qualifying hardware, serial UI tests, human review and provider approvals can dominate elapsed time.
 
@@ -18,8 +18,8 @@ These are representative longest chains. Ties can create additional critical bra
 
 | ID | Wave | Requires | Unlocks | Additional gate |
 |---|---:|---|---|---|
-| A01 | 1 | — | A04, A05 | — |
-| A02 | 1 | — | G01 | — |
+| A01 | 1 | — | A04, A05, A10 | — |
+| A02 | 1 | — | A10, G01 | — |
 | A03 | 1 | — | G01 | — |
 | A04 | 2 | A01 | A06 | — |
 | A05 | 2 | A01 | A07, A08 | — |
@@ -27,7 +27,8 @@ These are representative longest chains. Ties can create additional critical bra
 | A07 | 3 | A05 | G01 | Founder-operated disposable Mac and one-window chooser |
 | A08 | 3 | A05 | G01 | Eligible Mac with existing local assets and authorized offline test |
 | A09 | 4 | A06 | G01 | — |
-| G01 | 5 | A02, A03, A07, A08, A09 | B01, B02, B03, B04 | Founder reviews unsupported OS, picker or model findings |
+| A10 | 2 | A01, A02 | G01, V06 | — |
+| G01 | 5 | A02, A03, A07, A08, A09, A10 | B01, B02, B03, B04 | Founder reviews unsupported OS, picker or model findings |
 | B01 | 6 | G01 | B07 | — |
 | B02 | 6 | G01 | B07 | — |
 | B03 | 6 | G01 | B06, B08 | — |
@@ -81,14 +82,13 @@ These are representative longest chains. Ties can create additional critical bra
 | F11 | 27 | F06, F08 | F12 | — |
 | F12 | 28 | F09, F10, F11 | F13 | — |
 | F13 | 29 | F12 | G05 | Disposable local keychain and approved rebuild |
-| G05 | 30 | F13 | V01, V02, V03, V04, V05, V12 | Founder reviews private candidate and hardware matrix |
-| V01 | 31 | G05 | V06 | — |
+| G05 | 30 | F13 | V02, V03, V04, V05, V12 | Founder reviews private candidate and hardware matrix |
 | V02 | 31 | G05 | V06 | — |
 | V03 | 31 | G05 | V06 | — |
-| V04 | 31 | G05 | V13 | — |
-| V05 | 31 | G05 | V13 | — |
-| V06 | 32 | V01, V02, V03 | V07 | — |
-| V07 | 33 | V06 | V08 | Founder supplies eligible isolated reference Mac and reviews each write |
+| V04 | 31 | G05 | V07, V13 | — |
+| V05 | 31 | G05 | V07, V13 | — |
+| V06 | 32 | A10, V02, V03 | V07 | — |
+| V07 | 33 | V04, V05, V06 | V08 | Founder supplies eligible isolated reference Mac and reviews each write |
 | V08 | 34 | V07 | V09 | Borrowed consenting boundary Mac or founder-approved supported matrix |
 | V09 | 35 | V08 | V10 | Founder measures clean release builds on approved hardware |
 | V10 | 36 | V09 | V11 | Consenting local operator and available baseline apps |

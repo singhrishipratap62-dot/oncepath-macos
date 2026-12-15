@@ -25,12 +25,13 @@
       "Tests/CoreTests/Smoke.swift",
       "Tests/MacPortsTests/Smoke.swift",
       "Tests/OncepathTests/Smoke.swift",
+      "Tests/Support/Placeholder.swift",
       "project-state/tasks/A01.md"
     ],
     "inputs": [
       "Planning baseline"
     ],
-    "change": "Add macOS 26 Swift 6.3 Core, MacPorts, Oncepath and their Swift Testing targets with minimal compiling placeholders and no external packages. Own only matching placeholder files in addition to manifest",
+    "change": "Add macOS 26 Swift 6.3 Core, MacPorts, Oncepath and their Swift Testing targets plus a shared TestSupport target at Tests/Support available to all tests and excluded from product builds with minimal compiling placeholders and no external packages. Own only matching placeholder files in addition to manifest",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
       "Package.swift",
@@ -40,6 +41,7 @@
       "Tests/CoreTests/Smoke.swift",
       "Tests/MacPortsTests/Smoke.swift",
       "Tests/OncepathTests/Smoke.swift",
+      "Tests/Support/Placeholder.swift",
       "project-state/tasks/A01.md"
     ],
     "acceptance": [
@@ -78,7 +80,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A01 • Declare the SwiftPM target graph (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a01-declare-the-swiftpm-target-graph from verified main. Only edit Package.swift, Sources/Core/Placeholder.swift, Sources/MacPorts/Placeholder.swift, Sources/Oncepath/main.swift, Tests/CoreTests/Smoke.swift, Tests/MacPortsTests/Smoke.swift, Tests/OncepathTests/Smoke.swift, project-state/tasks/A01.md. Deliver Add macOS 26 Swift 6.3 Core, MacPorts, Oncepath and their Swift Testing targets with minimal compiling placeholders and no external packages. Own only matching placeholder files in addition to manifest. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Clean swift build and wrapper test discover all targets. Check Core has no platform dependencies. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A01 Declare the SwiftPM target graph”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A01 • Declare the SwiftPM target graph (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a01-declare-the-swiftpm-target-graph from verified main. Only edit Package.swift, Sources/Core/Placeholder.swift, Sources/MacPorts/Placeholder.swift, Sources/Oncepath/main.swift, Tests/CoreTests/Smoke.swift, Tests/MacPortsTests/Smoke.swift, Tests/OncepathTests/Smoke.swift, Tests/Support/Placeholder.swift, project-state/tasks/A01.md. Deliver Add macOS 26 Swift 6.3 Core, MacPorts, Oncepath and their Swift Testing targets plus a shared TestSupport target at Tests/Support available to all tests and excluded from product builds with minimal compiling placeholders and no external packages. Own only matching placeholder files in addition to manifest. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Clean swift build and wrapper test discover all targets. Check Core has no platform dependencies. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A01 Declare the SwiftPM target graph”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -106,7 +108,7 @@
     "parallel_eligible": true,
     "owned": [
       "benchmarks/validate.py",
-      "tests/test_a02.py",
+      "Tests/test_a02.py",
       "project-state/tasks/A02.md"
     ],
     "inputs": [
@@ -116,7 +118,7 @@
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
       "benchmarks/validate.py",
-      "tests/test_a02.py",
+      "Tests/test_a02.py",
       "project-state/tasks/A02.md"
     ],
     "acceptance": [
@@ -124,7 +126,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and python3 -m unittest discover -s tests -p test_a02.py and python3 benchmarks/validate.py",
+      "make check and python3 -m unittest discover -s Tests -p test_a02.py and python3 benchmarks/validate.py",
       "Accept B01–B10 and F01–F10 and reject tests for duplicate IDs, bad source keys and invalid surface"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -156,7 +158,7 @@
       "docs/development/recovery.md",
       "benchmarks/cases.json"
     ],
-    "prompt": "Oncepath A02 • Validate synthetic case definitions (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md, benchmarks/cases.json. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a02-validate-synthetic-case-definitions from verified main. Only edit benchmarks/validate.py, tests/test_a02.py, project-state/tasks/A02.md. Deliver Check benchmark manifest schema, unique source rows, fixture substitutions, known section values and valid surfaces with the standard library. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s tests -p test_a02.py and python3 benchmarks/validate.py. Required proof — Accept B01–B10 and F01–F10 and reject tests for duplicate IDs, bad source keys and invalid surface. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A02 Validate synthetic case definitions”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A02 • Validate synthetic case definitions (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md, benchmarks/cases.json. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a02-validate-synthetic-case-definitions from verified main. Only edit benchmarks/validate.py, Tests/test_a02.py, project-state/tasks/A02.md. Deliver Check benchmark manifest schema, unique source rows, fixture substitutions, known section values and valid surfaces with the standard library. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s Tests -p test_a02.py and python3 benchmarks/validate.py. Required proof — Accept B01–B10 and F01–F10 and reject tests for duplicate IDs, bad source keys and invalid surface. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A02 Validate synthetic case definitions”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -183,7 +185,7 @@
     "dependencies": [],
     "parallel_eligible": true,
     "owned": [
-      "tests/contracts/authority.json",
+      "Tests/contracts/authority.json",
       "project-state/tasks/A03.md"
     ],
     "inputs": [
@@ -192,7 +194,7 @@
     "change": "Map threat test IDs to input state, command, allowed outcome and forbidden effects. Include stale approval, lock, wrong project, reentry and Teach",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
-      "tests/contracts/authority.json",
+      "Tests/contracts/authority.json",
       "project-state/tasks/A03.md"
     ],
     "acceptance": [
@@ -231,7 +233,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A03 • Freeze the denial matrix (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a03-freeze-the-denial-matrix from verified main. Only edit tests/contracts/authority.json, project-state/tasks/A03.md. Deliver Map threat test IDs to input state, command, allowed outcome and forbidden effects. Include stale approval, lock, wrong project, reentry and Teach. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check. Required proof — Parse the fixture and verify every threat test has a negative expectation and a named later test surface. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A03 Freeze the denial matrix”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A03 • Freeze the denial matrix (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors -. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect the clean planning baseline and predecessor handoffs. Use branch task/a03-freeze-the-denial-matrix from verified main. Only edit Tests/contracts/authority.json, project-state/tasks/A03.md. Deliver Map threat test IDs to input state, command, allowed outcome and forbidden effects. Include stale approval, lock, wrong project, reentry and Teach. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check. Required proof — Parse the fixture and verify every threat test has a negative expectation and a named later test surface. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A03 Freeze the denial matrix”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -342,7 +344,7 @@
       "scripts/bundle.sh",
       "apps/Oncepath/Info.plist",
       "Makefile",
-      "tests/cases/A05.md",
+      "Tests/cases/A05.md",
       "project-state/tasks/A05.md"
     ],
     "inputs": [
@@ -354,7 +356,7 @@
       "scripts/bundle.sh",
       "apps/Oncepath/Info.plist",
       "Makefile",
-      "tests/cases/A05.md",
+      "Tests/cases/A05.md",
       "project-state/tasks/A05.md"
     ],
     "acceptance": [
@@ -393,7 +395,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A05 • Assemble a stable local app bundle (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A01. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect Package.swift and predecessor handoffs. Use branch task/a05-assemble-a-stable-local-app-bundle from verified main. Only edit scripts/bundle.sh, apps/Oncepath/Info.plist, Makefile, tests/cases/A05.md, project-state/tasks/A05.md. Deliver Copy the release executable and owned apps/Oncepath/Info.plist with stable provisional identifier, minimum OS and accurate screen purpose. Sign locally ad hoc. Add make app and make test to Makefile. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — From a clean checkout create build/Oncepath.app, verify plist, architecture and strict signature. No distribution or disabled platform checks. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A05 Assemble a stable local app bundle”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A05 • Assemble a stable local app bundle (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A01. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect Package.swift and predecessor handoffs. Use branch task/a05-assemble-a-stable-local-app-bundle from verified main. Only edit scripts/bundle.sh, apps/Oncepath/Info.plist, Makefile, Tests/cases/A05.md, project-state/tasks/A05.md. Deliver Copy the release executable and owned apps/Oncepath/Info.plist with stable provisional identifier, minimum OS and accurate screen purpose. Sign locally ad hoc. Add make app and make test to Makefile. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — From a clean checkout create build/Oncepath.app, verify plist, architecture and strict signature. No distribution or disabled platform checks. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A05 Assemble a stable local app bundle”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -429,7 +431,7 @@
     "inputs": [
       "Sources/Core/Domain.swift"
     ],
-    "change": "Declare Sendable ports and DTOs from contracts, typed errors and clock injection. Keep platform handles and ticket creation private",
+    "change": "Declare Sendable ports and DTOs from contracts including Command, Event, Projection, Draft, RecipeV1, ticket and distinct grouping policy versus resolved grouping, typed errors and clock injection. Keep platform handles and ticket creation private",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
       "Sources/Core/Ports.swift",
@@ -472,7 +474,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A06 • Freeze protocol signatures (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors A04. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect Sources/Core/Domain.swift and predecessor handoffs. Use branch task/a06-freeze-protocol-signatures from verified main. Only edit Sources/Core/Ports.swift, Tests/CoreTests/A06Tests.swift, project-state/tasks/A06.md. Deliver Declare Sendable ports and DTOs from contracts, typed errors and clock injection. Keep platform handles and ticket creation private. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Compile with strict concurrency. Minimal fake implementations satisfy ports. Core cannot import AppKit or Vision. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A06 Freeze protocol signatures”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A06 • Freeze protocol signatures (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors A04. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect Sources/Core/Domain.swift and predecessor handoffs. Use branch task/a06-freeze-protocol-signatures from verified main. Only edit Sources/Core/Ports.swift, Tests/CoreTests/A06Tests.swift, project-state/tasks/A06.md. Deliver Declare Sendable ports and DTOs from contracts including Command, Event, Projection, Draft, RecipeV1, ticket and distinct grouping policy versus resolved grouping, typed errors and clock injection. Keep platform handles and ticket creation private. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Compile with strict concurrency. Minimal fake implementations satisfy ports. Core cannot import AppKit or Vision. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A06 Freeze protocol signatures”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -501,18 +503,20 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/spikes/PickerProbe.swift",
-      "tests/cases/A07.md",
+      "Tests/spikes/PickerProbe.swift",
+      "scripts/probe-picker.sh",
+      "Tests/cases/A07.md",
       "project-state/tasks/A07.md"
     ],
     "inputs": [
       "scripts/bundle.sh"
     ],
-    "change": "Use an isolated local probe with the documented picker, single-window filter and signed owner check on empty synthetic TextEdit and Preview. Record only yes or no outcomes and OS build",
+    "change": "Use a locally signed disposable app bundle with the intended identifier via scripts/probe-picker.sh for an isolated local probe with the documented picker, single-window filter and signed owner check on empty synthetic TextEdit and Preview. Record only yes or no outcomes and OS build",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
-      "tests/spikes/PickerProbe.swift",
-      "tests/cases/A07.md",
+      "Tests/spikes/PickerProbe.swift",
+      "scripts/probe-picker.sh",
+      "Tests/cases/A07.md",
       "project-state/tasks/A07.md"
     ],
     "acceptance": [
@@ -520,7 +524,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app",
+      "make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app and sh scripts/probe-picker.sh in the isolated test session",
       "Confirm exactly one still with no other surface, no file retention and clean cancel. Mark blocked on missing scope evidence or broad permission requirement"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -551,7 +555,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A07 • Validate one-window identity feasibility (P0, MVP, Tier 1). Work only after MVP build authorization plus founder-operated disposable Mac and one-window chooser. Check your assignment and completed predecessors A05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect scripts/bundle.sh and predecessor handoffs. Use branch task/a07-validate-one-window-identity-feasibility from verified main. Only edit tests/spikes/PickerProbe.swift, tests/cases/A07.md, project-state/tasks/A07.md. Deliver Use an isolated local probe with the documented picker, single-window filter and signed owner check on empty synthetic TextEdit and Preview. Record only yes or no outcomes and OS build. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — Confirm exactly one still with no other surface, no file retention and clean cancel. Mark blocked on missing scope evidence or broad permission requirement. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A07 Validate one-window identity feasibility”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A07 • Validate one-window identity feasibility (P0, MVP, Tier 1). Work only after MVP build authorization plus founder-operated disposable Mac and one-window chooser. Check your assignment and completed predecessors A05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect scripts/bundle.sh and predecessor handoffs. Use branch task/a07-validate-one-window-identity-feasibility from verified main. Only edit Tests/spikes/PickerProbe.swift, scripts/probe-picker.sh, Tests/cases/A07.md, project-state/tasks/A07.md. Deliver Use a locally signed disposable app bundle with the intended identifier via scripts/probe-picker.sh for an isolated local probe with the documented picker, single-window filter and signed owner check on empty synthetic TextEdit and Preview. Record only yes or no outcomes and OS build. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app and sh scripts/probe-picker.sh in the isolated test session. Required proof — Confirm exactly one still with no other surface, no file retention and clean cancel. Mark blocked on missing scope evidence or broad permission requirement. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A07 Validate one-window identity feasibility”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder-operated disposable Mac and one-window chooser",
     "external": "Founder-operated disposable Mac and one-window chooser",
@@ -580,8 +584,8 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/spikes/ModelProbe.swift",
-      "tests/cases/A08.md",
+      "Tests/spikes/ModelProbe.swift",
+      "Tests/cases/A08.md",
       "project-state/tasks/A08.md"
     ],
     "inputs": [
@@ -590,8 +594,8 @@
     "change": "Probe default model availability and one bounded ordered intent on a synthetic request offline. Record OS, availability and duration only",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
-      "tests/spikes/ModelProbe.swift",
-      "tests/cases/A08.md",
+      "Tests/spikes/ModelProbe.swift",
+      "Tests/cases/A08.md",
       "project-state/tasks/A08.md"
     ],
     "acceptance": [
@@ -599,7 +603,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app",
+      "make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app and swift Tests/spikes/ModelProbe.swift",
       "Distinguish supported generation, missing assets and refused request. No cloud. Flag unverified AI path for decision"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -630,7 +634,7 @@
       "docs/research/platform.md",
       "docs/development/recovery.md"
     ],
-    "prompt": "Oncepath A08 • Check on-device model readiness (P0, MVP, Tier 1). Work only after MVP build authorization plus eligible Mac with existing local assets and authorized offline test. Check your assignment and completed predecessors A05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect scripts/bundle.sh and predecessor handoffs. Use branch task/a08-check-on-device-model-readiness from verified main. Only edit tests/spikes/ModelProbe.swift, tests/cases/A08.md, project-state/tasks/A08.md. Deliver Probe default model availability and one bounded ordered intent on a synthetic request offline. Record OS, availability and duration only. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — Distinguish supported generation, missing assets and refused request. No cloud. Flag unverified AI path for decision. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A08 Check on-device model readiness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A08 • Check on-device model readiness (P0, MVP, Tier 1). Work only after MVP build authorization plus eligible Mac with existing local assets and authorized offline test. Check your assignment and completed predecessors A05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md. Inspect scripts/bundle.sh and predecessor handoffs. Use branch task/a08-check-on-device-model-readiness from verified main. Only edit Tests/spikes/ModelProbe.swift, Tests/cases/A08.md, project-state/tasks/A08.md. Deliver Probe default model availability and one bounded ordered intent on a synthetic request offline. Record OS, availability and duration only. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app and swift Tests/spikes/ModelProbe.swift. Required proof — Distinguish supported generation, missing assets and refused request. No cloud. Flag unverified AI path for decision. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/A08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A08 Check on-device model readiness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus eligible Mac with existing local assets and authorized offline test",
     "external": "Eligible Mac with existing local assets and authorized offline test",
@@ -659,8 +663,9 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/support/Fakes.swift",
-      "tests/cases/A09.md",
+      "Tests/Support/Fakes.swift",
+      "Tests/CoreTests/FakeTests.swift",
+      "Tests/cases/A09.md",
       "project-state/tasks/A09.md"
     ],
     "inputs": [
@@ -669,8 +674,9 @@
     "change": "Supply memory-only evidence, manual clock, planned outcomes, suspended completions and recorded dispatches to the test targets",
     "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
     "outputs": [
-      "tests/support/Fakes.swift",
-      "tests/cases/A09.md",
+      "Tests/Support/Fakes.swift",
+      "Tests/CoreTests/FakeTests.swift",
+      "Tests/cases/A09.md",
       "project-state/tasks/A09.md"
     ],
     "acceptance": [
@@ -710,13 +716,95 @@
       "docs/development/recovery.md",
       "benchmarks/cases.json"
     ],
-    "prompt": "Oncepath A09 • Build deterministic port doubles (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A06. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md, benchmarks/cases.json. Inspect Sources/Core/Ports.swift and predecessor handoffs. Use branch task/a09-build-deterministic-port-doubles from verified main. Only edit tests/support/Fakes.swift, tests/cases/A09.md, project-state/tasks/A09.md. Deliver Supply memory-only evidence, manual clock, planned outcomes, suspended completions and recorded dispatches to the test targets. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Advance time and release two callbacks out of order deterministically. Confirm zero OS effects. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A09 Build deterministic port doubles”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath A09 • Build deterministic port doubles (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A06. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md, benchmarks/cases.json. Inspect Sources/Core/Ports.swift and predecessor handoffs. Use branch task/a09-build-deterministic-port-doubles from verified main. Only edit Tests/Support/Fakes.swift, Tests/CoreTests/FakeTests.swift, Tests/cases/A09.md, project-state/tasks/A09.md. Deliver Supply memory-only evidence, manual clock, planned outcomes, suspended completions and recorded dispatches to the test targets. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Advance time and release two callbacks out of order deterministically. Confirm zero OS effects. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A09 Build deterministic port doubles”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/A09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
     "stage": 1,
     "handoff": "project-state/tasks/A09.md",
     "earliest_wave": 4
+  },
+  {
+    "id": "A10",
+    "title": "Generate synthetic images",
+    "component": "Build and feasibility",
+    "requirements": [
+      "R01",
+      "R14"
+    ],
+    "priority": "P0",
+    "scope": "MVP",
+    "tier": 2,
+    "models": [
+      "GPT-6.2 Sol",
+      "Claude Sonnet 5.5",
+      "Gemini 4 Hydrogen"
+    ],
+    "dependencies": [
+      "A01",
+      "A02"
+    ],
+    "parallel_eligible": true,
+    "owned": [
+      "benchmarks/render.swift",
+      "Tests/cases/A10.md",
+      "project-state/tasks/A10.md"
+    ],
+    "inputs": [
+      "Package.swift",
+      "benchmarks/validate.py"
+    ],
+    "change": "Render the manifest sources and variants locally with prescribed geometry and fresh substitutions. Store fixtures only under ignored results",
+    "constraints": "Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git.",
+    "outputs": [
+      "benchmarks/render.swift",
+      "Tests/cases/A10.md",
+      "project-state/tasks/A10.md"
+    ],
+    "acceptance": [
+      "Verify reproducible dimensions, source order and expected changed tokens. No real data",
+      "Required checks pass and checkpoint is verified on private origin."
+    ],
+    "tests": [
+      "make check and swift build and scripts/swift-test.sh and swift benchmarks/render.swift benchmarks/cases.json results/fixtures",
+      "Verify reproducible dimensions, source order and expected changed tokens. No real data"
+    ],
+    "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
+    "complexity": "M",
+    "tokens": [
+      4000,
+      11000
+    ],
+    "minutes": [
+      25,
+      45
+    ],
+    "human_minutes": [
+      4,
+      10
+    ],
+    "escalation": "Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs.",
+    "branch": "task/a10-generate-synthetic-images",
+    "commit": "A10 Generate synthetic images",
+    "read": [
+      "AGENTS.md",
+      "project-state/STATUS.md",
+      "project-state/CURRENT_SPRINT.md",
+      "project-state/HANDOFF.md",
+      "docs/product/PRD.md",
+      "docs/architecture/contracts.md",
+      "docs/security/threat-model.md",
+      "docs/research/platform.md",
+      "docs/development/recovery.md",
+      "benchmarks/cases.json"
+    ],
+    "prompt": "Oncepath A10 • Generate synthetic images (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A01,A02. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/research/platform.md, docs/development/recovery.md, benchmarks/cases.json. Inspect Package.swift, benchmarks/validate.py and predecessor handoffs. Use branch task/a10-generate-synthetic-images from verified main. Only edit benchmarks/render.swift, Tests/cases/A10.md, project-state/tasks/A10.md. Deliver Render the manifest sources and variants locally with prescribed geometry and fresh substitutions. Store fixtures only under ignored results. Use only synthetic fixtures. No network, standing grants or third-party runtime dependencies. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and swift benchmarks/render.swift benchmarks/cases.json results/fixtures. Required proof — Verify reproducible dimensions, source order and expected changed tokens. No real data. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/A10.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “A10 Generate synthetic images”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "state_update": "Write project-state/tasks/A10.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
+    "gate": "MVP build authorization",
+    "external": null,
+    "stage": 1,
+    "handoff": "project-state/tasks/A10.md",
+    "earliest_wave": 2
   },
   {
     "id": "G01",
@@ -738,7 +826,8 @@
       "A03",
       "A07",
       "A08",
-      "A09"
+      "A09",
+      "A10"
     ],
     "parallel_eligible": false,
     "owned": [
@@ -747,10 +836,11 @@
     ],
     "inputs": [
       "benchmarks/validate.py",
-      "tests/contracts/authority.json",
-      "tests/spikes/PickerProbe.swift",
-      "tests/spikes/ModelProbe.swift",
-      "tests/support/Fakes.swift"
+      "Tests/contracts/authority.json",
+      "Tests/spikes/PickerProbe.swift",
+      "Tests/spikes/ModelProbe.swift",
+      "Tests/Support/Fakes.swift",
+      "benchmarks/render.swift"
     ],
     "change": "Review the package graph, real probe outcomes, denial fixtures and typed contracts. Freeze version one boundaries or document a decision blocker",
     "constraints": "Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git.",
@@ -795,7 +885,7 @@
       "docs/decisions/README.md",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath G01 • Review platform feasibility and interfaces (P0, MVP, Tier 1). Work only after MVP build authorization plus founder reviews unsupported OS, picker or model findings. Check your assignment and completed predecessors A02,A03,A07,A08,A09. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, docs/architecture/system.md. Inspect benchmarks/validate.py, tests/contracts/authority.json, tests/spikes/PickerProbe.swift, tests/spikes/ModelProbe.swift, tests/support/Fakes.swift and predecessor handoffs. Use branch task/g01-review-platform-feasibility-and-interfaces from verified main. Only edit docs/development/evidence/G01.md, project-state/tasks/G01.md. Deliver Review the package graph, real probe outcomes, denial fixtures and typed contracts. Freeze version one boundaries or document a decision blocker. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Fresh build, smoke and fake tests pass. A failed live probe cannot become a pass by silently changing scope. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G01 Review platform feasibility and interfaces”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath G01 • Review platform feasibility and interfaces (P0, MVP, Tier 1). Work only after MVP build authorization plus founder reviews unsupported OS, picker or model findings. Check your assignment and completed predecessors A02,A03,A07,A08,A09,A10. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, docs/architecture/system.md. Inspect benchmarks/validate.py, Tests/contracts/authority.json, Tests/spikes/PickerProbe.swift, Tests/spikes/ModelProbe.swift, Tests/Support/Fakes.swift, benchmarks/render.swift and predecessor handoffs. Use branch task/g01-review-platform-feasibility-and-interfaces from verified main. Only edit docs/development/evidence/G01.md, project-state/tasks/G01.md. Deliver Review the package graph, real probe outcomes, denial fixtures and typed contracts. Freeze version one boundaries or document a decision blocker. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Fresh build, smoke and fake tests pass. A failed live probe cannot become a pass by silently changing scope. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G01 Review platform feasibility and interfaces”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/G01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder reviews unsupported OS, picker or model findings",
     "external": "Founder reviews unsupported OS, picker or model findings",
@@ -1322,7 +1412,7 @@
       "Sources/Core/Policy.swift",
       "Sources/Core/Fence.swift"
     ],
-    "change": "Freeze digest, count, revised evidence, generation, project, target, effect and recipe version. Require a native command and 30-second monotonic validity",
+    "change": "Generate the random target before preview. Bind distinct single-use staging and publishing grants to one approval. Freeze digest, count, revised evidence, generation, project, target, effect and recipe version. Require a native command and 30-second monotonic validity",
     "constraints": "Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git.",
     "outputs": [
       "Sources/Core/Approval.swift",
@@ -1364,7 +1454,7 @@
       "docs/security/threat-model.md",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath B07 • Bind approval to reviewed bytes (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors B01,B02. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/system.md. Inspect Sources/Core/Policy.swift, Sources/Core/Fence.swift and predecessor handoffs. Use branch task/b07-bind-approval-to-reviewed-bytes from verified main. Only edit Sources/Core/Approval.swift, Tests/CoreTests/B07Tests.swift, project-state/tasks/B07.md. Deliver Freeze digest, count, revised evidence, generation, project, target, effect and recipe version. Require a native command and 30-second monotonic validity. Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — F07 plus double-click, lock, replay, stale revision, expired time and new project all fail closed. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/B07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “B07 Bind approval to reviewed bytes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath B07 • Bind approval to reviewed bytes (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors B01,B02. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/system.md. Inspect Sources/Core/Policy.swift, Sources/Core/Fence.swift and predecessor handoffs. Use branch task/b07-bind-approval-to-reviewed-bytes from verified main. Only edit Sources/Core/Approval.swift, Tests/CoreTests/B07Tests.swift, project-state/tasks/B07.md. Deliver Generate the random target before preview. Bind distinct single-use staging and publishing grants to one approval. Freeze digest, count, revised evidence, generation, project, target, effect and recipe version. Require a native command and 30-second monotonic validity. Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — F07 plus double-click, lock, replay, stale revision, expired time and new project all fail closed. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/B07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “B07 Bind approval to reviewed bytes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/B07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -1490,7 +1580,7 @@
       "Sources/Core/Approval.swift",
       "Sources/MacPorts/Journal.swift"
     ],
-    "change": "Reserve random target name, write approved immutable bytes to exclusive 0600 same-root staging, flush and close. Check admission on every dispatch",
+    "change": "Verify the frozen target and consume the staging grant before writing. Write approved immutable bytes to exclusive 0600 same-root staging, flush and close. Check admission on every dispatch",
     "constraints": "Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git.",
     "outputs": [
       "Sources/MacPorts/Stage.swift",
@@ -1532,7 +1622,7 @@
       "docs/security/threat-model.md",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath B08 • Stage bytes privately after approval (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors B03,B07,B09. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/system.md. Inspect Sources/MacPorts/PrivateRoot.swift, Sources/Core/Approval.swift, Sources/MacPorts/Journal.swift and predecessor handoffs. Use branch task/b08-stage-bytes-privately-after-approval from verified main. Only edit Sources/MacPorts/Stage.swift, Tests/MacPortsTests/B08Tests.swift, project-state/tasks/B08.md. Deliver Reserve random target name, write approved immutable bytes to exclusive 0600 same-root staging, flush and close. Check admission on every dispatch. Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Inject short write, interruption, existing name and changed digest. No public file or unauthorized bytes. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/B08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “B08 Stage bytes privately after approval”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath B08 • Stage bytes privately after approval (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors B03,B07,B09. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/system.md. Inspect Sources/MacPorts/PrivateRoot.swift, Sources/Core/Approval.swift, Sources/MacPorts/Journal.swift and predecessor handoffs. Use branch task/b08-stage-bytes-privately-after-approval from verified main. Only edit Sources/MacPorts/Stage.swift, Tests/MacPortsTests/B08Tests.swift, project-state/tasks/B08.md. Deliver Verify the frozen target and consume the staging grant before writing. Write approved immutable bytes to exclusive 0600 same-root staging, flush and close. Check admission on every dispatch. Deny by default. No live personal store, path widening, plaintext secrets or implicit retry. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Inject short write, interruption, existing name and changed digest. No public file or unauthorized bytes. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/B08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “B08 Stage bytes privately after approval”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/B08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -3032,6 +3122,7 @@
     "parallel_eligible": true,
     "owned": [
       "Sources/Core/Extraction.swift",
+      "Tests/MacPortsTests/EvidenceIntegration.swift",
       "Tests/CoreTests/C14Tests.swift",
       "project-state/tasks/C14.md"
     ],
@@ -3043,6 +3134,7 @@
     "constraints": "Keep pixels transient. Never request whole-display input, execute visible text or send a payload off device. No secrets or user content in Git.",
     "outputs": [
       "Sources/Core/Extraction.swift",
+      "Tests/MacPortsTests/EvidenceIntegration.swift",
       "Tests/CoreTests/C14Tests.swift",
       "project-state/tasks/C14.md"
     ],
@@ -3083,7 +3175,7 @@
       "docs/architecture/system.md",
       "benchmarks/cases.json"
     ],
-    "prompt": "Oncepath C14 • Join evidence into a reviewable draft (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors C06,C12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/providers.md, docs/architecture/system.md, benchmarks/cases.json. Inspect Sources/MacPorts/Recognition.swift, Sources/Core/Review.swift and predecessor handoffs. Use branch task/c14-join-evidence-into-a-reviewable-draft from verified main. Only edit Sources/Core/Extraction.swift, Tests/CoreTests/C14Tests.swift, project-state/tasks/C14.md. Deliver Combine OCR, labeling, validation, optional assignment and explicit form fallback. Deterministic labels skip redundant inference. Preserve all omissions. Keep pixels transient. Never request whole-display input, execute visible text or send a payload off device. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Run synthetic PNG, JPEG, window and rules-only fixture paths. Model failure exposes review and never routes externally. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/C14.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “C14 Join evidence into a reviewable draft”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath C14 • Join evidence into a reviewable draft (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors C06,C12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/providers.md, docs/architecture/system.md, benchmarks/cases.json. Inspect Sources/MacPorts/Recognition.swift, Sources/Core/Review.swift and predecessor handoffs. Use branch task/c14-join-evidence-into-a-reviewable-draft from verified main. Only edit Sources/Core/Extraction.swift, Tests/MacPortsTests/EvidenceIntegration.swift, Tests/CoreTests/C14Tests.swift, project-state/tasks/C14.md. Deliver Combine OCR, labeling, validation, optional assignment and explicit form fallback. Deterministic labels skip redundant inference. Preserve all omissions. Keep pixels transient. Never request whole-display input, execute visible text or send a payload off device. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Run synthetic PNG, JPEG, window and rules-only fixture paths. Model failure exposes review and never routes externally. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/C14.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “C14 Join evidence into a reviewable draft”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/C14.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -3987,7 +4079,7 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/manual/Accessibility.md",
+      "Tests/manual/Accessibility.md",
       "project-state/tasks/D10.md"
     ],
     "inputs": [
@@ -3996,7 +4088,7 @@
     "change": "Run interaction checklist with VoiceOver, high contrast, Reduce Motion, scaled text and display changes. Record sanitized outcomes and file defects",
     "constraints": "Separate trusted buttons from evidence. Preserve Stop and require an explicit new approval on every edit. No secrets or user content in Git.",
     "outputs": [
-      "tests/manual/Accessibility.md",
+      "Tests/manual/Accessibility.md",
       "project-state/tasks/D10.md"
     ],
     "acceptance": [
@@ -4035,7 +4127,7 @@
       "docs/design/interaction.md",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath D10 • Check keyboard and display behavior (P0, MVP, Tier 2). Work only after MVP build authorization plus founder verifies native UI on test Mac. Check your assignment and completed predecessors D09. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/design/interaction.md, docs/architecture/system.md. Inspect Sources/Oncepath/Composition.swift and predecessor handoffs. Use branch task/d10-check-keyboard-and-display-behavior from verified main. Only edit tests/manual/Accessibility.md, project-state/tasks/D10.md. Deliver Run interaction checklist with VoiceOver, high contrast, Reduce Motion, scaled text and display changes. Record sanitized outcomes and file defects. Separate trusted buttons from evidence. Preserve Stop and require an explicit new approval on every edit. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — No obscured Stop, focus trap or unannounced approval. Preserve failures for triage. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/D10.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “D10 Check keyboard and display behavior”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath D10 • Check keyboard and display behavior (P0, MVP, Tier 2). Work only after MVP build authorization plus founder verifies native UI on test Mac. Check your assignment and completed predecessors D09. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/design/interaction.md, docs/architecture/system.md. Inspect Sources/Oncepath/Composition.swift and predecessor handoffs. Use branch task/d10-check-keyboard-and-display-behavior from verified main. Only edit Tests/manual/Accessibility.md, project-state/tasks/D10.md. Deliver Run interaction checklist with VoiceOver, high contrast, Reduce Motion, scaled text and display changes. Record sanitized outcomes and file defects. Separate trusted buttons from evidence. Preserve Stop and require an explicit new approval on every edit. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — No obscured Stop, focus trap or unannounced approval. Preserve failures for triage. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/D10.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “D10 Check keyboard and display behavior”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/D10.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder verifies native UI on test Mac",
     "external": "Founder verifies native UI on test Mac",
@@ -4067,7 +4159,7 @@
       "project-state/tasks/G04.md"
     ],
     "inputs": [
-      "tests/manual/Accessibility.md"
+      "Tests/manual/Accessibility.md"
     ],
     "change": "Observe one complete source to verified file path, one refusal and one cancellation. Inspect on-disk state for unintended traces",
     "constraints": "Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git.",
@@ -4113,7 +4205,7 @@
       "benchmarks/cases.json",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath G04 • Review private first-run demo (P0, MVP, Tier 1). Work only after MVP build authorization plus founder accepts private first-run demo only. Check your assignment and completed predecessors D10. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, benchmarks/cases.json, docs/architecture/system.md. Inspect tests/manual/Accessibility.md and predecessor handoffs. Use branch task/g04-review-private-first-run-demo from verified main. Only edit docs/development/evidence/G04.md, project-state/tasks/G04.md. Deliver Observe one complete source to verified file path, one refusal and one cancellation. Inspect on-disk state for unintended traces. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Record revision, actual route, time and outcome for each. Hold subsequent integration for any unapproved effect. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G04 Review private first-run demo”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath G04 • Review private first-run demo (P0, MVP, Tier 1). Work only after MVP build authorization plus founder accepts private first-run demo only. Check your assignment and completed predecessors D10. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, benchmarks/cases.json, docs/architecture/system.md. Inspect Tests/manual/Accessibility.md and predecessor handoffs. Use branch task/g04-review-private-first-run-demo from verified main. Only edit docs/development/evidence/G04.md, project-state/tasks/G04.md. Deliver Observe one complete source to verified file path, one refusal and one cancellation. Inspect on-disk state for unintended traces. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Record revision, actual route, time and outcome for each. Hold subsequent integration for any unapproved effect. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G04 Review private first-run demo”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/G04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder accepts private first-run demo only",
     "external": "Founder accepts private first-run demo only",
@@ -4152,7 +4244,7 @@
     "inputs": [
       "docs/development/evidence/G04.md"
     ],
-    "change": "Implement exact five-field body, limits, allowed steps, section uniqueness, input, grouping and strict version checks",
+    "change": "Validate A06’s exact five-field body, limits, allowed steps, section uniqueness, input, grouping and strict version checks",
     "constraints": "Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git.",
     "outputs": [
       "Sources/Core/Recipe.swift",
@@ -4195,7 +4287,7 @@
       "docs/architecture/learning.md",
       "docs/design/interaction.md"
     ],
-    "prompt": "Oncepath F01 • Validate version-one recipes (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G04. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect docs/development/evidence/G04.md and predecessor handoffs. Use branch task/f01-validate-version-one-recipes from verified main. Only edit Sources/Core/Recipe.swift, Tests/CoreTests/F01Tests.swift, project-state/tasks/F01.md. Deliver Implement exact five-field body, limits, allowed steps, section uniqueness, input, grouping and strict version checks. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Round-trip learning example. Missing, reordered, unknown, oversized or executable fields fail validation. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/F01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F01 Validate version-one recipes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath F01 • Validate version-one recipes (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G04. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect docs/development/evidence/G04.md and predecessor handoffs. Use branch task/f01-validate-version-one-recipes from verified main. Only edit Sources/Core/Recipe.swift, Tests/CoreTests/F01Tests.swift, project-state/tasks/F01.md. Deliver Validate A06’s exact five-field body, limits, allowed steps, section uniqueness, input, grouping and strict version checks. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Round-trip learning example. Missing, reordered, unknown, oversized or executable fields fail validation. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/F01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F01 Validate version-one recipes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/F01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -4311,7 +4403,7 @@
     "owned": [
       "workflows/official",
       "scripts/bundle.sh",
-      "tests/cases/F03.md",
+      "Tests/cases/F03.md",
       "project-state/tasks/F03.md"
     ],
     "inputs": [
@@ -4322,7 +4414,7 @@
     "outputs": [
       "workflows/official",
       "scripts/bundle.sh",
-      "tests/cases/F03.md",
+      "Tests/cases/F03.md",
       "project-state/tasks/F03.md"
     ],
     "acceptance": [
@@ -4361,7 +4453,7 @@
       "docs/architecture/learning.md",
       "docs/design/interaction.md"
     ],
-    "prompt": "Oncepath F03 • Curate two bundled recipes (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors F01. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect Sources/Core/Recipe.swift and predecessor handoffs. Use branch task/f03-curate-two-bundled-recipes from verified main. Only edit workflows/official, scripts/bundle.sh, tests/cases/F03.md, project-state/tasks/F03.md. Deliver Add Handoff and Open Questions exactly as specified. Package via scripts/bundle.sh with trusted local identifiers only. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — Bundled fixtures validate from an offline app. Edited or foreign provenance cannot produce Official. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/F03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F03 Curate two bundled recipes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath F03 • Curate two bundled recipes (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors F01. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect Sources/Core/Recipe.swift and predecessor handoffs. Use branch task/f03-curate-two-bundled-recipes from verified main. Only edit workflows/official, scripts/bundle.sh, Tests/cases/F03.md, project-state/tasks/F03.md. Deliver Add Handoff and Open Questions exactly as specified. Package via scripts/bundle.sh with trusted local identifiers only. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and make app and codesign --verify --strict --verbose=2 build/Oncepath.app. Required proof — Bundled fixtures validate from an offline app. Edited or foreign provenance cannot produce Official. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/F03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F03 Curate two bundled recipes”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/F03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5147,18 +5239,18 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/integration/PrivacyLifecycle.swift",
-      "tests/cases/F13.md",
+      "Tests/MacPortsTests/PrivacyLifecycle.swift",
+      "Tests/cases/F13.md",
       "project-state/tasks/F13.md"
     ],
     "inputs": [
       "Sources/Oncepath/LearningBindings.swift"
     ],
-    "change": "Test project, history, memory, observation and recipe deletion including on-disk sidecars and running snapshots. Assert export documents survive",
+    "change": "Confirm suite discovery. Test project, history, memory, observation and recipe deletion including on-disk sidecars and running snapshots. Assert export documents survive",
     "constraints": "Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git.",
     "outputs": [
-      "tests/integration/PrivacyLifecycle.swift",
-      "tests/cases/F13.md",
+      "Tests/MacPortsTests/PrivacyLifecycle.swift",
+      "Tests/cases/F13.md",
       "project-state/tasks/F13.md"
     ],
     "acceptance": [
@@ -5197,7 +5289,7 @@
       "docs/architecture/learning.md",
       "docs/design/interaction.md"
     ],
-    "prompt": "Oncepath F13 • Verify erasure across restart (P0, MVP, Tier 1). Work only after MVP build authorization plus disposable local keychain and approved rebuild. Check your assignment and completed predecessors F12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect Sources/Oncepath/LearningBindings.swift and predecessor handoffs. Use branch task/f13-verify-erasure-across-restart from verified main. Only edit tests/integration/PrivacyLifecycle.swift, tests/cases/F13.md, project-state/tasks/F13.md. Deliver Test project, history, memory, observation and recipe deletion including on-disk sidecars and running snapshots. Assert export documents survive. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Run with synthetic marker, locked key, restart and changed binary. Zero plaintext traces outside intentionally authorized output. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/F13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F13 Verify erasure across restart”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath F13 • Verify erasure across restart (P0, MVP, Tier 1). Work only after MVP build authorization plus disposable local keychain and approved rebuild. Check your assignment and completed predecessors F12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/architecture/learning.md, docs/design/interaction.md. Inspect Sources/Oncepath/LearningBindings.swift and predecessor handoffs. Use branch task/f13-verify-erasure-across-restart from verified main. Only edit Tests/MacPortsTests/PrivacyLifecycle.swift, Tests/cases/F13.md, project-state/tasks/F13.md. Deliver Confirm suite discovery. Test project, history, memory, observation and recipe deletion including on-disk sidecars and running snapshots. Assert export documents survive. Persist only validated approved structure. No captured text, inferred grants or cross-project reuse. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Run with synthetic marker, locked key, restart and changed binary. Zero plaintext traces outside intentionally authorized output. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/F13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “F13 Verify erasure across restart”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/F13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus disposable local keychain and approved rebuild",
     "external": "Disposable local keychain and approved rebuild",
@@ -5229,7 +5321,7 @@
       "project-state/tasks/G05.md"
     ],
     "inputs": [
-      "tests/integration/PrivacyLifecycle.swift"
+      "Tests/MacPortsTests/PrivacyLifecycle.swift"
     ],
     "change": "Review two-week demo, a deliberate refusal, no unintended retention and a real stop trace. Freeze candidate behavior and benchmark inputs",
     "constraints": "Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git.",
@@ -5275,93 +5367,13 @@
       "benchmarks/cases.json",
       "docs/architecture/system.md"
     ],
-    "prompt": "Oncepath G05 • Approve the candidate for qualification (P0, MVP, Tier 1). Work only after MVP build authorization plus founder reviews private candidate and hardware matrix. Check your assignment and completed predecessors F13. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, benchmarks/cases.json, docs/architecture/system.md. Inspect tests/integration/PrivacyLifecycle.swift and predecessor handoffs. Use branch task/g05-approve-the-candidate-for-qualification from verified main. Only edit docs/development/evidence/G05.md, project-state/tasks/G05.md. Deliver Review two-week demo, a deliberate refusal, no unintended retention and a real stop trace. Freeze candidate behavior and benchmark inputs. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Record code revision and checksums. Unsafe or stale replay blocks entry. No outside distribution. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G05 Approve the candidate for qualification”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath G05 • Approve the candidate for qualification (P0, MVP, Tier 1). Work only after MVP build authorization plus founder reviews private candidate and hardware matrix. Check your assignment and completed predecessors F13. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, docs/decisions/README.md, benchmarks/cases.json, docs/architecture/system.md. Inspect Tests/MacPortsTests/PrivacyLifecycle.swift and predecessor handoffs. Use branch task/g05-approve-the-candidate-for-qualification from verified main. Only edit docs/development/evidence/G05.md, project-state/tasks/G05.md. Deliver Review two-week demo, a deliberate refusal, no unintended retention and a real stop trace. Freeze candidate behavior and benchmark inputs. Review only. Do not lower thresholds, fix code in place or publish materials. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Record code revision and checksums. Unsafe or stale replay blocks entry. No outside distribution. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/G05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “G05 Approve the candidate for qualification”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/G05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder reviews private candidate and hardware matrix",
     "external": "Founder reviews private candidate and hardware matrix",
     "stage": 5,
     "handoff": "project-state/tasks/G05.md",
     "earliest_wave": 30
-  },
-  {
-    "id": "V01",
-    "title": "Generate synthetic images",
-    "component": "Release qualification",
-    "requirements": [
-      "R14"
-    ],
-    "priority": "P0",
-    "scope": "MVP",
-    "tier": 2,
-    "models": [
-      "GPT-6.2 Sol",
-      "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
-    ],
-    "dependencies": [
-      "G05"
-    ],
-    "parallel_eligible": true,
-    "owned": [
-      "benchmarks/render.swift",
-      "tests/cases/V01.md",
-      "project-state/tasks/V01.md"
-    ],
-    "inputs": [
-      "docs/development/evidence/G05.md"
-    ],
-    "change": "Render the manifest sources and variants locally with prescribed geometry and fresh substitutions. Store fixtures only under ignored results",
-    "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
-    "outputs": [
-      "benchmarks/render.swift",
-      "tests/cases/V01.md",
-      "project-state/tasks/V01.md"
-    ],
-    "acceptance": [
-      "Verify reproducible dimensions, source order and expected changed tokens. No real data",
-      "Required checks pass and checkpoint is verified on private origin."
-    ],
-    "tests": [
-      "make check and swift build and scripts/swift-test.sh",
-      "Verify reproducible dimensions, source order and expected changed tokens. No real data"
-    ],
-    "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
-    "complexity": "M",
-    "tokens": [
-      4000,
-      11000
-    ],
-    "minutes": [
-      25,
-      45
-    ],
-    "human_minutes": [
-      4,
-      10
-    ],
-    "escalation": "Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs.",
-    "branch": "task/v01-generate-synthetic-images",
-    "commit": "V01 Generate synthetic images",
-    "read": [
-      "AGENTS.md",
-      "project-state/STATUS.md",
-      "project-state/CURRENT_SPRINT.md",
-      "project-state/HANDOFF.md",
-      "docs/product/PRD.md",
-      "docs/architecture/contracts.md",
-      "docs/security/threat-model.md",
-      "docs/benchmarks/protocol.md",
-      "benchmarks/cases.json",
-      "docs/release/distribution.md",
-      "docs/business/launch.md"
-    ],
-    "prompt": "Oncepath V01 • Generate synthetic images (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v01-generate-synthetic-images from verified main. Only edit benchmarks/render.swift, tests/cases/V01.md, project-state/tasks/V01.md. Deliver Render the manifest sources and variants locally with prescribed geometry and fresh substitutions. Store fixtures only under ignored results. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Verify reproducible dimensions, source order and expected changed tokens. No real data. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V01 Generate synthetic images”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
-    "state_update": "Write project-state/tasks/V01.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
-    "gate": "MVP build authorization",
-    "external": null,
-    "stage": 6,
-    "handoff": "project-state/tasks/V01.md",
-    "earliest_wave": 31
   },
   {
     "id": "V02",
@@ -5384,7 +5396,7 @@
     "parallel_eligible": true,
     "owned": [
       "benchmarks/score.py",
-      "tests/test_v02.py",
+      "Tests/test_v02.py",
       "project-state/tasks/V02.md"
     ],
     "inputs": [
@@ -5394,7 +5406,7 @@
     "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
     "outputs": [
       "benchmarks/score.py",
-      "tests/test_v02.py",
+      "Tests/test_v02.py",
       "project-state/tasks/V02.md"
     ],
     "acceptance": [
@@ -5402,7 +5414,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and python3 -m unittest discover -s tests -p test_v02.py and swift build and scripts/swift-test.sh",
+      "make check and python3 -m unittest discover -s Tests -p test_v02.py and swift build and scripts/swift-test.sh",
       "Known-answer fake records include timeout, failed save and missing boxes. Verify no dropped attempts or real result claims"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5435,7 +5447,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V02 • Compute correctness from independent truth (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v02-compute-correctness-from-independent-truth from verified main. Only edit benchmarks/score.py, tests/test_v02.py, project-state/tasks/V02.md. Deliver Implement exact row, micro F1, IoU, case and replay denominators, corrections and failure accounting per protocol. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s tests -p test_v02.py and swift build and scripts/swift-test.sh. Required proof — Known-answer fake records include timeout, failed save and missing boxes. Verify no dropped attempts or real result claims. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V02 Compute correctness from independent truth”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V02 • Compute correctness from independent truth (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v02-compute-correctness-from-independent-truth from verified main. Only edit benchmarks/score.py, Tests/test_v02.py, project-state/tasks/V02.md. Deliver Implement exact row, micro F1, IoU, case and replay denominators, corrections and failure accounting per protocol. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s Tests -p test_v02.py and swift build and scripts/swift-test.sh. Required proof — Known-answer fake records include timeout, failed save and missing boxes. Verify no dropped attempts or real result claims. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V02 Compute correctness from independent truth”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V02.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5464,7 +5476,7 @@
     "parallel_eligible": true,
     "owned": [
       "benchmarks/timing.py",
-      "tests/test_v03.py",
+      "Tests/test_v03.py",
       "project-state/tasks/V03.md"
     ],
     "inputs": [
@@ -5474,7 +5486,7 @@
     "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
     "outputs": [
       "benchmarks/timing.py",
-      "tests/test_v03.py",
+      "Tests/test_v03.py",
       "project-state/tasks/V03.md"
     ],
     "acceptance": [
@@ -5482,7 +5494,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and python3 -m unittest discover -s tests -p test_v03.py and swift build and scripts/swift-test.sh",
+      "make check and python3 -m unittest discover -s Tests -p test_v03.py and swift build and scripts/swift-test.sh",
       "Synthetic durations with ties, missing samples, invalid negatives and multiple profiles report correctly"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5515,7 +5527,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V03 • Summarize timings and resource budgets (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v03-summarize-timings-and-resource-budgets from verified main. Only edit benchmarks/timing.py, tests/test_v03.py, project-state/tasks/V03.md. Deliver Validate noncontent metric fields and calculate nearest rank p95, max, N, waits, cold and warm tracks and saturated timeouts. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s tests -p test_v03.py and swift build and scripts/swift-test.sh. Required proof — Synthetic durations with ties, missing samples, invalid negatives and multiple profiles report correctly. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V03 Summarize timings and resource budgets”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V03 • Summarize timings and resource budgets (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v03-summarize-timings-and-resource-budgets from verified main. Only edit benchmarks/timing.py, Tests/test_v03.py, project-state/tasks/V03.md. Deliver Validate noncontent metric fields and calculate nearest rank p95, max, N, waits, cold and warm tracks and saturated timeouts. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and python3 -m unittest discover -s Tests -p test_v03.py and swift build and scripts/swift-test.sh. Required proof — Synthetic durations with ties, missing samples, invalid negatives and multiple profiles report correctly. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V03 Summarize timings and resource budgets”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V03.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5543,8 +5555,8 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/security/Containment.swift",
-      "tests/cases/V04.md",
+      "Tests/MacPortsTests/Containment.swift",
+      "Tests/cases/V04.md",
       "project-state/tasks/V04.md"
     ],
     "inputs": [
@@ -5553,17 +5565,17 @@
     "change": "Cover threat-model cases with isolated fakes plus malicious manifest rows, user denial, corrupted store and permission loss. Separate actual OS checks",
     "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
     "outputs": [
-      "tests/security/Containment.swift",
-      "tests/cases/V04.md",
+      "Tests/MacPortsTests/Containment.swift",
+      "Tests/cases/V04.md",
       "project-state/tasks/V04.md"
     ],
     "acceptance": [
-      "All denial expectations have passing assertions or explicit blocker. Zero unauthorized grants, leaks, implicit fallback or hidden writes",
+      "Require discovery of the named suite. Every denial expectation passes, otherwise record blocked. Zero unauthorized grants, leaks, implicit fallback or hidden writes",
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
       "make check and swift build and scripts/swift-test.sh",
-      "All denial expectations have passing assertions or explicit blocker. Zero unauthorized grants, leaks, implicit fallback or hidden writes"
+      "Require discovery of the named suite. Every denial expectation passes, otherwise record blocked. Zero unauthorized grants, leaks, implicit fallback or hidden writes"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
     "complexity": "L",
@@ -5595,7 +5607,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V04 • Exercise adversarial data and permission boundaries (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v04-exercise-adversarial-data-and-permission-boundaries from verified main. Only edit tests/security/Containment.swift, tests/cases/V04.md, project-state/tasks/V04.md. Deliver Cover threat-model cases with isolated fakes plus malicious manifest rows, user denial, corrupted store and permission loss. Separate actual OS checks. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — All denial expectations have passing assertions or explicit blocker. Zero unauthorized grants, leaks, implicit fallback or hidden writes. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V04 Exercise adversarial data and permission boundaries”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V04 • Exercise adversarial data and permission boundaries (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v04-exercise-adversarial-data-and-permission-boundaries from verified main. Only edit Tests/MacPortsTests/Containment.swift, Tests/cases/V04.md, project-state/tasks/V04.md. Deliver Cover threat-model cases with isolated fakes plus malicious manifest rows, user denial, corrupted store and permission loss. Separate actual OS checks. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Require discovery of the named suite. Every denial expectation passes, otherwise record blocked. Zero unauthorized grants, leaks, implicit fallback or hidden writes. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V04 Exercise adversarial data and permission boundaries”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V04.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5623,18 +5635,18 @@
     ],
     "parallel_eligible": true,
     "owned": [
-      "tests/security/StopRaces.swift",
-      "tests/cases/V05.md",
+      "Tests/MacPortsTests/StopRaces.swift",
+      "Tests/cases/V05.md",
       "project-state/tasks/V05.md"
     ],
     "inputs": [
       "docs/development/evidence/G05.md"
     ],
-    "change": "Inject 20 interruptions in each specified stage including stalled publication and independent late callback. Measure fence and UI separately",
+    "change": "Verify named-suite discovery and inject 20 interruptions in each specified stage including stalled publication and independent late callback. Measure fence and UI separately",
     "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
     "outputs": [
-      "tests/security/StopRaces.swift",
-      "tests/cases/V05.md",
+      "Tests/MacPortsTests/StopRaces.swift",
+      "Tests/cases/V05.md",
       "project-state/tasks/V05.md"
     ],
     "acceptance": [
@@ -5675,7 +5687,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V05 • Stress cancellation boundaries (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v05-stress-cancellation-boundaries from verified main. Only edit tests/security/StopRaces.swift, tests/cases/V05.md, project-state/tasks/V05.md. Deliver Inject 20 interruptions in each specified stage including stalled publication and independent late callback. Measure fence and UI separately. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — 100 safe trials and all fence gates pass. Report admitted in-flight outcomes and resource quiescence. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V05 Stress cancellation boundaries”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V05 • Stress cancellation boundaries (P0, MVP, Tier 1). Work only after MVP build authorization. Check your assignment and completed predecessors G05. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/G05.md and predecessor handoffs. Use branch task/v05-stress-cancellation-boundaries from verified main. Only edit Tests/MacPortsTests/StopRaces.swift, Tests/cases/V05.md, project-state/tasks/V05.md. Deliver Verify named-suite discovery and inject 20 interruptions in each specified stage including stalled publication and independent late callback. Measure fence and UI separately. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — 100 safe trials and all fence gates pass. Report admitted in-flight outcomes and resource quiescence. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V05 Stress cancellation boundaries”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V05.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5699,14 +5711,14 @@
       "Gemini 4 Hydrogen"
     ],
     "dependencies": [
-      "V01",
+      "A10",
       "V02",
       "V03"
     ],
     "parallel_eligible": true,
     "owned": [
       "benchmarks/qualification.swift",
-      "tests/cases/V06.md",
+      "Tests/cases/V06.md",
       "project-state/tasks/V06.md"
     ],
     "inputs": [
@@ -5714,11 +5726,11 @@
       "benchmarks/score.py",
       "benchmarks/timing.py"
     ],
-    "change": "Add a harness for synthetic cohorts with explicit user steps for real UI, permission and approval. Capture stage times and independent final state without auto-confirming",
+    "change": "Create a standalone swift script with --dry-run and --session arguments as a harness for synthetic cohorts with explicit user steps for real UI, permission and approval. Capture stage times and independent final state without auto-confirming",
     "constraints": "Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git.",
     "outputs": [
       "benchmarks/qualification.swift",
-      "tests/cases/V06.md",
+      "Tests/cases/V06.md",
       "project-state/tasks/V06.md"
     ],
     "acceptance": [
@@ -5726,7 +5738,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh",
+      "make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --dry-run",
       "Validate a dry run reports unmeasured. Missing case, rescue and repeated replay slot never inflate success"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5759,7 +5771,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V06 • Drive eligible benchmark runs (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors V01,V02,V03. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect benchmarks/render.swift, benchmarks/score.py, benchmarks/timing.py and predecessor handoffs. Use branch task/v06-drive-eligible-benchmark-runs from verified main. Only edit benchmarks/qualification.swift, tests/cases/V06.md, project-state/tasks/V06.md. Deliver Add a harness for synthetic cohorts with explicit user steps for real UI, permission and approval. Capture stage times and independent final state without auto-confirming. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Validate a dry run reports unmeasured. Missing case, rescue and repeated replay slot never inflate success. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V06 Drive eligible benchmark runs”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V06 • Drive eligible benchmark runs (P0, MVP, Tier 2). Work only after MVP build authorization. Check your assignment and completed predecessors A10,V02,V03. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect benchmarks/render.swift, benchmarks/score.py, benchmarks/timing.py and predecessor handoffs. Use branch task/v06-drive-eligible-benchmark-runs from verified main. Only edit benchmarks/qualification.swift, Tests/cases/V06.md, project-state/tasks/V06.md. Deliver Create a standalone swift script with --dry-run and --session arguments as a harness for synthetic cohorts with explicit user steps for real UI, permission and approval. Capture stage times and independent final state without auto-confirming. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --dry-run. Required proof — Validate a dry run reports unmeasured. Missing case, rescue and repeated replay slot never inflate success. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V06 Drive eligible benchmark runs”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V06.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization",
     "external": null,
@@ -5783,6 +5795,8 @@
       "Gemini 4 Hydrogen"
     ],
     "dependencies": [
+      "V04",
+      "V05",
       "V06"
     ],
     "parallel_eligible": false,
@@ -5791,6 +5805,8 @@
       "project-state/tasks/V07.md"
     ],
     "inputs": [
+      "Tests/MacPortsTests/Containment.swift",
+      "Tests/MacPortsTests/StopRaces.swift",
       "benchmarks/qualification.swift"
     ],
     "change": "Run complete correctness, all mode, refusal and manual cohorts on the eligible reference profile. Record independent aggregate scores and counts",
@@ -5804,7 +5820,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh",
+      "make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V07",
       "All reference correctness, grounding, recovery, preference and replay gates pass with no missing results"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5837,7 +5853,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V07 • Measure reference correctness (P0, MVP, Tier 2). Work only after MVP build authorization plus founder supplies eligible isolated reference Mac and reviews each write. Check your assignment and completed predecessors V06. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect benchmarks/qualification.swift and predecessor handoffs. Use branch task/v07-measure-reference-correctness from verified main. Only edit docs/development/evidence/V07.md, project-state/tasks/V07.md. Deliver Run complete correctness, all mode, refusal and manual cohorts on the eligible reference profile. Record independent aggregate scores and counts. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — All reference correctness, grounding, recovery, preference and replay gates pass with no missing results. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V07 Measure reference correctness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V07 • Measure reference correctness (P0, MVP, Tier 2). Work only after MVP build authorization plus founder supplies eligible isolated reference Mac and reviews each write. Check your assignment and completed predecessors V04,V05,V06. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect Tests/MacPortsTests/Containment.swift, Tests/MacPortsTests/StopRaces.swift, benchmarks/qualification.swift and predecessor handoffs. Use branch task/v07-measure-reference-correctness from verified main. Only edit docs/development/evidence/V07.md, project-state/tasks/V07.md. Deliver Run complete correctness, all mode, refusal and manual cohorts on the eligible reference profile. Record independent aggregate scores and counts. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V07. Required proof — All reference correctness, grounding, recovery, preference and replay gates pass with no missing results. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V07 Measure reference correctness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V07.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder supplies eligible isolated reference Mac and reviews each write",
     "external": "Founder supplies eligible isolated reference Mac and reviews each write",
@@ -5882,7 +5898,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh",
+      "make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V08",
       "Same safety and correctness gates. Missing machine is blocked unless founder formally narrows support and revises matrix"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5915,7 +5931,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V08 • Measure minimum profile correctness (P0, MVP, Tier 2). Work only after MVP build authorization plus borrowed consenting boundary Mac or founder-approved supported matrix. Check your assignment and completed predecessors V07. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/V07.md and predecessor handoffs. Use branch task/v08-measure-minimum-profile-correctness from verified main. Only edit docs/development/evidence/V08.md, project-state/tasks/V08.md. Deliver Repeat full correctness and containment suite on the documented boundary Mac and report availability independently. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Same safety and correctness gates. Missing machine is blocked unless founder formally narrows support and revises matrix. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V08 Measure minimum profile correctness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V08 • Measure minimum profile correctness (P0, MVP, Tier 2). Work only after MVP build authorization plus borrowed consenting boundary Mac or founder-approved supported matrix. Check your assignment and completed predecessors V07. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/V07.md and predecessor handoffs. Use branch task/v08-measure-minimum-profile-correctness from verified main. Only edit docs/development/evidence/V08.md, project-state/tasks/V08.md. Deliver Repeat full correctness and containment suite on the documented boundary Mac and report availability independently. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V08. Required proof — Same safety and correctness gates. Missing machine is blocked unless founder formally narrows support and revises matrix. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V08 Measure minimum profile correctness”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V08.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus borrowed consenting boundary Mac or founder-approved supported matrix",
     "external": "Borrowed consenting boundary Mac or founder-approved supported matrix",
@@ -5960,7 +5976,7 @@
       "Required checks pass and checkpoint is verified on private origin."
     ],
     "tests": [
-      "make check and swift build and scripts/swift-test.sh",
+      "make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V09",
       "Require all applicable latency, memory and CPU gates. Report failures and model service separately"
     ],
     "integration": "Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.",
@@ -5993,7 +6009,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V09 • Profile end-to-end costs (P0, MVP, Tier 2). Work only after MVP build authorization plus founder measures clean release builds on approved hardware. Check your assignment and completed predecessors V08. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/V08.md and predecessor handoffs. Use branch task/v09-profile-end-to-end-costs from verified main. Only edit docs/development/evidence/V09.md, project-state/tasks/V09.md. Deliver Measure protocol startup, evidence, approval, verification, resource and idle cohorts on qualifying profiles. Include stop metrics. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Require all applicable latency, memory and CPU gates. Report failures and model service separately. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V09 Profile end-to-end costs”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V09 • Profile end-to-end costs (P0, MVP, Tier 2). Work only after MVP build authorization plus founder measures clean release builds on approved hardware. Check your assignment and completed predecessors V08. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect docs/development/evidence/V08.md and predecessor handoffs. Use branch task/v09-profile-end-to-end-costs from verified main. Only edit docs/development/evidence/V09.md, project-state/tasks/V09.md. Deliver Measure protocol startup, evidence, approval, verification, resource and idle cohorts on qualifying profiles. Include stop metrics. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh and swift benchmarks/qualification.swift --session V09. Required proof — Require all applicable latency, memory and CPU gates. Report failures and model service separately. If a required test cannot run, record blocked and the exact missing evidence. Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, unclear acceptance or two failed repairs. Write project-state/tasks/V09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V09 Profile end-to-end costs”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V09.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus founder measures clean release builds on approved hardware",
     "external": "Founder measures clean release builds on approved hardware",
@@ -6262,8 +6278,8 @@
       "project-state/tasks/V13.md"
     ],
     "inputs": [
-      "tests/security/Containment.swift",
-      "tests/security/StopRaces.swift",
+      "Tests/MacPortsTests/Containment.swift",
+      "Tests/MacPortsTests/StopRaces.swift",
       "docs/development/evidence/V11.md",
       "docs/release/candidate.md"
     ],
@@ -6311,7 +6327,7 @@
       "docs/release/distribution.md",
       "docs/business/launch.md"
     ],
-    "prompt": "Oncepath V13 • Review release evidence independently (P0, MVP, Tier 1). Work only after MVP build authorization plus independent reviewer and founder triage. Check your assignment and completed predecessors V04,V05,V11,V12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect tests/security/Containment.swift, tests/security/StopRaces.swift, docs/development/evidence/V11.md, docs/release/candidate.md and predecessor handoffs. Use branch task/v13-review-release-evidence-independently from verified main. Only edit docs/development/evidence/V13.md, project-state/tasks/V13.md. Deliver Audit all safety and qualification denominators, permission behavior, dependency notices, documented hardware and stale evidence against final revision. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Reproduce selected failures and synthetic recovery. Any unauthorized effect, untested safety path or regression blocks recommendation. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V13 Review release evidence independently”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
+    "prompt": "Oncepath V13 • Review release evidence independently (P0, MVP, Tier 1). Work only after MVP build authorization plus independent reviewer and founder triage. Check your assignment and completed predecessors V04,V05,V11,V12. Read AGENTS.md, project-state/STATUS.md, project-state/CURRENT_SPRINT.md, project-state/HANDOFF.md, docs/product/PRD.md, docs/architecture/contracts.md, docs/security/threat-model.md, docs/benchmarks/protocol.md, benchmarks/cases.json, docs/release/distribution.md, docs/business/launch.md. Inspect Tests/MacPortsTests/Containment.swift, Tests/MacPortsTests/StopRaces.swift, docs/development/evidence/V11.md, docs/release/candidate.md and predecessor handoffs. Use branch task/v13-review-release-evidence-independently from verified main. Only edit docs/development/evidence/V13.md, project-state/tasks/V13.md. Deliver Audit all safety and qualification denominators, permission behavior, dependency notices, documented hardware and stale evidence against final revision. Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication. No secrets or user content in Git. Do not edit other tasks, dependencies, shared state or contracts outside your ownership. Run make check and swift build and scripts/swift-test.sh. Required proof — Reproduce selected failures and synthetic recovery. Any unauthorized effect, untested safety path or regression blocks recommendation. If a required test cannot run, record blocked and the exact missing evidence. Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder. Write project-state/tasks/V13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA. Check staged diff and secrets, commit as “V13 Review release evidence independently”, push that branch to verified private origin, compare SHA. Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks. Done requires the stated evidence, review and verified integration. No publication.",
     "state_update": "Write project-state/tasks/V13.md with status, base, checks and counts, limitations, next ID and blockers. Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.",
     "gate": "MVP build authorization plus independent reviewer and founder triage",
     "external": "Independent reviewer and founder triage",

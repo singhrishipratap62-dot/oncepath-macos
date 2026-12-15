@@ -21,8 +21,10 @@ REVIEW = {'V07': [240, 420], 'V08': [240, 420], 'V09': [120, 240],
           'D10': [30, 60], 'A07': [20, 45], 'A08': [15, 30]}
 EXTRA = {'A01': ['Sources/Core/Placeholder.swift', 'Sources/MacPorts/Placeholder.swift',
                  'Sources/Oncepath/main.swift', 'Tests/CoreTests/Smoke.swift',
-                 'Tests/MacPortsTests/Smoke.swift', 'Tests/OncepathTests/Smoke.swift'],
+                 'Tests/MacPortsTests/Smoke.swift', 'Tests/OncepathTests/Smoke.swift', 'Tests/Support/Placeholder.swift'],
          'A05': ['apps/Oncepath/Info.plist', 'Makefile'],
+         'A07': ['scripts/probe-picker.sh'], 'A09': ['Tests/CoreTests/FakeTests.swift'],
+         'C14': ['Tests/MacPortsTests/EvidenceIntegration.swift'],
          'D09': ['Sources/Oncepath/main.swift'], 'F03': ['scripts/bundle.sh'],
          'F12': ['Sources/Oncepath/Composition.swift']}
 GUIDES = {'A': ['docs/research/platform.md', 'docs/development/recovery.md'],
@@ -93,15 +95,15 @@ def load_tasks():
             if path.startswith('Sources/'):
                 own.append('Tests/' + path.split('/')[1] + 'Tests/' + key + 'Tests.swift')
             elif path.endswith('.py'):
-                own.append('tests/test_' + key.lower() + '.py')
+                own.append('Tests/test_' + key.lower() + '.py')
             elif not path.endswith(('.md','.json')) and key != 'A01':
-                own.append('tests/cases/' + key + '.md')
+                own.append('Tests/cases/' + key + '.md')
             handoff = 'project-state/tasks/' + key + '.md'
             own.append(handoff)
             reads = ['AGENTS.md','project-state/STATUS.md','project-state/CURRENT_SPRINT.md',
                      'project-state/HANDOFF.md','docs/product/PRD.md','docs/architecture/contracts.md',
                      'docs/security/threat-model.md'] + GUIDES[k]
-            if key in ('A02','A09','G03','G04','G05','G06'):
+            if key in ('A02','A09','A10','G03','G04','G05','G06'):
                 reads += ['benchmarks/cases.json']
             if k == 'G':
                 reads.append('docs/architecture/system.md')
@@ -115,11 +117,21 @@ def load_tasks():
                 ready += ' plus ' + gate[0].lower() + gate[1:]
             command = 'make check'
             if path.endswith('.py'):
-                command += ' and python3 -m unittest discover -s tests -p test_' + key.lower() + '.py'
+                command += ' and python3 -m unittest discover -s Tests -p test_' + key.lower() + '.py'
             if key not in ['A02','A03']:
                 command += ' and swift build and scripts/swift-test.sh'
             if key in ['A05','A07','A08','D09','D10','F03','F12','V11','G06']:
                 command += ' and make app and codesign --verify --strict --verbose=2 build/Oncepath.app'
+            if key == 'A07':
+                command += ' and sh scripts/probe-picker.sh in the isolated test session'
+            if key == 'A08':
+                command += ' and swift Tests/spikes/ModelProbe.swift'
+            if key == 'A10':
+                command += ' and swift benchmarks/render.swift benchmarks/cases.json results/fixtures'
+            if key == 'V06':
+                command += ' and swift benchmarks/qualification.swift --dry-run'
+            if key in ['V07','V08','V09']:
+                command += ' and swift benchmarks/qualification.swift --session ' + key
             if key == 'A02':
                 command += ' and python3 benchmarks/validate.py'
             escalation = ('Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, '

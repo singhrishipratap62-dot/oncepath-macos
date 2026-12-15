@@ -13,7 +13,8 @@ Open a task ID for the complete card and paste-ready prompt. Each task needs fou
 | [A07](cards/A07.md) | Validate one-window identity feasibility | P0 | T1 | A05 | 25–45 | 20–45 |
 | [A08](cards/A08.md) | Check on-device model readiness | P0 | T1 | A05 | 25–45 | 15–30 |
 | [A09](cards/A09.md) | Build deterministic port doubles | P0 | T2 | A06 | 25–45 | 4–10 |
-| [G01](cards/G01.md) | Review platform feasibility and interfaces | P0 | T1 | A02, A03, A07, A08, A09 | 25–45 | 20–45 |
+| [A10](cards/A10.md) | Generate synthetic images | P0 | T2 | A01, A02 | 25–45 | 4–10 |
+| [G01](cards/G01.md) | Review platform feasibility and interfaces | P0 | T1 | A02, A03, A07, A08, A09, A10 | 25–45 | 20–45 |
 | [B01](cards/B01.md) | Intersect capabilities and user restrictions | P0 | T1 | G01 | 25–45 | 8–18 |
 | [B02](cards/B02.md) | Linearize Stop and effect admission | P0 | T1 | G01 | 25–45 | 8–18 |
 | [B03](cards/B03.md) | Constrain output directories | P0 | T1 | G01 | 25–45 | 8–18 |
@@ -68,13 +69,12 @@ Open a task ID for the complete card and paste-ready prompt. Each task needs fou
 | [F12](cards/F12.md) | Integrate save and supervised replay | P0 | T1 | F09, F10, F11 | 25–45 | 8–18 |
 | [F13](cards/F13.md) | Verify erasure across restart | P0 | T1 | F12 | 25–45 | 20–45 |
 | [G05](cards/G05.md) | Approve the candidate for qualification | P0 | T1 | F13 | 25–45 | 20–45 |
-| [V01](cards/V01.md) | Generate synthetic images | P0 | T2 | G05 | 25–45 | 4–10 |
 | [V02](cards/V02.md) | Compute correctness from independent truth | P0 | T2 | G05 | 25–45 | 4–10 |
 | [V03](cards/V03.md) | Summarize timings and resource budgets | P0 | T2 | G05 | 25–45 | 4–10 |
 | [V04](cards/V04.md) | Exercise adversarial data and permission boundaries | P0 | T1 | G05 | 45–75 | 8–18 |
 | [V05](cards/V05.md) | Stress cancellation boundaries | P0 | T1 | G05 | 25–45 | 8–18 |
-| [V06](cards/V06.md) | Drive eligible benchmark runs | P0 | T2 | V01, V02, V03 | 45–75 | 4–10 |
-| [V07](cards/V07.md) | Measure reference correctness | P0 | T2 | V06 | 45–75 | 240–420 |
+| [V06](cards/V06.md) | Drive eligible benchmark runs | P0 | T2 | A10, V02, V03 | 45–75 | 4–10 |
+| [V07](cards/V07.md) | Measure reference correctness | P0 | T2 | V04, V05, V06 | 45–75 | 240–420 |
 | [V08](cards/V08.md) | Measure minimum profile correctness | P0 | T2 | V07 | 45–75 | 240–420 |
 | [V09](cards/V09.md) | Profile end-to-end costs | P0 | T2 | V08 | 45–75 | 120–240 |
 | [V10](cards/V10.md) | Compare repeat work | P0 | T2 | V09 | 45–75 | 90–180 |
