@@ -1,0 +1,17 @@
+# Provider boundary
+
+Read [OpenAI](../research/openai.md) and [other providers](../research/providers.md) before any authentication work. Manual selection is the default. P0 choices are **Apple on device** where eligible and **Rules** with explicit controls. No keys, remote inference, login, audio, telemetry or network probing required. This is useful on an unsupported locale through manual selection but does not count as an AI success.
+
+| Contract | Data and tests |
+|---|---|
+| Descriptor | id, model ID, version, family, locale set, max input, structured-output modes, modalities, location, retention class, auth kind, spend class, cancellation and health. P0 probes local capability only. |
+| PlanRequest | role intent or classify, run key, fixed schema version, ordered allowed fields, either typed instruction or numbered untrusted lines. Neither pixels nor persistent memory. |
+| Proposal | intent ordered section set and optional grouping or one section per selected line ID plus omissions. No free-form actions, facts, filenames or URLs. Conflicts return review. |
+| Errors | unavailable, unsupportedLocale, refused, tooLarge, invalidSchema, timedOut, cancelled, authRequired, capped. Never log raw errors. |
+| AuthStore | store/rotate/revoke by origin, account and registration. No view or model can fetch secret bytes. Test locked user Keychain and revocation during inference. |
+
+Apple's `SystemLanguageModel.default` must report available and support English. Use new LanguageModelSession per bounded request, default guardrails, guided output, no tools. Intent sees no page text. Preserve higher-priority explicit form controls. Never promise general instruction understanding. For classification, pass at most 12 lines or 1,200 UTF-8 bytes per batch, no more than four batches. Validate data and reserve schema/output capacity. If the budget is exceeded, ask to split or classify manually. Reject unknown indices and values. Do not retry a guardrail refusal by rewriting the prompt. A fresh window is a fresh request. Score against a human-labeled synthetic corpus separately from deterministic replay. No hidden offload to Private Cloud Compute.
+
+Future routing filters by permitted data location, current user-approved origin, modalities, cost cap, available scoped credential, health and model support. Deterministically rank eligible candidates by user's preference then measured local latency. If no eligible candidate exists, pause. Display the chosen provider, billing identity, data projection, retention and estimated cap before transmission. No silent local-to-network changes. Switching providers invalidates prior approvals and creates an isolated context from an approved, editable summary of the user's task, accepted parameters and relevant verified results. Never copy hidden reasoning, raw history or provider-specific conversation handles. Use fake transports and fixture secrets in testing. Explicit approval required for any monetary exposure.
+
+Future extension manifests name a versioned protocol, publisher, implementation digest, declared inputs, result schema, capability scopes and cancellation timeout. Do not load third-party code into the process. Sandbox adapters, authenticate a per-run channel and independently authorize each effect. An MCP tool description or response is untrusted data. No direct tool sampling or nested requests without mediation. Adapter loss revokes all in-flight permissions. Workflows remain inert even when a corresponding plugin is absent.

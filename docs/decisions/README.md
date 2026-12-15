@@ -1,0 +1,23 @@
+# Decision register
+
+Decisions proposed 16 December 2026. Founder review pending. All affect future implementation. Append a numbered record when changing a boundary, API, retention, license, release gate or dependency. Include date, context, options, chosen tradeoff, consequences, evidence, test, owner and superseded IDs. Preserve superseded entries and link the integrating commit. The integration lead owns D1–D5, the founder owns release and licensing.
+
+## D1 • Earn permission through one repeated job
+
+[Competitors](../research/desktop.md) already offer live guidance and [OTTO](../research/ecosystem.md) describes parameterized recipes. Universal input, video and background agents need extensive app-specific reliability and permission testing. Reject general control for the first increment. Start with English project screenshots to a reviewable handoff. The new document and Finder reveal are real local desktop effects. A saved extraction recipe references fresh evidence in a rearranged window and can skip model calls on labeled data. Explicitly compare with Shortcuts and manual work. A limitation is that an occasional screenshot user has little reason to return. Recruit people already doing weekly handoffs. If fewer than 3 of 5 pilot users successfully repeat within a week, interview before adding integrations.
+
+## D2 • A native single process
+
+Use Swift 6.3, Apple Silicon macOS 26+, SwiftPM, SwiftUI with AppKit, Vision and ScreenCaptureKit. Use Apple's bundled on-device model when available. See [evidence and alternatives](../research/platform.md). One signer, one consent surface, no daemon, webview or local listening socket. OS availability narrows reach. Public APIs and portable JSON keep interfaces replaceable. A trusted-process compromise remains a risk. Separate untrusted plug-ins out of process before permitting any. Measure on 8 and 16 GB profiles. Revisit the OS floor if eligibility blocks pilots.
+
+## D3 • Author from verified effects
+
+Persist a typed linear specification with required input, section order, grouping and checks. A compiler reconstructs it from a verified execution and explicit user edits. No generated scripts, coordinates, arbitrary conditions or raw demos. Expressions and branching would expand the validator and ambiguity surface. If ten successful pilot runs need the same conditional, propose one new bounded operator plus invariant tests.
+
+## D4 • Keep learning local and optional
+
+Prefer small exact-scope records over text recall or embeddings. Short sanitized audit history, optional counts of our own successes and explicit preferences form distinct stores. No cloud until [provider gates](../research/openai.md) pass. An existing AI subscription is an acquisition opportunity with changing eligibility. Local replay survives quota exhaustion. Validate with egress denial, data deletion, key loss and account isolation tests.
+
+## D5 • Launch economics and quality
+
+Prefer Apache-2.0 and a free source beta. A polished notarized distribution requires a funded membership or applicable exemption. Confirm branding, rights and release separately. Seven to fourteen active days may produce a guided private demonstration. Multi-Mac validation, permission continuity, usability tests and measured reliability determine beta readiness. A highly edited demo cannot substitute for these checks. The planning system estimates engineering work, not the date of external approvals.
