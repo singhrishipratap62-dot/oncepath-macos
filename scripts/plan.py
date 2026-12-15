@@ -252,6 +252,8 @@ def main():
         else:
             f.parent.mkdir(parents=True,exist_ok=True)
             f.write_text(content)
+    cards = {p.stem for p in (PLAN/'tasks'/'cards').glob('*.md')}
+    require(cards == set(tasks), 'Stale or missing cards ' + str(cards ^ set(tasks)))
     print(len(tasks),'tasks',dict(Counter((t['scope'],t['tier']) for t in tasks.values())))
 
 
