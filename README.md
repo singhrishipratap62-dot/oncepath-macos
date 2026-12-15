@@ -27,7 +27,7 @@ Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the
 | AI access | [OpenAI and Codex](docs/research/openai.md) · [Other providers and local models](docs/research/providers.md) · [Provider contract](docs/architecture/providers.md) |
 | Architecture | [System, diagrams and execution](docs/architecture/system.md) · [Interfaces, events and schemas](docs/architecture/contracts.md) · [Learning, memory and suggestions](docs/architecture/learning.md) |
 | Security | [Threats and launch controls](docs/security/threat-model.md) · [Private reporting](SECURITY.md) · [Risks and debt](project-state/KNOWN_ISSUES.md) |
-| Work | [158 cards](planning/tasks/README.md) · [JSON registry](planning/tasks/registry.json) · [Dependencies](planning/dependencies/README.md) · [Edge CSV](planning/dependencies/edges.csv) |
+| Work | [166 cards](planning/tasks/README.md) · [JSON registry](planning/tasks/registry.json) · [Dependencies](planning/dependencies/README.md) · [Edge CSV](planning/dependencies/edges.csv) |
 | Capacity | [Two coding tiers](planning/model-allocation/README.md) · [Three schedules and estimates](planning/sprints/README.md) · [Machine-readable waves](planning/sprints/schedule.json) |
 | Validation | [Protocol and acceptance](docs/benchmarks/protocol.md) · [Synthetic cases](benchmarks/cases.json) · [Development and CI](docs/development/operations.md) |
 | Recovery | [Fresh machine](docs/development/recovery.md) · [Toolchain baseline](toolchain.lock.json) · [Nonsecret defaults](config/example.json) |

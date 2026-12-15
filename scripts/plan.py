@@ -13,7 +13,7 @@ ORDER = 'ABCDFV'
 STAGES = ['Build and feasibility', 'Safe effects', 'Screen evidence',
           'Private first run', 'Learning and replay', 'Release qualification']
 CODES = dict(zip(ORDER, STAGES))
-CODES.update(G='Integration review', E='Extensions', Q='Providers')
+CODES.update(G='Integration review', E='Extensions', Q='Providers', L='Beta and release')
 MODELS = {1: ['GPT-6.3 Astra', 'Claude Opus 5.5', 'Gemini 4 Carbon'],
           2: ['GPT-6.2 Sol', 'Claude Sonnet 5.5', 'Gemini 4 Hydrogen']}
 REVIEW = {'V07': [240, 420], 'V08': [240, 420], 'V09': [120, 240],
@@ -35,6 +35,7 @@ GUIDES = {'A': ['docs/research/platform.md', 'docs/development/recovery.md'],
           'V': ['docs/benchmarks/protocol.md', 'benchmarks/cases.json',
                 'docs/release/distribution.md', 'docs/business/launch.md'],
           'G': ['docs/benchmarks/protocol.md', 'docs/decisions/README.md'],
+          'L': ['docs/business/launch.md','docs/release/distribution.md','docs/benchmarks/protocol.md'],
           'E': ['docs/architecture/learning.md', 'docs/architecture/system.md'],
           'Q': ['docs/architecture/providers.md', 'docs/research/openai.md',
                 'docs/research/providers.md']}
@@ -47,10 +48,11 @@ RULES = {
     'G': 'Review only. Do not lower thresholds, fix code in place or publish materials.',
     'V': 'Use isolated synthetic runs. Preserve every failure. No personal content, automatic approvals or publication.',
     'E': 'Capability off by default. No permission expansion, real effects or sharing outside the specifically authorized fixture.',
+    'L': 'No external messages, account changes, access changes, release uploads or identifying data.',
     'Q': 'Synthetic transports only unless a separately approved live test is specified. No borrowed login, plaintext credentials or automatic spending.'}
 TRACE = {'A':'R01 R14','B':'R05 R06 R07 R12 R14','C':'R02 R03 R04',
          'D':'R01 R02 R03 R04 R05 R06 R07 R12 R13','F':'R08 R09 R10 R11 R12',
-         'G':'R14','V':'R14','E':'Roadmap','Q':'Roadmap'}
+         'G':'R14','V':'R14','E':'Roadmap','Q':'Roadmap','L':'Roadmap'}
 
 
 def require(value, why):
@@ -73,14 +75,14 @@ def intersects(t, u):
 
 def load_tasks():
     tasks = {}
-    for file in ['mvp', 'extensions', 'providers']:
+    for file in ['mvp', 'extensions', 'providers', 'launch']:
         for line in (PLAN / 'tasks' / (file + '.psv')).read_text().splitlines():
             parts = line.split('|')
             require(len(parts) == 10 and all(x.strip() == x and x for x in parts), line)
             key, prio, tier, size, links, path, title, change, oracle, gate = parts
             k, tier = key[0], int(tier)
             deps = [] if links == '-' else links.split(',')
-            require(re.fullmatch('[ABCDFVGEQ][0-9]{2}', key) and key not in tasks, key)
+            require(re.fullmatch('[ABCDFVGEQL][0-9]{2}', key) and key not in tasks, key)
             require(tier in MODELS and prio in ['P0','P1','P2','P3'], key)
             require((file == 'mvp') == (prio == 'P0'), key)
             require(len(set(deps)) == len(deps) and all(d in tasks for d in deps), key)
@@ -118,7 +120,7 @@ def load_tasks():
             command = 'make check'
             if path.endswith('.py'):
                 command += ' and python3 -m unittest discover -s Tests -p test_' + key.lower() + '.py'
-            if key not in ['A02','A03']:
+            if key not in ['A02','A03'] and k != 'L':
                 command += ' and swift build and scripts/swift-test.sh'
             if key in ['A05','A07','A08','D09','D10','F03','F12','V11','G06']:
                 command += ' and make app and codesign --verify --strict --verbose=2 build/Oncepath.app'
@@ -147,14 +149,15 @@ def load_tasks():
             scope = 'MVP' if prio == 'P0' else 'post-MVP'
             prompt = (
                 f'Oncepath {key} • {title} ({prio}, {scope}, Tier {tier}). Work only after {ready}. '
-                f'Check your assignment and completed predecessors {links}. Read {", ".join(reads)}. '
+                f'Check your assignment. Required predecessors — {links if deps else "none"}.\n\nRead {", ".join(reads)}. '
                 f'Inspect {", ".join(context) or "the clean planning baseline"} and predecessor handoffs. '
-                f'Use branch {branch} from verified main. Only edit {", ".join(own)}. '
-                f'Deliver {change.rstrip(".")}. {constraints} Do not edit other tasks, dependencies, shared state or contracts outside your ownership. '
-                f'Run {command}. Required proof — {oracle.rstrip(".")}. '
+                f'\n\nUse branch {branch} from verified main. Only edit {", ".join(own)}. '
+                f'\n\n{change.rstrip(".")}. {constraints} Do not edit other tasks, dependencies, shared state or contracts outside your ownership. '
+                f'\n\nRun {command}. Required proof — {oracle.rstrip(".")}. '
                 f'If a required test cannot run, record blocked and the exact missing evidence. {escalation} '
-                f'{update} Check staged diff and secrets, commit as “{commit}”, push that branch to verified private origin, compare SHA. '
-                f'{integrate} Done requires the stated evidence, review and verified integration. No publication.')
+                f'\n\n{update} Check staged diff and secrets, commit as “{commit}”, push that branch to verified private origin, compare SHA. '
+                f'\n\n{integrate} Done requires the stated evidence, review and verified integration. No publication.')
+            prompt = '\n'.join(line.rstrip() for line in prompt.splitlines())
             tasks[key] = dict(id=key,title=title,component=CODES[k],requirements=TRACE[k].split(),
                               priority=prio,scope=scope,tier=tier,models=MODELS[tier],dependencies=deps,
                               parallel_eligible=parallel,owned=own,inputs=context or ['Planning baseline'],
@@ -227,6 +230,7 @@ def backlog(tasks):
               '', '**Constraints** — '+t['constraints'], '', '**Escalation** — '+t['escalation'],
               '', '## Standalone coding prompt', '', '~~~text', t['prompt'], '~~~']
         files['planning/tasks/cards/'+k+'.md']='\n'.join(card)
+    rows.insert(3, '\nTask IDs refer to cards. In acceptance tests B01–B10 and F01–F10 also name synthetic benchmark cases and injected faults in benchmarks/cases.json. Use only the Requires column for task dependencies.\n')
     files['planning/tasks/README.md']='\n'.join(rows)
     files['planning/tasks/registry.json']=json.dumps(list(tasks.values()),ensure_ascii=False,indent=2)
     return files

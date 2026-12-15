@@ -2,6 +2,9 @@
 
 Open a task ID for the complete card and paste-ready prompt. Each task needs founder authorization for its scope. Check project-state for live assignments. The generated registry describes work, not completion.
 
+Task IDs refer to cards. In acceptance tests B01–B10 and F01–F10 also name synthetic benchmark cases and injected faults in benchmarks/cases.json. Use only the Requires column for task dependencies.
+
+
 | Task | Objective | Priority | Tier | Requires | Agent min | Human min |
 |---|---|---|---|---|---:|---:|
 | [A01](cards/A01.md) | Declare the SwiftPM target graph | P0 | T2 | None | 25–45 | 4–10 |
@@ -162,3 +165,11 @@ Open a task ID for the complete card and paste-ready prompt. Each task needs fou
 | [Q30](cards/Q30.md) | Assess MLX packaging and model provenance | P3 | T1 | Q20 | 25–45 | 8–18 |
 | [Q31](cards/Q31.md) | Prototype local MLX lifecycle boundaries | P3 | T1 | Q17, Q30 | 45–75 | 8–18 |
 | [Q32](cards/Q32.md) | Audit adapter readiness before live testing | P3 | T1 | Q19, Q22, Q23, Q24, Q25, Q27, Q29, Q31 | 25–45 | 20–45 |
+| [L01](cards/L01.md) | Audit the candidate for confidential material | P1 | T1 | G06 | 25–45 | 20–45 |
+| [L02](cards/L02.md) | Prepare an invitation-only study kit | P1 | T2 | G06 | 25–45 | 4–10 |
+| [L03](cards/L03.md) | Check pilot access and reporting readiness | P1 | T1 | L01, L02 | 25–45 | 20–45 |
+| [L04](cards/L04.md) | Evaluate voluntary reuse and comprehension | P1 | T2 | L03 | 25–45 | 20–45 |
+| [L05](cards/L05.md) | Review a genuine two-run demonstration | P1 | T2 | L04 | 25–45 | 20–45 |
+| [L06](cards/L06.md) | Prepare GitHub beta release notes | P1 | T2 | L05 | 25–45 | 4–10 |
+| [L07](cards/L07.md) | Draft the launch post and replies | P1 | T2 | L05 | 15–25 | 4–10 |
+| [L08](cards/L08.md) | Record a public-release decision | P1 | T1 | L06, L07 | 25–45 | 20–45 |

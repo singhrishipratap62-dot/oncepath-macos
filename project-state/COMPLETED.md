@@ -13,6 +13,7 @@ Only planning work is complete. All implementation, release and live benchmark r
 | f2d92e0, 99d05cb | Added extension, provider and MVP task seeds and resolved review issues. |
 | 1802713, 42c3141 | Compiled the registry, cards and graph, then corrected fixture order and test discovery. |
 | 599d649 | Generated and checked three schedules and rejected stale cards. |
+| ac743bd | Integrated the operating guide, board, quality checks and private manual CI. |
 | blueprint-v1 | Final planning controls, recovery, navigation, maintenance and verification. Resolve with `git rev-parse blueprint-v1^{}`. |
 
 Future completions require the task ID, merged SHA, actual checks and the corresponding handoff. A row in this log is never a substitute for a tested checkout.

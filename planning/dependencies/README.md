@@ -95,7 +95,7 @@ These are representative longest chains. Ties can create additional critical bra
 | V11 | 37 | V10 | V13 | Clean Mac account, no real credentials or personal store |
 | V12 | 31 | G05 | V13 | — |
 | V13 | 38 | V04, V05, V11, V12 | G06 | Independent reviewer and founder triage |
-| G06 | 39 | V13 | E01, E09, E15, E29, E35, E39, E44, E46, E48, Q01, Q02 | Founder accepts ready candidate or records a hold |
+| G06 | 39 | V13 | E01, E09, E15, E29, E35, E39, E44, E46, E48, Q01, Q02, L01, L02 | Founder accepts ready candidate or records a hold |
 | E01 | 40 | G06 | E02, E03 | Founder approves inert workflow sharing scope and threat review |
 | E02 | 41 | E01 | E04 | — |
 | E03 | 41 | E01 | E04 | — |
@@ -176,3 +176,11 @@ These are representative longest chains. Ties can create additional critical bra
 | Q30 | 42 | Q20 | Q31 | — |
 | Q31 | 44 | Q17, Q30 | Q32 | — |
 | Q32 | 47 | Q19, Q22, Q23, Q24, Q25, Q27, Q29, Q31 | — | Founder approves each selected provider, eligible account or licensed local model, exact synthetic input and any spending limit before a live trial |
+| L01 | 40 | G06 | L03 | Founder specifies candidate revision and review scope |
+| L02 | 40 | G06 | L03 | — |
+| L03 | 41 | L01, L02 | L04 | Founder approves the exact audience, access method and contact route independently |
+| L04 | 42 | L03 | L05 | Founder supplies anonymized aggregate outcomes from an approved pilot |
+| L05 | 43 | L04 | L06, L07 | Founder supplies authorized synthetic demonstration material for review only |
+| L06 | 44 | L05 | L08 | — |
+| L07 | 44 | L05 | L08 | — |
+| L08 | 45 | L06, L07 | — | Independent founder review of the exact public scope and materials |

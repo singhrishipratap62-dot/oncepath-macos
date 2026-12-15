@@ -7,8 +7,8 @@ All ranges are planning assumptions for active workdays after approval. No perso
 | Work | Cards | Tier 1 / 2 | Nominal tokens | Agent hours | Human hours |
 |---|---:|---:|---:|---:|---:|
 | MVP | 78 | 49 / 29 | 576,000–1,430,000 | 36.8–65.0 | 24.4–49.8 |
-| post-MVP | 80 | 61 / 19 | 672,000–1,645,000 | 39.3–69.0 | 13.5–30.7 |
-| all | 158 | 110 / 48 | 1,248,000–3,075,000 | 76.2–134.0 | 38.0–80.5 |
+| post-MVP | 88 | 64 / 24 | 715,000–1,756,000 | 42.5–74.7 | 15.4–35.0 |
+| all | 166 | 113 / 53 | 1,291,000–3,186,000 | 79.3–139.7 | 39.8–84.7 |
 
 | Plan | Agents | Assumed active hours/day | Token capacity/day | G04 first run | G05 saved replay | G06 qualified candidate |
 |---|---:|---:|---:|---:|---:|---:|
