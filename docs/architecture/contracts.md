@@ -13,7 +13,7 @@ Lock field names before parallel work. Durations use monotonic milliseconds in p
 | MacPorts.OCR | `recognize(ref) async throws -> [Line]` | Line has source ordinal, ordinal, literal, normalized rect and confidence. Text is untrusted. No effect methods. |
 | MacPorts.Planner | `capabilities() -> Availability`, `propose(PlanRequest) async throws -> Proposal` | Bounded enum intent or assignments of existing IDs. Unknown ID, extra field or repetition invalidates batch. |
 | Core.Review | `reduce(Draft,Edit) -> Draft`, `render(ApprovedLines,Recipe) -> Data` | Revision increments on any edit. UTF-8 NFC, LF, exactly one final newline. No markup. |
-| Core.Gate | `invalidate(reason)`, `consume(ticket,now,dispatch) throws` | Ticket binds session, effect, revision, payload hash, resource, expiry and nonce. One execution, no suspended dispatch. |
+| Core.Gate | `invalidate(reason)`, `admit(ticket,now,effectID) throws` | Ticket binds session, effect, revision, payload hash, resource, expiry and nonce. One irrevocable admission. No file IO under the lock. |
 | MacPorts.Writer | `prepare(bytes,target) -> Stage`, `publish(stage,ticket) -> Receipt`, `verify(receipt) -> Verification` | No user path. Verify file identity, SHA-256 and byte count. Receipt never asserts semantic correctness. |
 | Core.Recipes | `compile(VerifiedTrace,Choices) -> RecipeV1`, `bind(recipe,newInput) -> DraftPlan` | Deterministic reconstruction. Save requires separate UI decision. |
 | MacPorts.Store | `snapshot(project)`, `transact(change,expectedVersion)`, `forget(scope)`, `export(scope)` | Actor-serialized transactions. No stale writes. Local plaintext export requires preview and grant. |
@@ -34,8 +34,9 @@ SQLite foreign keys on, prepared parameters, single writer, transaction per chan
 | projects | id PK, sealedName, revision | Optional, until erased. Session-only project by default. |
 | preferences | (projectId,key) PK, sealedValue, source enum, revision, updated | Only opt-in grouping. Delete cascades on project removal. |
 | recipes | (id,version) PK, sealedBody, sealedTitle, category enum, provenance, created, state | Until user removes all versions. Builtins derive from bundled allowlist. |
-| journal | run PK, randomTargetId, phase, sealedDigest, byteCount, updated | Minimal crash reconciliation only. Purge after reconciliation, no replay. |
+| journal | run PK, randomStageId, randomTargetId, objectIdentity, phase, sealedDigest, byteCount, updated | Minimal crash reconciliation only. Purge after reconciliation, no replay. |
 | audit | run PK, day, outcome, stage, durationBucket, errorCode | Redacted for 7 days or earlier clear. No join to evidence or project name. |
-| patterns | (projectId,shape,day) PK, count, mutedUntil | 7-day buckets, mute expiry 14 days, delete on disable. No screenshot or text. |
+| patterns | (projectId,shape,day) PK, count | Seven UTC calendar days, erase on disable. |
+| mutes | (projectId,shape) PK, mutedUntil | Independent 14-day suppression. Erase on disable. No screenshot or text. |
 
 On erase invalidate active snapshots and permits before committing. Remove dependent counts, caches and revisions, checkpoint WAL and test closed/reopened database. Avoid forensic erasure promises for SSDs and backups. Keep output documents distinct from app memory. Reveal retained output location and let the user manage files. Plaintext export is user-owned data and cannot be recalled. No backup of session content. Never migrate a newer unsupported store in place.
