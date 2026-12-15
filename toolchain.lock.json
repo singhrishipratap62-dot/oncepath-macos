@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "planning": {
+    "python_min": "3.9",
+    "dependencies": [],
+    "verified_python": "3.15.2",
+    "git": "2.50.1",
+    "gh": "2.103.3"
+  },
+  "target": {
+    "architecture": "arm64",
+    "minimum_macos": "26.0",
+    "swift": "6.3",
+    "verified_sdk": "26.4",
+    "third_party_packages": []
+  }
+}
