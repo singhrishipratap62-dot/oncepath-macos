@@ -1,0 +1,29 @@
+# Risk and technical debt register
+
+All entries remain open unless marked resolved. P0 concerns block a claim of readiness until tested. Likelihood and impact are qualitative design judgments. The named integration gate owns retesting.
+
+| Risk | Likelihood / impact | Trigger and mitigation | Owner |
+|---|---|---|---|
+| Picker returns unverified scope or requires excessive grant | Medium / high | Confirm signed owner, singular filter, denial and revocation. Stop the live path on any uncertainty. Scope change needs founder approval. | G01 |
+| Local model unavailable, misinterprets tasks or changes across OS | High / high | Check eligibility, English, offline model and rules separately. Freeze fixtures and requalify after OS changes. | G01, G03 |
+| Ad hoc rebuild loses Keychain access or TCC continuity | High / high | Rehearse rebuild and key loss. Keep protected state closed and recover explicitly. | G02, V11 |
+| Consent races or uncertain crash output | Medium / critical | Independent fence tests and journal reconciliation. Zero unapproved or duplicate writes. | G02, V05 |
+| OCR misses numbers or reverses reading order | High / high | Show all omissions with evidence. Block ambiguous or unsupported layouts. Never claim verified facts. | G03 |
+| Plaintext output disclosed by backup or indexing | Medium / high | Plaintext warning, private directory, no raw evidence in learned records. Same-user compromise remains outside guarantee. | G04 |
+| Preference or count crosses projects | Medium / high | Exact scope, generation invalidation and restart tests. Never store unapproved data. | G05 |
+| Founder quota, testing time or second machine unavailable | High / high | Measure early, use sequential plan, borrow authorized test hardware or narrow verified claims by decision. No spending assumption. | G06 |
+| Saved extraction has weak repeat value | Medium / high | Manual baseline and return study. Interview users before expanding if retention or comprehension misses. | Founder |
+| Plan auth terms or regional eligibility change | High / medium | No P0 dependency. Recheck current authority, never import unrelated tokens. | Q01 |
+| Working name or license needs review | Unknown / high | No trademark clearance or outside contributions assumed. Confirm ownership, rights and name before publication. | Founder |
+
+## Debt with retirement triggers
+
+- TD1 • One unsandboxed process minimizes packaging work. Before accepting executable plugins or external tools, isolate code and contain egress (E39–E43).
+- TD2 • The closed linear schema handles one extraction family. Revisit only when repeat users justify a new operator. Require migration and negative tests (E01).
+- TD3 • Ad hoc source builds are less convenient and may lose permission continuity. Revisit after funding and a separate signing decision (E48).
+- TD4 • Swift platform coupling leaves Windows unvalidated. Reuse conformance fixtures before committing to a port (E44).
+- TD5 • Synthetic data cannot establish natural screenshot accuracy, accessibility across devices or retention. Seek consent for a separate pilot after qualification. Keep private material out of Git.
+
+## Resolved in design
+
+The review removed disk IO from the Stop lock, made staging journaled, separated 14-day mutes from seven-day counts, moved fixture generation before OCR, and placed sensitive tests under discoverable SwiftPM targets. Each still needs runtime evidence.

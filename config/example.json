@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "execution": "supervised",
+  "provider": "appleOnDevice",
+  "allowNetwork": false,
+  "allowBackground": false,
+  "rememberPreferences": false,
+  "observeVerifiedRuns": false,
+  "historyDays": 7,
+  "windowInput": "askEachTime",
+  "microphone": false,
+  "allowUnconfirmedEffects": false
+}
