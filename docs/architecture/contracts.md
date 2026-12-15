@@ -36,6 +36,6 @@ SQLite foreign keys on, prepared parameters, single writer, transaction per chan
 | recipes | (id,version) PK, sealedBody, sealedTitle, category enum, provenance, created, state | Until user removes all versions. Builtins derive from bundled allowlist. |
 | journal | run PK, randomTargetId, phase, sealedDigest, byteCount, updated | Minimal crash reconciliation only. Purge after reconciliation, no replay. |
 | audit | run PK, day, outcome, stage, durationBucket, errorCode | Redacted for 7 days or earlier clear. No join to evidence or project name. |
-| patterns | (shape,day) PK, count, mutedUntil | 7-day buckets, mute expiry 14 days, delete on disable. No screenshot or text. |
+| patterns | (projectId,shape,day) PK, count, mutedUntil | 7-day buckets, mute expiry 14 days, delete on disable. No screenshot or text. |
 
 On erase invalidate active snapshots and permits before committing. Remove dependent counts, caches and revisions, checkpoint WAL and test closed/reopened database. Avoid forensic erasure promises for SSDs and backups. Keep output documents distinct from app memory. Reveal retained output location and let the user manage files. Plaintext export is user-owned data and cannot be recalled. No backup of session content. Never migrate a newer unsupported store in place.
