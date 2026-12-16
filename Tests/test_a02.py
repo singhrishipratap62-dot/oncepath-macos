@@ -1,6 +1,8 @@
 import copy
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -89,6 +91,34 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
         manifest["schema"] = "oncepath.benchmarks.v99"
         with self.assertRaises(validate.ManifestValidationError):
             validate.validate_manifest(manifest)
+
+    def test_cli_rejects_invalid_fresh_coverage_and_oversized_values(self):
+        tests = (
+            ("fresh_tokens", "Juniper", None, "do not change source row a1"),
+            ("generator", "jpeg_quality", 10**400, "generator.jpeg_quality"),
+            ("generator", "canvas", "9" * 5000 + "x1", "generator.canvas"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cases.json"
+            for section, field, value, error in tests:
+                with self.subTest(section=section, field=field):
+                    manifest = copy.deepcopy(self.base_manifest)
+                    if value is None:
+                        del manifest[section][field]
+                    else:
+                        manifest[section][field] = value
+                    path.write_text(json.dumps(manifest), encoding="utf-8")
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "benchmarks" / "validate.py"), str(path)],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertTrue(result.stderr.startswith("Manifest validation failed: "))
+                    self.assertIn(error, result.stderr)
+                    self.assertEqual(len(result.stderr.splitlines()), 1)
 
     def test_rejects_malformed_generator_settings(self):
         bad_cases = [

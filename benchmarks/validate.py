@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import sys
 from pathlib import Path
@@ -73,13 +72,11 @@ def _require_int(value: Any, label: str, *, minimum: int = 0) -> int:
     return value
 
 
-def _require_unit_number(value: Any, label: str) -> float:
+def _require_unit_number(value: Any, label: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ManifestValidationError(f"{label} must be a finite number")
-    number = float(value)
-    if not math.isfinite(number) or number <= 0.0 or number > 1.0:
+    if not 0 < value <= 1:
         raise ManifestValidationError(f"{label} must be in (0.0, 1.0]")
-    return number
 
 
 def _validate_generator(raw: Any) -> None:
@@ -89,10 +86,12 @@ def _validate_generator(raw: Any) -> None:
             raise ManifestValidationError(f"generator missing required key: {key}")
 
     canvas = _require_non_empty_str(generator["canvas"], "generator.canvas")
-    canvas_match = re.fullmatch(r"(\d+)x(\d+)", canvas)
-    if not canvas_match or int(canvas_match.group(1)) <= 0 or int(canvas_match.group(2)) <= 0:
+    canvas_match = re.fullmatch(r"([0-9]{1,10})x([0-9]{1,10})", canvas)
+    if not canvas_match or any(
+        not 1 <= int(dimension) <= 2_147_483_647 for dimension in canvas_match.groups()
+    ):
         raise ManifestValidationError(
-            "generator.canvas must be '<width>x<height>' with positive integers"
+            "generator.canvas must be '<width>x<height>' with dimensions in 1..2147483647"
         )
 
     for color_key in ("background", "foreground"):
@@ -123,13 +122,12 @@ def _validate_generator(raw: Any) -> None:
         _require_non_empty_str(desc, f"generator.variants[{name!r}]")
 
 
-def _validate_sources(raw: Any) -> tuple[set[str], list[str]]:
+def _validate_sources(raw: Any) -> tuple[set[str], dict[str, str]]:
     sources = _require_dict(raw, "sources")
     if not sources:
         raise ManifestValidationError("sources must not be empty")
 
-    seen_row_ids: set[str] = set()
-    all_texts: list[str] = []
+    row_texts: dict[str, str] = {}
 
     for source_key, raw_rows in sources.items():
         _require_non_empty_str(source_key, "sources key")
@@ -142,14 +140,12 @@ def _validate_sources(raw: Any) -> tuple[set[str], list[str]]:
             row_id = _require_non_empty_str(
                 row.get("id"), f"sources[{source_key!r}][{idx}].id"
             )
-            if row_id in seen_row_ids:
+            if row_id in row_texts:
                 raise ManifestValidationError(f"Duplicate source row id: {row_id}")
-            seen_row_ids.add(row_id)
 
-            text = _require_non_empty_str(
+            row_texts[row_id] = _require_non_empty_str(
                 row.get("text"), f"sources[{source_key!r}][{idx}].text"
             )
-            all_texts.append(text)
 
             truth = _require_non_empty_str(
                 row.get("truth"), f"sources[{source_key!r}][{idx}].truth"
@@ -159,10 +155,10 @@ def _validate_sources(raw: Any) -> tuple[set[str], list[str]]:
                     f"Invalid truth value {truth!r} in row {row_id}"
                 )
 
-    return set(sources), all_texts
+    return set(sources), row_texts
 
 
-def _validate_fresh_tokens(raw: Any, source_texts: list[str]) -> None:
+def _validate_fresh_tokens(raw: Any, row_texts: dict[str, str]) -> None:
     tokens = _require_dict(raw, "fresh_tokens")
     if not tokens:
         raise ManifestValidationError("fresh_tokens must not be empty")
@@ -180,7 +176,7 @@ def _validate_fresh_tokens(raw: Any, source_texts: list[str]) -> None:
                 f"Duplicate fresh_tokens replacement value: {repl!r}"
             )
         seen_replacements.add(repl)
-        if not any(orig in text for text in source_texts):
+        if not any(orig in text for text in row_texts.values()):
             raise ManifestValidationError(
                 f"fresh_tokens key {orig!r} does not appear in any source row"
             )
@@ -190,6 +186,13 @@ def _validate_fresh_tokens(raw: Any, source_texts: list[str]) -> None:
         raise ManifestValidationError(
             f"fresh_tokens keys and replacements overlap: {sorted(overlap)}"
         )
+
+    for row_id, text in row_texts.items():
+        fresh = text
+        for original, replacement in tokens.items():
+            fresh = fresh.replace(original, replacement)
+        if fresh == text:
+            raise ManifestValidationError(f"fresh_tokens do not change source row {row_id}")
 
 
 def _validate_cases(raw: Any, valid_source_keys: set[str]) -> set[str]:
@@ -290,8 +293,8 @@ def validate_manifest(data: Any) -> dict[str, int]:
     _require_non_empty_str(manifest["language"], "language")
 
     _validate_generator(manifest["generator"])
-    valid_source_keys, source_texts = _validate_sources(manifest["sources"])
-    _validate_fresh_tokens(manifest["fresh_tokens"], source_texts)
+    valid_source_keys, row_texts = _validate_sources(manifest["sources"])
+    _validate_fresh_tokens(manifest["fresh_tokens"], row_texts)
     case_ids = _validate_cases(manifest["cases"], valid_source_keys)
     fault_ids = _validate_faults(manifest["faults"], case_ids)
 
@@ -301,7 +304,7 @@ def validate_manifest(data: Any) -> dict[str, int]:
 
     return {
         "sources": len(valid_source_keys),
-        "rows": len(source_texts),
+        "rows": len(row_texts),
         "cases": len(case_ids),
         "faults": len(fault_ids),
     }
@@ -315,6 +318,8 @@ def validate_file(path: Path) -> dict[str, int]:
         raise ManifestValidationError(f"Unable to read manifest {path}: {exc}") from exc
     except json.JSONDecodeError as exc:
         raise ManifestValidationError(f"Invalid JSON in {path}: {exc}") from exc
+    except ValueError as exc:
+        raise ManifestValidationError(f"Unable to decode manifest {path}") from exc
     return validate_manifest(raw)
 
 
