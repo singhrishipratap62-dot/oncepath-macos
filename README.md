@@ -14,7 +14,7 @@ Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the
 
 ## Start here
 
-[Copy the reusable coding prompt](SESSION.md) and replace only the model name. The session selects authorized work from the current board.
+[Copy the reusable coding prompt](SESSION.md) and paste it unchanged. The agent identifies its current model, checks its capabilities and selects authorized work from the live board.
 
 1. Read [AGENTS.md](AGENTS.md), [current sprint](project-state/CURRENT_SPRINT.md) and [known issues](project-state/KNOWN_ISSUES.md).
 2. Run `make check` and `make next` with Git, make and Python 3.9+. These check planning artifacts and display the board. There is no product build target yet.

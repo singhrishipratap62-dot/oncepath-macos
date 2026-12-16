@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from route import model_tier, route
+from route import route
+from model_fit import identify, tier_for, MODELS, ADVANCED
 from verify import read
 
 
@@ -26,13 +27,39 @@ class SessionRouting(unittest.TestCase):
             self.board["done"][key] = "1" * 40
 
     def test_model_names(self):
-        self.assertEqual(model_tier("GPT-6.3-Astra"), 1)
-        self.assertEqual(model_tier("claude-sonnet-5-5"), 2)
-        self.assertEqual(model_tier("Gemini 4 Hydrogen"), 2)
-        self.assertIsNone(model_tier("Unknown Pro"))
-        self.assertEqual(model_tier("Other", 2), 2)
+        for tier, names in MODELS.items():
+            for name in names:
+                self.assertEqual(identify(name, environ={})["tier"], tier)
+        for name, tier in [("GPT-6.3-Astra", 1), ("claude-sonnet-5-5", 2),
+                           ("Gemini 4 Hydrogen", 2), ("google/gemini-4-neon-xhigh", 1),
+                           ("anthropic/claude-opus-4-8", 1), ("mistral-large-4-0", 1),
+                           ("deepseek/deepseek-v4.1-flash-1214", 2)]:
+            self.assertEqual(identify(name, environ={})["tier"], tier)
         with self.assertRaises(ValueError):
-            model_tier("GPT-6.2 Sol", 1)
+            identify("GPT-6.2 Sol", capabilities=ADVANCED, basis="provider-docs", environ={})
+
+    def test_no_user_input_and_conflicting_metadata(self):
+        for key in ("OPENAI_MODEL", "CODEX_MODEL", "ANTHROPIC_MODEL", "GEMINI_MODEL"):
+            self.assertEqual(identify(environ={key: "GPT-6.3 Astra"})["status"], "needs_identity")
+        env = {"ONCEPATH_SESSION_MODEL": "openai/gpt-6.2-sol"}
+        self.assertEqual(identify(environ=env)["tier"], 2)
+        self.assertEqual(identify("GPT-6.2 Sol", environ=env)["tier"], 2)
+        self.assertEqual(identify("GPT-6.2 Astra", environ=env)["status"], "needs_identity")
+        for name in ("", "Auto", "GPT-6.2", "Codex", "provider/default"):
+            self.assertEqual(identify(name, environ={})["status"], "needs_identity")
+
+    def test_provider_independent_assessment(self):
+        for name in ("Unknown Pro", "gpt-63-astra", "other/gpt-6.3-astra", "Gemini 4 Vision"):
+            self.assertEqual(identify(name, environ={})["status"], "needs_capabilities")
+        def evaluate(*facts):
+            return identify("NewProvider/Model-X", capabilities=facts,
+                            basis="provider-docs", environ={})
+        self.assertEqual(evaluate("tools")["status"], "insufficient_evidence")
+        self.assertEqual(evaluate("coding", "tools")["tier"], 2)
+        self.assertEqual(evaluate("coding", "tools", "complex-engineering")["tier"], 2)
+        self.assertEqual(evaluate(*ADVANCED)["tier"], 1)
+        self.assertIsNone(identify("Unknown Pro", capabilities=ADVANCED, environ={})["tier"])
+        self.assertIsNone(tier_for({"complex-engineering", "sustained-reasoning"}))
 
     def test_first_choices(self):
         self.assertEqual([t["id"] for t in self.result(1)["candidates"]], ["A03"])

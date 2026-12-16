@@ -2,27 +2,9 @@
 """Read-only model routing for a single Oncepath coding session."""
 import argparse
 import json
-import re
-
-from plan import MODELS, intersects
+from model_fit import ADVANCED, MODELS, SOURCES, identify
+from plan import intersects
 from verify import read, ready
-
-
-def normalize(name):
-    return re.sub(r"[\s._-]+", "", name.casefold())
-
-
-def model_tier(name, equivalent=None):
-    aliases = {"claudefable52": 1, "fable52": 1}
-    for tier, names in MODELS.items():
-        for model in names:
-            aliases[normalize(model)] = tier
-            if model.startswith("Claude "):
-                aliases[normalize(model[7:])] = tier
-    known = aliases.get(normalize(name))
-    if known and equivalent and known != equivalent:
-        raise ValueError("A documented model cannot override its tier")
-    return known or equivalent
 
 
 def route(tasks, board, tier, lanes):
@@ -70,22 +52,32 @@ def route(tasks, board, tier, lanes):
                              and k not in board["active"] and k not in board["blocked"]})
 
 
+def select(tasks, board, lanes, model=None, **evidence):
+    _, eligible = ready(tasks, board)
+    if not eligible or len(board["active"]) >= lanes:
+        return {"status": "waiting" if board["authorized"] else "no_authorized_work",
+                "active": board["active"], "blocked": board["blocked"]}
+    fit = identify(model, **evidence)
+    if not fit["tier"]:
+        return {**fit, "guide": "planning/model-allocation/README.md"}
+    return {**route(tasks, board, fit["tier"], lanes), "assessment": fit}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model")
-    parser.add_argument("--equivalent-tier", type=int, choices=[1,2],
-                        help="Only for an unlisted model with established capabilities")
+    parser.add_argument("model", nargs="?", help="Exact executor ID from current session metadata")
+    parser.add_argument("--basis", choices=SOURCES)
+    parser.add_argument("--capabilities", nargs="+", choices=sorted(ADVANCED), default=[])
     args = parser.parse_args()
+    tasks = {t["id"]: t for t in read("planning/tasks/registry.json")}
+    board = read("project-state/board.json")
+    lanes = read("planning/sprints/schedule.json")["plans"]["Balanced"]["lanes"]
     try:
-        tier = model_tier(args.model, args.equivalent_tier)
+        result = select(tasks, board, lanes, args.model,
+                        capabilities=args.capabilities, basis=args.basis)
     except ValueError as error:
         parser.error(str(error))
-    if not tier:
-        print(json.dumps(dict(status="unclassified", guide="planning/model-allocation/README.md")))
-        return
-    tasks = {t["id"]: t for t in read("planning/tasks/registry.json")}
-    lanes = read("planning/sprints/schedule.json")["plans"]["Balanced"]["lanes"]
-    print(json.dumps(route(tasks, read("project-state/board.json"), tier, lanes), indent=2))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

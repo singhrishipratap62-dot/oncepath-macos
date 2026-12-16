@@ -1,6 +1,6 @@
 # Work register
 
-Open a task ID for the complete card and paste-ready prompt. Each task needs founder authorization for its scope. Check project-state for live assignments. The generated registry describes work, not completion.
+Open a task ID for the complete card and paste-ready prompt. Each task needs founder authorization for its scope. Check project-state for live assignments. Tier depends on demonstrated coding capability. The registry’s models are examples. See [model selection](../model-allocation/README.md). The board tracks completion.
 
 Task IDs refer to cards. In acceptance tests B01–B10 and F01–F10 also name synthetic benchmark cases and injected faults in benchmarks/cases.json. Use only the Requires column for task dependencies.
 

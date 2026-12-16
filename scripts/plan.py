@@ -7,6 +7,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from model_fit import MODELS
+
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / 'planning'
 ORDER = 'ABCDFV'
@@ -14,8 +16,6 @@ STAGES = ['Build and feasibility', 'Safe effects', 'Screen evidence',
           'Private first run', 'Learning and replay', 'Release qualification']
 CODES = dict(zip(ORDER, STAGES))
 CODES.update(G='Integration review', E='Extensions', Q='Providers', L='Beta and release')
-MODELS = {1: ['GPT-6.3 Astra', 'Claude Opus 5.5', 'Gemini 4 Carbon'],
-          2: ['GPT-6.2 Sol', 'Claude Sonnet 5.5', 'Gemini 4 Hydrogen']}
 REVIEW = {'V07': [240, 420], 'V08': [240, 420], 'V09': [120, 240],
           'V10': [90, 180], 'V11': [75, 150], 'V13': [60, 120],
           'D10': [30, 60], 'A07': [20, 45], 'A08': [15, 30]}
@@ -159,7 +159,7 @@ def load_tasks():
                 f'\n\n{integrate} Done requires the stated evidence, review and verified integration. No publication.')
             prompt = '\n'.join(line.rstrip() for line in prompt.splitlines())
             tasks[key] = dict(id=key,title=title,component=CODES[k],requirements=TRACE[k].split(),
-                              priority=prio,scope=scope,tier=tier,models=MODELS[tier],dependencies=deps,
+                              priority=prio,scope=scope,tier=tier,models=MODELS[tier],model_policy='capability-based',dependencies=deps,
                               parallel_eligible=parallel,owned=own,inputs=context or ['Planning baseline'],
                               change=change,constraints=constraints,outputs=own,
                               acceptance=[oracle,'Required checks pass and checkpoint is verified on private origin.'],
@@ -213,14 +213,14 @@ def dependencies(tasks):
 
 def backlog(tasks):
     rows=['# Work register','',
-          'Open a task ID for the complete card and paste-ready prompt. Each task needs founder authorization for its scope. Check project-state for live assignments. The generated registry describes work, not completion.',
+          'Open a task ID for the complete card and paste-ready prompt. Each task needs founder authorization for its scope. Check project-state for live assignments. Tier depends on demonstrated coding capability. The registry’s models are examples. See [model selection](../model-allocation/README.md). The board tracks completion.',
           '', '| Task | Objective | Priority | Tier | Requires | Agent min | Human min |','|---|---|---|---|---|---:|---:|']
     files={}
     for k,t in tasks.items():
         deps=', '.join(t['dependencies']) or 'None'
         rows.append(f'| [{k}](cards/{k}.md) | {t["title"]} | {t["priority"]} | T{t["tier"]} | {deps} | {fmt(t["minutes"])} | {fmt(t["human_minutes"])} |')
         card=[f'# {k} • {t["title"]}', '',
-              f'{t["component"]} · {t["scope"]} · {t["priority"]} · {t["complexity"]} · Tier {t["tier"]} · {", ".join(t["models"])}',
+              f'{t["component"]} · {t["scope"]} · {t["priority"]} · {t["complexity"]} · Tier {t["tier"]} · [Any qualifying model](../../model-allocation/README.md)',
               '', f'{fmt(t["tokens"])} tokens · {fmt(t["minutes"])} agent minutes · {fmt(t["human_minutes"])} human minutes',
               '', '**Requires** — '+deps+'. '+t['gate']+'.',
               '', '**Parallel work** — '+('Allowed with distinct files and independent resources after dependencies.' if t['parallel_eligible'] else 'Serial checkpoint or exclusive human test session.'),

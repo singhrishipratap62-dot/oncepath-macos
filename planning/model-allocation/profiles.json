@@ -1,0 +1,262 @@
+{
+  "reviewed": "2026-12-16",
+  "profiles": [
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "aliases": [
+        "Opus 5.5",
+        "anthropic.claude-opus-5-5"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "provider": "google",
+      "aliases": [
+        "gemini-4-carbon-high"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://aistudio.google.com/docs/models"
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "aliases": [
+        "Sonnet 5.5",
+        "anthropic.claude-sonnet-5-5"
+      ],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "provider": "google",
+      "aliases": [
+        "gemini-4-hydrogen-medium"
+      ],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://aistudio.google.com/docs/models"
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "name": "GPT-6 Astra",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+    },
+    {
+      "name": "GPT-6.1 Sol",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+    },
+    {
+      "name": "GPT-6 Sol",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-sol"
+    },
+    {
+      "name": "GPT-5.5",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.5"
+    },
+    {
+      "name": "GPT-5.4 mini",
+      "provider": "openai",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "provider": "anthropic",
+      "aliases": [
+        "Fable 5.2",
+        "global.anthropic.claude-fable-5-2"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/overview"
+    },
+    {
+      "name": "Claude Opus 5",
+      "provider": "anthropic",
+      "aliases": [
+        "Opus 5"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/opus-5/overview"
+    },
+    {
+      "name": "Claude Opus 4.8",
+      "provider": "anthropic",
+      "aliases": [
+        "Opus 4.8"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://claude.com/changelog/claude-opus-4-8"
+    },
+    {
+      "name": "Claude Sonnet 5",
+      "provider": "anthropic",
+      "aliases": [
+        "Sonnet 5"
+      ],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "provider": "anthropic",
+      "aliases": [
+        "Sonnet 4.6"
+      ],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "provider": "google",
+      "aliases": [
+        "gemini-4-neon-xhigh"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://aistudio.google.com/docs/models/gemini-4-neon"
+    },
+    {
+      "name": "Gemini 3.6 Flash",
+      "provider": "google",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://aistudio.google.com/docs/models/gemini-3.6-flash"
+    },
+    {
+      "name": "Mistral Large 4",
+      "provider": "mistralai",
+      "aliases": [
+        "mistral-large-4-0"
+      ],
+      "capabilities": [
+        "coding",
+        "tools",
+        "complex-engineering",
+        "sustained-reasoning"
+      ],
+      "source": "https://docs.mistral.ai/models/mistral-large-4-0"
+    },
+    {
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "deepseek",
+      "aliases": [],
+      "capabilities": [
+        "coding",
+        "tools"
+      ],
+      "source": "https://api-docs.deepseek.com/updates/"
+    }
+  ]
+}

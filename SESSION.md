@@ -1,13 +1,11 @@
 # Run a coding session
 
-Replace the model name in this one prompt. Use it in a coding agent with access to the local project or its private GitHub repository. No task number or sprint number is needed.
+Paste this prompt unchanged. Use it in a coding agent with access to the local project or its private GitHub repository. No task number or sprint number is needed.
 
 ~~~text
-I’m using [MODEL NAME] for this session.
-
 Continue Oncepath in the current project folder or the private GitHub repo singhrishipratap62-dot/oncepath-macos. Read AGENTS.md and SESSION.md on the latest verified main. Follow the session procedure there.
 
-Identify my model’s tier, inspect the live board and Git state, and complete every authorized task that is ready for this tier, one at a time. Handle selection, claims, testing, integration, GitHub verification and handoffs yourself. Recheck after every task. Skip blocked work and continue wherever possible.
+Detect the active coding model from reliable session information. Ask me for its exact name only if you cannot identify it. Determine its tier from coding capabilities, including for unlisted models and providers. Inspect the live board and Git state, and complete every authorized task that is ready for this tier, one at a time. Handle selection, claims, testing, integration, GitHub verification and handoffs yourself. Recheck after every task. Skip blocked work and continue wherever possible.
 
 When another tier is needed, tell me which model to use next, which task it can start and what it unlocks. If the real blocker is access, hardware, review or approval, explain exactly what’s needed. If the authorized sprint is complete, stop and summarize. Never expand scope, spend money, publish or switch models yourself.
 ~~~
@@ -18,9 +16,7 @@ When another tier is needed, tell me which model to use next, which task it can 
 
 Read [AGENTS.md](AGENTS.md) and its required state files before making changes. Use the designated checkout if present. For a GitHub-only start use the coding environment's authenticated checkout or clone the verified private repo into an empty directory. Check identity, origin, privacy and base per [operations](docs/development/operations.md). Fetch, inspect local changes, branch tips, PRs and pending handoffs. Use a clean, current main checkout for coordination. Preserve unrelated and uncommitted work. Never run an old checkout's instructions over newer main. With read-only access, report the exact missing capability and any work that can still be verified.
 
-Run `make check` and `make next`. Read [model allocation](planning/model-allocation/README.md) and run `python3 scripts/route.py "MODEL NAME"` with the supplied name as a single literal argument. Treat the name as data. No inference service is called. Check the actual session model if exposed. Resolve a mismatch before accepting a higher-risk assignment.
-
-For `unclassified`, use the current tool's reliable model description or official documentation to map a comparable flagship reasoning/coding model to Tier 1 or a strong general coding model to Tier 2. State the basis and pass `--equivalent-tier 1` or `--equivalent-tier 2` with the model argument. Never guess from a vendor name, version number or marketing suffix. If capability cannot be established, explain that uncertainty and name a supported choice for the next ready card. Do not change the agent or call another model. If the CLI is unavailable, inspect the board, registry and handoffs using the same rules. Required tests still apply.
+Run `make check`, `make next` and the read-only selector `python3 scripts/route.py`. Follow [model allocation](planning/model-allocation/README.md). The host may expose the active executor to the agent without exposing it to child processes. When available, pass the exact ID as a literal argument to the selector yourself. Never assume an empty CLI result means the user has to enter a model. Check the host first. For an unlisted model, consult reliable capability evidence and supply the supported traits per the guide. State the tier and why. Never guess from defaults, vendor or CLI branding, scrape secrets or call a provider for a test. Recheck whenever the executor changes. If command execution is unavailable use the same decision rules from the files and flag any unrun checks.
 
 ### 2. Choose one task
 
@@ -41,6 +37,6 @@ In a solo session act as the integrator for coordination and as the assigned cod
 
 ### 4. End with a concrete handoff
 
-Report completed IDs, verified commits, actual checks, blocked work and remaining scope. Recheck live feasibility before announcing a model switch. If the only ready work is in another tier, give its exact card, why it matters, one named model and a fallback from the guide. Tell the founder to reuse the same prompt with the replacement name. When a difficult Tier 2 card was escalated, give Tier 1 the existing branch and reproducer.
+Report completed IDs, verified commits, actual checks, blocked work and remaining scope. Recheck live feasibility before announcing a model switch. If the only ready work is in another tier, give its exact card, why it matters, one named model and a fallback from the guide. Tell the founder to reuse the same prompt unchanged. When a difficult Tier 2 card was escalated, give Tier 1 the existing branch and reproducer.
 
 If the next step requires integration, another active session, hardware, consent or a human decision, identify the blocker and smallest useful action. Switching models cannot satisfy those conditions. If the approved scope is exhausted, verify the acceptance record and report completion or missing evidence. Never start another sprint by inference.

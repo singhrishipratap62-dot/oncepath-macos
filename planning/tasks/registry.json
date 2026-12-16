@@ -13,8 +13,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [],
     "parallel_eligible": true,
     "owned": [
@@ -102,8 +110,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [],
     "parallel_eligible": true,
     "owned": [
@@ -180,8 +196,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [],
     "parallel_eligible": true,
     "owned": [
@@ -255,8 +280,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A01"
     ],
@@ -334,8 +368,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A01"
     ],
@@ -417,8 +459,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A04"
     ],
@@ -496,8 +547,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A05"
     ],
@@ -577,8 +637,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A05"
     ],
@@ -656,8 +725,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A06"
     ],
@@ -738,8 +815,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A01",
       "A02"
@@ -819,8 +904,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A02",
       "A03",
@@ -910,8 +1004,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G01"
     ],
@@ -991,8 +1094,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G01"
     ],
@@ -1072,8 +1184,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G01"
     ],
@@ -1153,8 +1274,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G01"
     ],
@@ -1234,8 +1364,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B04"
     ],
@@ -1315,8 +1454,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B03"
     ],
@@ -1396,8 +1544,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B01",
       "B02"
@@ -1479,8 +1636,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B05",
       "B06"
@@ -1562,8 +1728,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B03",
       "B07",
@@ -1647,8 +1822,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B08",
       "B09"
@@ -1730,8 +1914,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B10"
     ],
@@ -1811,8 +2004,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B06"
     ],
@@ -1892,8 +2093,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B10"
     ],
@@ -1969,8 +2179,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "B11",
       "B12",
@@ -2052,8 +2271,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G02"
     ],
@@ -2133,8 +2361,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G02"
     ],
@@ -2214,8 +2451,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G02"
     ],
@@ -2295,8 +2540,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C01"
     ],
@@ -2376,8 +2630,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C02"
     ],
@@ -2457,8 +2720,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C03",
       "C04",
@@ -2542,8 +2813,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C03"
     ],
@@ -2623,8 +2902,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G02"
     ],
@@ -2704,8 +2991,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G02"
     ],
@@ -2785,8 +3081,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C09"
     ],
@@ -2866,8 +3171,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C08",
       "C10"
@@ -2949,8 +3263,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C07",
       "C11"
@@ -3032,8 +3354,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C12"
     ],
@@ -3113,8 +3443,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C06",
       "C12"
@@ -3196,8 +3535,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "C13",
       "C14"
@@ -3284,8 +3632,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3370,8 +3727,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3456,8 +3821,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3542,8 +3915,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3628,8 +4009,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3714,8 +4104,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G03"
     ],
@@ -3800,8 +4198,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "D01"
     ],
@@ -3886,8 +4293,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "D01"
     ],
@@ -3972,8 +4387,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "D02",
       "D03",
@@ -4072,8 +4496,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "D09"
     ],
@@ -4148,8 +4580,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "D10"
     ],
@@ -4230,8 +4671,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G04"
     ],
@@ -4312,8 +4762,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F01"
     ],
@@ -4394,8 +4853,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F01"
     ],
@@ -4478,8 +4945,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F01"
     ],
@@ -4560,8 +5036,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G04"
     ],
@@ -4642,8 +5127,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F05"
     ],
@@ -4724,8 +5218,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F05"
     ],
@@ -4806,8 +5309,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F07"
     ],
@@ -4888,8 +5400,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F02",
       "F04",
@@ -4974,8 +5495,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F02",
       "F03",
@@ -5060,8 +5589,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F06",
       "F08"
@@ -5144,8 +5681,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F09",
       "F10",
@@ -5232,8 +5778,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F12"
     ],
@@ -5310,8 +5865,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "F13"
     ],
@@ -5388,8 +5952,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G05"
     ],
@@ -5468,8 +6040,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G05"
     ],
@@ -5548,8 +6128,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G05"
     ],
@@ -5628,8 +6217,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G05"
     ],
@@ -5708,8 +6306,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "A10",
       "V02",
@@ -5792,8 +6398,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V04",
       "V05",
@@ -5874,8 +6488,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V07"
     ],
@@ -5952,8 +6574,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V08"
     ],
@@ -6030,8 +6660,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V09"
     ],
@@ -6108,8 +6746,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V10"
     ],
@@ -6186,8 +6833,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G05"
     ],
@@ -6264,8 +6919,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V04",
       "V05",
@@ -6348,8 +7012,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "V13"
     ],
@@ -6428,8 +7101,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -6504,8 +7186,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E01"
     ],
@@ -6582,8 +7272,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E01"
     ],
@@ -6660,8 +7359,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E02",
       "E03"
@@ -6740,8 +7448,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E04"
     ],
@@ -6818,8 +7534,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E04"
     ],
@@ -6896,8 +7621,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E06"
     ],
@@ -6974,8 +7708,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E05",
       "E07"
@@ -7054,8 +7796,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -7130,8 +7881,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E09"
     ],
@@ -7208,8 +7968,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E10"
     ],
@@ -7286,8 +8055,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E11"
     ],
@@ -7364,8 +8142,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E12"
     ],
@@ -7442,8 +8228,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E13"
     ],
@@ -7518,8 +8312,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -7594,8 +8397,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E15"
     ],
@@ -7672,8 +8484,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E16"
     ],
@@ -7750,8 +8570,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E16"
     ],
@@ -7828,8 +8657,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E17",
       "E18"
@@ -7908,8 +8746,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E19"
     ],
@@ -7986,8 +8833,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E20"
     ],
@@ -8064,8 +8920,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E21"
     ],
@@ -8142,8 +9007,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E21"
     ],
@@ -8220,8 +9094,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E22",
       "E23"
@@ -8298,8 +9181,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E17"
     ],
@@ -8376,8 +9268,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E25"
     ],
@@ -8454,8 +9354,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E26"
     ],
@@ -8532,8 +9441,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E27",
       "E06"
@@ -8612,8 +9529,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -8690,8 +9616,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E29"
     ],
@@ -8768,8 +9703,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E30"
     ],
@@ -8846,8 +9789,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E31"
     ],
@@ -8924,8 +9876,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E32"
     ],
@@ -9002,8 +9963,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E33"
     ],
@@ -9080,8 +10049,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -9156,8 +10134,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E35"
     ],
@@ -9234,8 +10221,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E36"
     ],
@@ -9312,8 +10308,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E37"
     ],
@@ -9390,8 +10394,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -9466,8 +10479,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E39"
     ],
@@ -9544,8 +10566,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E40"
     ],
@@ -9622,8 +10653,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E40"
     ],
@@ -9700,8 +10740,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E41",
       "E42"
@@ -9778,8 +10827,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -9854,8 +10912,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E08"
     ],
@@ -9930,8 +10997,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -10006,8 +11082,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "E46"
     ],
@@ -10082,8 +11166,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -10158,8 +11251,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -10235,8 +11337,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -10314,8 +11424,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q02"
     ],
@@ -10393,8 +11512,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q02"
     ],
@@ -10472,8 +11600,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q03"
     ],
@@ -10551,8 +11688,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q01",
       "Q04"
@@ -10632,8 +11778,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q06"
     ],
@@ -10711,8 +11866,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q03",
       "Q07"
@@ -10792,8 +11956,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q08"
     ],
@@ -10871,8 +12044,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q09"
     ],
@@ -10950,8 +12132,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q10"
     ],
@@ -11029,8 +12220,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q09"
     ],
@@ -11108,8 +12307,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q05",
       "Q12"
@@ -11189,8 +12397,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q01",
       "Q11",
@@ -11272,8 +12488,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q13",
       "Q14"
@@ -11353,8 +12578,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q15"
     ],
@@ -11430,8 +12664,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q05"
     ],
@@ -11509,8 +12752,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q17"
     ],
@@ -11588,8 +12840,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q18"
     ],
@@ -11667,8 +12927,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q01"
     ],
@@ -11744,8 +13013,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q04",
       "Q17",
@@ -11827,8 +13105,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q21"
     ],
@@ -11906,8 +13193,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q21"
     ],
@@ -11985,8 +13281,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q21"
     ],
@@ -12064,8 +13368,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q21"
     ],
@@ -12143,8 +13455,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q21"
     ],
@@ -12222,8 +13543,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q26"
     ],
@@ -12301,8 +13631,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q17",
       "Q20"
@@ -12382,8 +13721,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q28"
     ],
@@ -12461,8 +13808,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q20"
     ],
@@ -12538,8 +13894,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q17",
       "Q30"
@@ -12619,8 +13984,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "Q19",
       "Q22",
@@ -12710,8 +14084,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -12787,8 +14170,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "G06"
     ],
@@ -12864,8 +14255,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L01",
       "L02"
@@ -12943,8 +14343,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L03"
     ],
@@ -13020,8 +14428,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L04"
     ],
@@ -13097,8 +14513,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L05"
     ],
@@ -13174,8 +14598,16 @@
     "models": [
       "GPT-6.2 Sol",
       "Claude Sonnet 5.5",
-      "Gemini 4 Hydrogen"
+      "Gemini 4 Hydrogen",
+      "GPT-6.1 Sol",
+      "GPT-6 Sol",
+      "GPT-5.4 mini",
+      "Claude Sonnet 5",
+      "Claude Sonnet 4.6",
+      "Gemini 3.6 Flash",
+      "DeepSeek V4.1 Flash 1214"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L05"
     ],
@@ -13251,8 +14683,17 @@
     "models": [
       "GPT-6.3 Astra",
       "Claude Opus 5.5",
-      "Gemini 4 Carbon"
+      "Gemini 4 Carbon",
+      "GPT-6.2 Astra",
+      "GPT-6 Astra",
+      "GPT-5.5",
+      "Claude Fable 5.2",
+      "Claude Opus 5",
+      "Claude Opus 4.8",
+      "Gemini 4 Neon",
+      "Mistral Large 4"
     ],
+    "model_policy": "capability-based",
     "dependencies": [
       "L06",
       "L07"
