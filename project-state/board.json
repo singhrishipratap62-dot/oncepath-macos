@@ -1,10 +1,13 @@
 {
   "default": "planned",
-  "authorized": ["A02", "A06", "A07", "A08", "A09", "A10", "G01"],
+  "authorized": ["A02", "A07", "A08", "A09", "A10", "G01"],
   "active": {
-    "A02": "integrator transfer on task/a02-validate-synthetic-case-definitions at 12e8f63, changes requested (duplicate JSON keys, deep nesting)",
-    "A06": "Codex GPT-6.3 Astra on task/a06-freeze-protocol-signatures at 952a898, awaiting independent Tier 1 review"
+    "A02": "integrator transfer on task/a02-validate-synthetic-case-definitions at 37c329b (round-2 fixes by Claude Sonnet 5.5), awaiting fresh independent review"
   },
-  "blocked": {},
-  "done": {"A01": "8cba3d761983c06768acb9270435d60b6d7aa810", "A03": "258b190dcd79094029a5c5a14a1b572fd1bc4a22", "A04": "89647ccb5ade8d8b314d424e434adc6878dd3382", "A05": "49d86b327371c07767a4a6f782983c73fce62573"}
+  "blocked": {
+    "A07": "No disposable Mac exists and the founder is travelling. Founder must decide whether the picker probe may run on the primary Mac and must operate it in person.",
+    "A08": "Awaiting founder confirmation of the offline probe of the built-in Apple on-device model. No third-party model download is permitted.",
+    "A09": "TestSupport target lacks a Core dependency in Package.swift. Needs a reviewed integrator package-graph change first."
+  },
+  "done": {"A01": "8cba3d761983c06768acb9270435d60b6d7aa810", "A03": "258b190dcd79094029a5c5a14a1b572fd1bc4a22", "A04": "89647ccb5ade8d8b314d424e434adc6878dd3382", "A05": "49d86b327371c07767a4a6f782983c73fce62573", "A06": "92b40128da20424ada82a8c3123af27256524cbc"}
 }
