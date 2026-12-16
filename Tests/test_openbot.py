@@ -34,13 +34,18 @@ class Staging(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_origin()
 
-    def test_only_explicit_portable_assignments(self):
+    def test_only_explicit_ungated_assignments(self):
         tasks = {t["id"]: t for t in read("planning/tasks/registry.json")}
         board = dict(default="planned", authorized=["A01", "A02", "A03"], active={}, blocked={}, done={})
         self.assertFalse(dispatch(tasks, board)["authorized"])
         board["active"] = dict(A01=WORKER, A02=WORKER, A03="another-worker")
-        self.assertEqual(dispatch(tasks, board)["authorized"], ["A02"])
+        # Mac cards may be authored remotely (D7).
+        self.assertEqual(dispatch(tasks, board)["authorized"], ["A01", "A02"])
         self.assertEqual(board["active"]["A02"], WORKER)
+        gated = dict(default="planned", authorized=["A02", "A07"], active=dict(A02=WORKER, A07=WORKER),
+                     blocked={}, done=dict(A01="0" * 40, A05="0" * 40))
+        # Human-gated cards never dispatch.
+        self.assertEqual(dispatch(tasks, gated)["authorized"], ["A02"])
 
     def test_isolated_snapshot_and_proposal(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {

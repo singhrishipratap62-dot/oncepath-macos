@@ -66,10 +66,11 @@ def check_origin():
 
 
 def dispatch(tasks, board):
-    """An inbox copy never grants itself new tasks. Use only explicit integrator assignments."""
+    """An inbox copy never grants itself new tasks. Use only explicit integrator assignments.
+    Mac cards are authoring only (D7). Their PRs stay on hold until the trusted Mac validates them."""
     ready(tasks, board)
     assigned = [k for k, owner in board["active"].items()
-                if owner == WORKER and tasks[k]["platform"] == "portable"
+                if owner == WORKER and tasks[k]["platform"] in ("portable", "macos-arm64")
                 and tasks[k]["parallel_eligible"] and not tasks[k]["external"]
                 and k not in board.get("escalated", {})]
     return dict(board, authorized=assigned, active={}, blocked={}, escalated={})
@@ -96,7 +97,7 @@ def main():
                 not command("git", "status", "--porcelain"), "Start on clean current inbox.")
         tasks = {t["id"]: t for t in read("planning/tasks/registry.json")}
         board = dispatch(tasks, read("project-state/board.json"))
-        result = decision(tasks, board, args, refs)
+        result = decision(tasks, board, args, refs, mac=True)
         if args.action == "next":
             print(json.dumps(result, indent=2))
             return

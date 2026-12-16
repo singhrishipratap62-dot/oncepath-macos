@@ -80,11 +80,12 @@ def add_model_inputs(parser):
     parser.add_argument("--capabilities", nargs="+", choices=sorted(ADVANCED), default=[])
 
 
-def decision(tasks, board, args, refs=None):
+def decision(tasks, board, args, refs=None, mac=None):
     if refs is not None:
         board = overlay(tasks, board, refs)
     # Two is a planning estimate. Independent clients may take any disjoint ready card.
-    mac = platform.system() == "Darwin" and platform.machine() == "arm64"
+    if mac is None:
+        mac = platform.system() == "Darwin" and platform.machine() == "arm64"
     result = select(tasks, board, len(tasks), args.model, mac=mac,
                     capabilities=args.capabilities, basis=args.basis)
     result["snapshot"] = "live" if refs is not None else "local-only"

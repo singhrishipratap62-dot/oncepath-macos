@@ -2,7 +2,8 @@
   "default": "planned",
   "authorized": ["A02", "A07", "A08", "A09", "A10", "G01"],
   "active": {
-    "A02": "integrator transfer on task/a02-validate-synthetic-case-definitions at 37c329b (round-2 fixes by Claude Sonnet 5.5), awaiting fresh independent review"
+    "A02": "integrator transfer on task/a02-validate-synthetic-case-definitions at 37c329b (round-2 fixes by Claude Sonnet 5.5): changes requested again (deep schema repr traceback)",
+    "A09": "openbot-staging"
   },
   "blocked": {
     "A07": "No disposable Mac exists and the founder is travelling. Founder must decide whether the picker probe may run on the primary Mac and must operate it in person.",

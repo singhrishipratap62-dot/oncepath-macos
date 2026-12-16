@@ -22,6 +22,10 @@ Prefer small exact-scope records over text recall or embeddings. Short sanitized
 
 Prefer Apache-2.0 and a free source beta. A polished notarized distribution requires a funded membership or applicable exemption. Confirm branding, rights and release separately. Seven to fourteen active days may produce a guided private demonstration. Multi-Mac validation, permission continuity, usability tests and measured reliability determine beta readiness. A highly edited demo cannot substitute for these checks. The planning system estimates engineering work, not the date of external approvals.
 
+## D7 • Remote authoring of Mac cards
+
+16 December 2026. The founder is travelling with the laptop closed and chose to let the staging OpenBot worker (Claude Sonnet 5.5, Tier 2) author `macos-arm64` cards that the integrator explicitly assigns. Previously staging accepted portable cards only, and every remaining Sprint 1 card needs a Mac. Human-gated (`external`) cards such as A07 and A08 never dispatch. Remote results are proposals only. Each staging PR stays on hold, and the trusted Mac imports it, reruns every required Mac check on the combined candidate and arranges independent review before integration. A Linux build never substitutes for Mac evidence. Revisit when a Mac host is available to the worker or if remote proposals repeatedly fail Mac validation.
+
 ## D6 • Coordinate remote coding sessions through GitHub
 
 16 December 2026. The founder requested model detection, multiple simultaneous clients and mobile work through an Oracle agent. The integrator keeps approval and completion on private main. One verified task branch reserves each ordinary card. This avoids competing board edits or dependence on an online laptop. A separate reviewer checks feasibility, compatibility and the exact combined revision before integration. Missing Mac checks stay on hold. Model choice follows evidence and the actual executor across providers. The two-lane estimate remains the baseline, with independent parallel claims permitted where the dependency graph allows.
