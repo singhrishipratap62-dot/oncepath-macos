@@ -1,4 +1,4 @@
-# Handoff • Sprint 1 authorized
+# Handoff • Sprint 2 authorized
 
 The workspace began empty. A private recoverable repository was created after verifying the owner. The [index](../README.md) explains every artifact. The [decision record](../docs/decisions/README.md) captures why the proposed product starts with one local job. Treat the target as a hypothesis until real user and hardware evidence exists.
 
@@ -19,5 +19,6 @@ For OpenBot, use [the isolated setup](../OPENBOT.md). Canonical main and staging
 3. [A10](tasks/A10.md) merged at `1afebebc9cd671b2c0257369a11de988ee16cdae` after [round 2 approval](https://github.com/singhrishipratap62-dot/oncepath-macos/pull/8). Its handoff still says it awaits review. The renderer only replaces output in a folder holding its `.oncepath-fixtures` marker. Delete any older unmarked `results/fixtures` by hand once.
 4. Under [D9](../docs/decisions/README.md), MVP input is user-selected image files only. Live capture is unsupported. See the [four runs](tasks/A07.md). See [known issues](KNOWN_ISSUES.md).
 5. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. A08 merged at `ca83ce590de5bcdb9dee7a25ac5debd365a25d5b` under D8. Generation remains unproven.
-6. A07 merged at `ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e` as unsupported. G01 is assigned to GPT-6.3 Astra for review under D8 and D9.
+6. A07 merged at `ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e` as unsupported. G01 merged at `784c905eebf250db0b24dfcf046dc0aa5594b261`. Sprint 1 is complete for files-only input. Sprint 2 authorizes B01–B13 and G02 in dependency order under D8 and D9.
 7. The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval. See [D8](../docs/decisions/README.md).
+8. Start with B01, B02 and B03. Hold B04 for approved disposable Keychain access. A separate review must cover each exact candidate before integration.

@@ -58,3 +58,7 @@ Before considering another test, address these findings in the branch's `Tests/s
 - The post-capture identity check only reports its result. Discard the image before inspecting pixels if identity is stale or uncertain. A closed window can linger in the window list.
 
 Any future test requires an approved design and separate founder-operated synthetic session with a verified clean permission baseline. Check Stop, lock, late callbacks, observer cleanup, absence of unrelated frames and data retention. The probe alone missed a permission change. No approval for a stream, standing permission, new live test or G01 follows from this assessment.
+
+## Sprint 2
+
+G01 froze the files-only interfaces. B01 must deny window effects even with an existing grant. Record omitted window benchmark cases B08–B10 separately without credit. AI remains unverified. Runtime Stop ordering and filesystem containment still require tests. B04 needs an approved disposable account and test Keychain access.

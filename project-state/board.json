@@ -1,12 +1,25 @@
 {
   "default": "planned",
   "authorized": [
-    "G01"
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13",
+    "G02"
   ],
-  "active": {
-    "G01": "GPT-6.3 Astra integrator on task/g01-review-platform-feasibility-and-interfaces. Review only under D8 and D9."
+  "active": {},
+  "blocked": {
+    "B04": "Requires separate authorization for test Keychain access in a disposable local account. No access on the primary account."
   },
-  "blocked": {},
   "done": {
     "A01": "8cba3d761983c06768acb9270435d60b6d7aa810",
     "A02": "63994fa2e69697efc795f688dea7f2cbfa4c46d2",
@@ -17,6 +30,7 @@
     "A09": "0eafb3e659a380ee9ff4b10330a021f1899d2fe9",
     "A10": "1afebebc9cd671b2c0257369a11de988ee16cdae",
     "A08": "ca83ce590de5bcdb9dee7a25ac5debd365a25d5b",
-    "A07": "ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e"
+    "A07": "ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e",
+    "G01": "784c905eebf250db0b24dfcf046dc0aa5594b261"
   }
 }
