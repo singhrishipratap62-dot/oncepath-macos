@@ -1,6 +1,6 @@
 # Sprint 1 • build and feasibility
 
-The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c06768acb9270435d60b6d7aa810`. A04 merged at `89647ccb5ade8d8b314d424e434adc6878dd3382` after independent Tier 1 review. A06 (Tier 1) can now be reserved after live checks. A05 (Tier 2) is reserved by its existing worker. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
+The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c06768acb9270435d60b6d7aa810`. A04 merged at `89647ccb5ade8d8b314d424e434adc6878dd3382` after independent Tier 1 review. A05 merged at `49d86b327371c07767a4a6f782983c73fce62573`. A06 is on PR #5 awaiting independent Tier 1 review. A02 is an integrator transfer on PR #2 with changes requested. The previous workers stopped, so all open cards are reassigned only through the board. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
 
 ## Remote work
 
