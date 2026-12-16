@@ -1,6 +1,7 @@
 import CoreGraphics
 import CoreText
 import CryptoKit
+import Darwin
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
@@ -25,6 +26,8 @@ enum Limits {
     static let maxAdversarialRows = 128
     static let maxRowTextChars = 65_536
     static let maxIdentifierChars = 64
+    static let outputMarkerName = ".oncepath-fixtures"
+    static let outputMarkerContent = "oncepath.benchmarks.fixtures.v1\n"
 
     static let validTruths: Set<String> = ["decision", "action", "blocker", "question", "ignore"]
     static let validSurfaces: Set<String> = ["png", "jpeg", "TextEdit", "Preview"]
@@ -335,7 +338,7 @@ private struct ValidatedManifest {
     let jpegQuality: Double
     let sourceKeys: [String]
     let sources: [String: [SourceRow]]
-    let freshTokens: [(key: String, replacement: String)]
+    let freshTokens: [(key: String, keyCount: Int, replacement: String, replacementCount: Int)]
     let variants: [VariantSpec]
     let cases: [BenchmarkCase]
 }
@@ -352,7 +355,7 @@ private func safeLabel(_ value: String) -> String {
         case 0x0A: out += "\\n"
         case 0x0D: out += "\\r"
         case 0x09: out += "\\t"
-        case 0x00..<0x20, 0x7F:
+        case 0x00..<0x20, 0x7F, 0x80...0x9F:
             out += String(format: "\\u{%X}", scalar.value)
         default:
             out.unicodeScalars.append(scalar)
@@ -477,31 +480,37 @@ private func resolveFont(named requestedName: String, pixelSize: Int) throws -> 
 /// Independent of JSON or dictionary key order and immune to replacement chaining.
 private func applyFreshTokens(
     to text: String,
-    orderedLongestFirst tokens: [(key: String, replacement: String)]
+    orderedLongestFirst tokens: [(key: String, keyCount: Int, replacement: String, replacementCount: Int)]
 ) throws -> String {
     var result = String()
     result.reserveCapacity(text.count)
+    var charCount = 0
     var index = text.startIndex
     while index < text.endIndex {
-        var matched: (key: String, replacement: String)?
+        var matched: (key: String, keyCount: Int, replacement: String, replacementCount: Int)?
         let remaining = text[index...]
         for pair in tokens where remaining.hasPrefix(pair.key) {
             matched = pair
             break
         }
         if let pair = matched {
+            charCount += pair.replacementCount
+            if charCount > Limits.maxRowTextChars {
+                throw RenderFailure(message: "Substituted row text exceeds \(Limits.maxRowTextChars) characters.")
+            }
             result.append(pair.replacement)
-            if result.count > Limits.maxRowTextChars {
-                throw RenderFailure(message: "Substituted row text exceeds \(Limits.maxRowTextChars) characters.")
-            }
-            index = text.index(index, offsetBy: pair.key.count)
+            index = text.index(index, offsetBy: pair.keyCount)
         } else {
-            result.append(text[index])
-            if result.count > Limits.maxRowTextChars {
+            charCount += 1
+            if charCount > Limits.maxRowTextChars {
                 throw RenderFailure(message: "Substituted row text exceeds \(Limits.maxRowTextChars) characters.")
             }
+            result.append(text[index])
             index = text.index(after: index)
         }
+    }
+    if result.count > Limits.maxRowTextChars {
+        throw RenderFailure(message: "Substituted row text exceeds \(Limits.maxRowTextChars) characters.")
     }
     return result
 }
@@ -611,12 +620,16 @@ private func validateManifest(_ manifest: Manifest) throws -> ValidatedManifest 
     }
 
     let sortedSourceKeys = manifest.sources.keys.sorted()
+    var seenSourceKeysLowercased: Set<String> = []
     var seenRowIDs: Set<String> = []
     var allRowTexts: [String] = []
     var totalRows = 0
 
     for sourceKey in sortedSourceKeys {
         try requireSafeIdentifier(sourceKey, label: "sources key")
+        if !seenSourceKeysLowercased.insert(sourceKey.lowercased()).inserted {
+            throw RenderFailure(message: "Duplicate case-insensitive source key \(safeLabel(sourceKey)).")
+        }
         let rows = manifest.sources[sourceKey]!
         guard !rows.isEmpty, rows.count <= Limits.maxRowsPerSource else {
             throw RenderFailure(
@@ -672,10 +685,10 @@ private func validateManifest(_ manifest: Manifest) throws -> ValidatedManifest 
 
     // Sort longest key first (with lexical tie-break) so substitution never depends on dictionary iteration order.
     let orderedTokens = manifest.fresh_tokens
-        .map { (key: $0.key, replacement: $0.value) }
+        .map { (key: $0.key, keyCount: $0.key.count, replacement: $0.value, replacementCount: $0.value.count) }
         .sorted { lhs, rhs in
-            if lhs.key.count != rhs.key.count {
-                return lhs.key.count > rhs.key.count
+            if lhs.keyCount != rhs.keyCount {
+                return lhs.keyCount > rhs.keyCount
             }
             return lhs.key < rhs.key
         }
@@ -704,11 +717,15 @@ private func validateManifest(_ manifest: Manifest) throws -> ValidatedManifest 
         throw RenderFailure(message: "cases count must be in 1...\(Limits.maxCases).")
     }
     var seenCaseIDs: Set<String> = []
+    var seenCaseIDsLowercased: Set<String> = []
     let validSourceKeys = Set(sortedSourceKeys)
     for (idx, item) in manifest.cases.enumerated() {
         try requireSafeIdentifier(item.id, label: "cases[\(idx)].id")
         if !seenCaseIDs.insert(item.id).inserted {
             throw RenderFailure(message: "Duplicate case id \(safeLabel(item.id)).")
+        }
+        if !seenCaseIDsLowercased.insert(item.id.lowercased()).inserted {
+            throw RenderFailure(message: "Duplicate case-insensitive case id \(safeLabel(item.id)).")
         }
         guard Limits.validSurfaces.contains(item.surface) else {
             throw RenderFailure(message: "Invalid surface \(safeLabel(item.surface)) in case \(safeLabel(item.id)).")
@@ -1021,38 +1038,103 @@ private func renderSourceImage(
     return (pngData, jpegData, textData, oracleLines)
 }
 
+private enum ItemKind {
+    case missing
+    case regularFile
+    case directory
+    case symlink
+    case other
+}
+
+private func lstatItemKind(atPath path: String) throws -> ItemKind {
+    var st = stat()
+    if Darwin.lstat(path, &st) != 0 {
+        if errno == ENOENT {
+            return .missing
+        }
+        throw RenderFailure(message: "Unable to inspect path \(safeLabel(path)).")
+    }
+    switch st.st_mode & S_IFMT {
+    case S_IFREG: return .regularFile
+    case S_IFDIR: return .directory
+    case S_IFLNK: return .symlink
+    default: return .other
+    }
+}
+
 private func writeFileSafely(_ data: Data, to url: URL, fileManager: FileManager) throws {
     let dir = url.deletingLastPathComponent()
     try fileManager.createDirectory(at: dir, withIntermediateDirectories: true)
-    if fileManager.fileExists(atPath: url.path) {
-        let vals = try url.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey])
-        if vals.isSymbolicLink == true || vals.isDirectory == true {
-            throw RenderFailure(message: "Refusing to overwrite symlink or directory at \(url.path).")
-        }
+    let kind = try lstatItemKind(atPath: url.path)
+    guard kind == .missing || kind == .regularFile else {
+        throw RenderFailure(message: "Refusing to overwrite symlink or non-regular file at \(safeLabel(url.lastPathComponent)).")
     }
     try data.write(to: url, options: .atomic)
 }
 
-private func ensureSafeOutputRoot(_ outputURL: URL, fileManager: FileManager) throws {
-    let standardized = outputURL.standardizedFileURL
-    let parent = standardized.deletingLastPathComponent()
-    if fileManager.fileExists(atPath: standardized.path) {
-        let vals = try standardized.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey])
-        guard vals.isSymbolicLink != true, vals.isDirectory == true else {
-            throw RenderFailure(message: "Output path must be a real directory, not a symlink or file.")
-        }
-    } else {
-        try fileManager.createDirectory(at: parent, withIntermediateDirectories: true)
-        try fileManager.createDirectory(at: standardized, withIntermediateDirectories: false)
+private struct ValidatedOutputRoot {
+    let resolvedURL: URL
+    let hadValidMarker: Bool
+}
+
+private func hasValidOutputMarker(in resolvedDir: URL, fileManager: FileManager) throws -> Bool {
+    let entries = try fileManager.contentsOfDirectory(atPath: resolvedDir.path)
+    if entries.isEmpty {
+        return false
     }
-    for sub in ["sources", "cases", "oracle.json"] {
-        let target = standardized.appendingPathComponent(sub)
-        if fileManager.fileExists(atPath: target.path) {
-            let vals = try target.resourceValues(forKeys: [.isSymbolicLinkKey])
-            guard vals.isSymbolicLink != true else {
-                throw RenderFailure(message: "Refusing to modify symlink at \(target.path).")
+    guard !entries.contains(".git") else {
+        throw RenderFailure(message: "Refusing to write into repository root or .git directory.")
+    }
+    let markerURL = resolvedDir.appendingPathComponent(Limits.outputMarkerName)
+    let markerKind = try lstatItemKind(atPath: markerURL.path)
+    guard markerKind == .regularFile,
+          let markerData = try? Data(contentsOf: markerURL),
+          markerData == Data(Limits.outputMarkerContent.utf8) else {
+        throw RenderFailure(
+            message: "Refusing to write into non-empty directory \(safeLabel(resolvedDir.lastPathComponent)) without a valid \(Limits.outputMarkerName) marker."
+        )
+    }
+    return true
+}
+
+private func preflightOutputRoot(_ rawArg: String, fileManager: FileManager) throws -> ValidatedOutputRoot {
+    let rawURL = URL(fileURLWithPath: rawArg)
+    let standardized = rawURL.standardizedFileURL
+    let kind = try lstatItemKind(atPath: standardized.path)
+    switch kind {
+    case .missing:
+        let resolved = standardized.resolvingSymlinksInPath().standardizedFileURL
+        return ValidatedOutputRoot(resolvedURL: resolved, hadValidMarker: false)
+    case .directory:
+        let resolved = standardized.resolvingSymlinksInPath().standardizedFileURL
+        let hadMarker = try hasValidOutputMarker(in: resolved, fileManager: fileManager)
+        return ValidatedOutputRoot(resolvedURL: resolved, hadValidMarker: hadMarker)
+    case .symlink, .regularFile, .other:
+        throw RenderFailure(message: "Output path \(safeLabel(rawArg)) must be a real directory, not a symlink or file.")
+    }
+}
+
+private func prepareValidatedOutputRoot(_ target: ValidatedOutputRoot, fileManager: FileManager) throws {
+    let kind = try lstatItemKind(atPath: target.resolvedURL.path)
+    switch kind {
+    case .missing:
+        try fileManager.createDirectory(at: target.resolvedURL, withIntermediateDirectories: true)
+    case .directory:
+        _ = try hasValidOutputMarker(in: target.resolvedURL, fileManager: fileManager)
+    case .symlink, .regularFile, .other:
+        throw RenderFailure(message: "Output path must be a real directory, not a symlink or file.")
+    }
+    if target.hadValidMarker {
+        for sub in ["sources", "cases", "oracle.json", Limits.outputMarkerName] {
+            let itemURL = target.resolvedURL.appendingPathComponent(sub)
+            let subKind = try lstatItemKind(atPath: itemURL.path)
+            if subKind == .missing {
+                continue
             }
-            try fileManager.removeItem(at: target)
+            guard subKind == .directory || subKind == .regularFile else {
+                throw RenderFailure(message: "Refusing to modify symlink or special entry \(safeLabel(sub)) in output directory.")
+            }
+            try fileManager.removeItem(at: itemURL)
         }
     }
 }
@@ -1078,10 +1160,11 @@ private func run(arguments: [String]) throws {
 
     let fileManager = FileManager.default
     let manifestURL = URL(fileURLWithPath: arguments[1]).standardizedFileURL
-    let outputURL = URL(fileURLWithPath: arguments[2]).standardizedFileURL
+    let outputTarget = try preflightOutputRoot(arguments[2], fileManager: fileManager)
 
-    guard fileManager.fileExists(atPath: manifestURL.path) else {
-        throw RenderFailure(message: "Manifest file not found: \(manifestURL.path)")
+    let manifestKind = try lstatItemKind(atPath: manifestURL.path)
+    guard manifestKind == .regularFile else {
+        throw RenderFailure(message: "Manifest path must be an existing regular non-symlink file.")
     }
     let manifestAttrs = try manifestURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
     guard manifestAttrs.isSymbolicLink != true, manifestAttrs.isRegularFile == true else {
@@ -1262,11 +1345,16 @@ private func run(arguments: [String]) throws {
     var oracleData = try encoder.encode(oracle)
     oracleData.append(0x0A)
     pendingFiles.append(("oracle.json", oracleData))
+    pendingFiles.append((Limits.outputMarkerName, Data(Limits.outputMarkerContent.utf8)))
 
     // Write all outputs only after every validation, fit check, and render succeeded.
-    try ensureSafeOutputRoot(outputURL, fileManager: fileManager)
+    try prepareValidatedOutputRoot(outputTarget, fileManager: fileManager)
     for file in pendingFiles {
-        try writeFileSafely(file.data, to: outputURL.appendingPathComponent(file.relPath), fileManager: fileManager)
+        try writeFileSafely(
+            file.data,
+            to: outputTarget.resolvedURL.appendingPathComponent(file.relPath),
+            fileManager: fileManager
+        )
     }
 
     let imageCount = validated.variants.count * validated.sourceKeys.count * 2
