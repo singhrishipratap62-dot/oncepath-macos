@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -63,11 +65,52 @@ def _require_list(value: Any, label: str) -> list[Any]:
     return value
 
 
+def _require_int(value: Any, label: str, *, minimum: int = 0) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ManifestValidationError(f"{label} must be an integer")
+    if value < minimum:
+        raise ManifestValidationError(f"{label} must be >= {minimum}")
+    return value
+
+
+def _require_unit_number(value: Any, label: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ManifestValidationError(f"{label} must be a finite number")
+    number = float(value)
+    if not math.isfinite(number) or number <= 0.0 or number > 1.0:
+        raise ManifestValidationError(f"{label} must be in (0.0, 1.0]")
+    return number
+
+
 def _validate_generator(raw: Any) -> None:
     generator = _require_dict(raw, "generator")
     for key in REQUIRED_GENERATOR_KEYS:
         if key not in generator:
             raise ManifestValidationError(f"generator missing required key: {key}")
+
+    canvas = _require_non_empty_str(generator["canvas"], "generator.canvas")
+    canvas_match = re.fullmatch(r"(\d+)x(\d+)", canvas)
+    if not canvas_match or int(canvas_match.group(1)) <= 0 or int(canvas_match.group(2)) <= 0:
+        raise ManifestValidationError(
+            "generator.canvas must be '<width>x<height>' with positive integers"
+        )
+
+    for color_key in ("background", "foreground"):
+        color_val = _require_non_empty_str(
+            generator[color_key], f"generator.{color_key}"
+        )
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color_val):
+            raise ManifestValidationError(
+                f"generator.{color_key} must be a #RRGGBB hex color"
+            )
+
+    _require_non_empty_str(generator["font"], "generator.font")
+    _require_non_empty_str(generator["color"], "generator.color")
+    _require_int(generator["font_px"], "generator.font_px", minimum=1)
+    _require_int(generator["left_px"], "generator.left_px", minimum=0)
+    _require_int(generator["top_px"], "generator.top_px", minimum=0)
+    _require_int(generator["row_step_px"], "generator.row_step_px", minimum=1)
+    _require_unit_number(generator["jpeg_quality"], "generator.jpeg_quality")
 
     variants = _require_dict(generator["variants"], "generator.variants")
     missing_variants = REQUIRED_VARIANTS - set(variants)

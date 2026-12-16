@@ -89,3 +89,36 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
         manifest["schema"] = "oncepath.benchmarks.v99"
         with self.assertRaises(validate.ManifestValidationError):
             validate.validate_manifest(manifest)
+
+    def test_rejects_malformed_generator_settings(self):
+        bad_cases = [
+            ("font_px", None),
+            ("font_px", True),
+            ("font_px", 0),
+            ("font_px", -10),
+            ("font_px", 30.5),
+            ("left_px", False),
+            ("left_px", -1),
+            ("top_px", True),
+            ("top_px", -1),
+            ("row_step_px", 0),
+            ("row_step_px", True),
+            ("canvas", []),
+            ("canvas", "0x1000"),
+            ("canvas", "1600*1000"),
+            ("background", "white"),
+            ("foreground", "#12345"),
+            ("font", ""),
+            ("color", None),
+            ("jpeg_quality", {}),
+            ("jpeg_quality", True),
+            ("jpeg_quality", 0.0),
+            ("jpeg_quality", 1.5),
+            ("jpeg_quality", float("nan")),
+        ]
+        for key, bad_value in bad_cases:
+            with self.subTest(key=key, bad_value=bad_value):
+                manifest = copy.deepcopy(self.base_manifest)
+                manifest["generator"][key] = bad_value
+                with self.assertRaises(validate.ManifestValidationError):
+                    validate.validate_manifest(manifest)
