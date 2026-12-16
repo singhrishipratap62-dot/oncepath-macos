@@ -101,6 +101,32 @@ struct B12Tests {
         }
     }
 
+    @Test(arguments: ["duplicate", "list", "single"])
+    func failedAccessStillPurges(_ operation: String) async throws {
+        try await fixture { id, file in
+            let clock = ManualClock(startMs: 0, utcSeconds: 0)
+            let audit = Audit(database: Database(fixtureID: id), clock: clock)
+            let recent = UUID()
+            try await audit.record(run: UUID(), outcome: .verified, stage: .verified, elapsedMs: 1)
+            clock.setUTC(seconds: daySeconds)
+            try await audit.record(run: recent, outcome: .guided, stage: .guided, elapsedMs: 1)
+            clock.setUTC(seconds: 7 * daySeconds)
+            if operation == "duplicate" {
+                await #expect(throws: Database.Failure.statement) {
+                    try await audit.record(run: recent, outcome: .guided, stage: .guided, elapsedMs: 2)
+                }
+            } else {
+                try execRaw(at: file, sql: "UPDATE audit SET stage='invalid' WHERE day=1")
+                if operation == "single" {
+                    await #expect(throws: Audit.Failure.invalidRecord) { try await audit.entry(for: recent) }
+                } else {
+                    await #expect(throws: Audit.Failure.invalidRecord) { try await audit.entries() }
+                }
+            }
+            #expect(try rawRows(at: file, sql: "SELECT day FROM audit") == [["1"]])
+        }
+    }
+
     @Test func sevenUTCDaysBoundary() async throws {
         try await fixture { id, file in
             let clock = ManualClock(startMs: 0, utcSeconds: daySeconds - 1) // Day 0 at 23:59:59Z

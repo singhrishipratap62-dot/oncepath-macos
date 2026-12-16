@@ -106,13 +106,13 @@ actor Audit {
     @discardableResult
     func prune() async throws -> Int {
         try Task.checkCancellation()
-        let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
-        return try await database.transaction { db in
-            try Self.purgeOutside(window, in: db)
+        return try await database.transaction { [clock] db in
+            let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
+            return try Self.purgeOutside(window, in: db)
         }
     }
 
-    /// Records one redacted run outcome after purging rows outside the active window.
+    /// A duplicate must fail without overwriting the original or rolling back expiry.
     @discardableResult
     func record(
         run: UUID,
@@ -122,59 +122,63 @@ actor Audit {
         errorCode: Reason? = nil
     ) async throws -> Entry {
         try Task.checkCancellation()
-        let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
-        let entry = try Entry(
-            run: run,
-            day: window.upperBound,
-            outcome: outcome,
-            stage: stage,
-            durationBucket: DurationBucket(elapsedMs: elapsedMs),
-            errorCode: errorCode
-        )
-        try await database.transaction { db in
+        let inserted: Entry? = try await database.transaction { [clock] db in
+            let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
+            let entry = try Entry(
+                run: run, day: window.upperBound, outcome: outcome, stage: stage,
+                durationBucket: DurationBucket(elapsedMs: elapsedMs), errorCode: errorCode
+            )
             try Self.purgeOutside(window, in: db)
             try db.statement(
-                "INSERT INTO audit (run, day, outcome, stage, durationBucket, errorCode) VALUES (?, ?, ?, ?, ?, ?)",
+                """
+                INSERT INTO audit (run, day, outcome, stage, durationBucket, errorCode)
+                VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(run) DO NOTHING
+                """,
                 [
-                    .id(entry.run),
-                    .integer(entry.day),
-                    .text(entry.outcome.rawValue),
-                    .text(entry.stage.rawValue),
-                    .integer(entry.durationBucket.rawValue),
+                    .id(entry.run), .integer(entry.day), .text(entry.outcome.rawValue),
+                    .text(entry.stage.rawValue), .integer(entry.durationBucket.rawValue),
                     entry.errorCode.map { .text($0.rawValue) } ?? .null
                 ]
             )
+            return try Self.changedCount(in: db) == 1 ? entry : nil
         }
-        return entry
+        guard let inserted else { throw Database.Failure.statement }
+        return inserted
     }
 
-    /// Purges out-of-window rows and returns all validated rows inside the seven-day window.
+    /// Commit the purge even when a retained row cannot be decoded. No raw
+    /// columns cross the database actor boundary.
+    private func read(_ run: UUID?) async throws -> [Entry] {
+        try Task.checkCancellation()
+        let result: Result<[Entry], any Error> = try await database.transaction { [clock] db in
+            let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
+            try Self.purgeOutside(window, in: db)
+            do {
+                let rows: [[Database.Value]]
+                if let run {
+                    rows = try db.statement(
+                        "SELECT run, day, outcome, stage, durationBucket, errorCode FROM audit WHERE run = ?",
+                        [.id(run)]
+                    )
+                } else {
+                    rows = try db.statement(
+                        "SELECT run, day, outcome, stage, durationBucket, errorCode FROM audit ORDER BY day DESC, run ASC"
+                    )
+                }
+                return .success(try rows.map { try Self.decodeEntry($0, window: window) })
+            } catch {
+                return .failure(error)
+            }
+        }
+        return try result.get()
+    }
+
     func entries() async throws -> [Entry] {
-        try Task.checkCancellation()
-        let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
-        return try await database.transaction { db in
-            try Self.purgeOutside(window, in: db)
-            let rows = try db.statement(
-                "SELECT run, day, outcome, stage, durationBucket, errorCode FROM audit WHERE day >= ? AND day <= ? ORDER BY day DESC, run ASC",
-                [.integer(window.lowerBound), .integer(window.upperBound)]
-            )
-            return try rows.map { try Self.decodeEntry($0, window: window) }
-        }
+        try await read(nil)
     }
 
-    /// Purges out-of-window rows and returns one validated row for the given run if retained.
     func entry(for run: UUID) async throws -> Entry? {
-        try Task.checkCancellation()
-        let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
-        return try await database.transaction { db in
-            try Self.purgeOutside(window, in: db)
-            let rows = try db.statement(
-                "SELECT run, day, outcome, stage, durationBucket, errorCode FROM audit WHERE run = ? AND day >= ? AND day <= ?",
-                [.id(run), .integer(window.lowerBound), .integer(window.upperBound)]
-            )
-            guard let row = rows.first else { return nil }
-            return try Self.decodeEntry(row, window: window)
-        }
+        try await read(run).first
     }
 
     /// Explicitly removes all audit rows and returns the deleted count.
@@ -183,7 +187,7 @@ actor Audit {
         try Task.checkCancellation()
         return try await database.transaction { db in
             try db.statement("DELETE FROM audit")
-            return try Self.deletedCount(in: db)
+            return try Self.changedCount(in: db)
         }
     }
 
@@ -194,8 +198,9 @@ actor Audit {
         while !Task.isCancelled {
             let now = clock.nowMs()
             let (deadline, overflow) = now.addingReportingOverflow(Self.dailyTickIntervalMs)
+            guard !overflow else { return }
             do {
-                try await clock.sleep(untilMs: overflow ? .max : deadline)
+                try await clock.sleep(untilMs: deadline)
             } catch {
                 return
             }
@@ -217,10 +222,10 @@ actor Audit {
             "DELETE FROM audit WHERE day < ? OR day > ?",
             [.integer(window.lowerBound), .integer(window.upperBound)]
         )
-        return try deletedCount(in: db)
+        return try changedCount(in: db)
     }
 
-    private static func deletedCount(in db: isolated Database) throws -> Int {
+    private static func changedCount(in db: isolated Database) throws -> Int {
         let rows = try db.statement("SELECT changes()")
         guard case .integer(let count) = rows.first?.first else {
             throw Failure.invalidRecord
