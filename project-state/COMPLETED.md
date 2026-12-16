@@ -25,4 +25,6 @@ Only planning work is complete. All implementation, release and live benchmark r
 - 6bde1f0 integrated client entry points and independent PR review guidance.
 - 5679103 added platform filters, live branch reservations and review preflight. Local disposable Git tests exercised competing clones and out-of-scope rejection. No real product task was claimed.
 
+- f311f01 added the private staging isolation checks, tested separate snapshot history and kept the worker queue unassigned. Actions were disabled on the new staging repository. Oracle credential verification is still outstanding.
+
 Future completions require the task ID, merged SHA, actual checks and the corresponding handoff. A row in this log is never a substitute for a tested checkout.

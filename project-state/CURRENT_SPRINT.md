@@ -2,6 +2,10 @@
 
 The founder approved **A01–A10 and G01** for the next coding session. No card was claimed during setup. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
 
+## Remote work
+
+No card is dispatched by the staging setup. Assign eligible portable work on the trusted Mac using [the staging procedure](../docs/development/staging.md). A02 and A03 remain available subject to current reservations. OpenBot cannot self-assign from the general board.
+
 ## Balanced sequence
 
 The Balanced estimate assumes two authors. Additional independent sessions may work on disjoint, eligible cards with separate clones and live branch claims. At first only A01, A02 and A03 are independent. Additional sessions can review incoming PRs. A02 and A03 are portable. The trusted integrator serializes merges. See [full schedule](../planning/sprints/README.md).

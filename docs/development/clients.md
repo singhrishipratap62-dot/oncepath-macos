@@ -18,6 +18,6 @@ Open the project root or attach the verified private repository. Use the same [s
 
 Use only trustworthy current-session evidence for the executor. A provider name, an installed CLI, a list of available models or an automatic routing label cannot establish which model is running. If identity remains uncertain, ask for the active model label only. Never request a full status dump, inspect credentials, read private session logs, install hooks or call a provider to identify the model. Follow [model allocation](../../planning/model-allocation/README.md) for capability assessment.
 
-Remote workers use private pull requests on assigned branches. Leave main, shared project state and integration to the integrator. If a client lacks access or a required Mac test environment, report the missing evidence and preserve any authorized progress. A client opening this folder never authorizes a task.
+OpenBot workers use [staging-only access](../../OPENBOT.md) and open private proposals targeting `inbox`. Other workers use private pull requests on assigned branches. Leave main, shared project state and integration to the integrator. If a client lacks access or a required Mac test environment, report the missing evidence and preserve any authorized progress. A client opening this folder never authorizes a task.
 
 Discovery guidance checked against the linked documentation on 16 December 2026. Individual clients and account settings have not been tested here.

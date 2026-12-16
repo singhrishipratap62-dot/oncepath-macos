@@ -14,6 +14,8 @@ Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the
 
 ## Start here
 
+**OpenBot on Oracle** — Use the [isolated setup](OPENBOT.md) and [agent description](OPENBOT_AGENT.txt). Staging has its own `inbox` branch. The [trusted Mac procedure](docs/development/staging.md) explains dispatch and review. Staging credentials must never include the original repository.
+
 [Copy the reusable coding prompt](SESSION.md) and paste it unchanged. [Oracle and OpenBot setup](OPENBOT.md) · [Client instructions](docs/development/clients.md) · [PR review](docs/development/review.md). The agent identifies its current model, checks its capabilities and selects authorized work from the live board.
 
 1. Read [AGENTS.md](AGENTS.md), [current sprint](project-state/CURRENT_SPRINT.md) and [known issues](project-state/KNOWN_ISSUES.md).

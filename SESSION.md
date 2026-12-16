@@ -12,6 +12,8 @@ Require a separate feasibility and compatibility review before integration. Only
 
 ## 1. Restore current context
 
+For an Oracle worker start with [the staging agent description](OPENBOT_AGENT.txt) and [OPENBOT.md](OPENBOT.md). In staging, `inbox` is the trusted-snapshot reference only after pin verification. Use `scripts/openbot.py` for checks, selection and reservations. The main-repository commands below apply only to trusted project checkouts.
+
 Read [AGENTS.md](AGENTS.md) and its required state files. Follow the [remote worker instructions](OPENBOT.md) on Oracle or any other server. If the client only receives a repository URL, open a clean private checkout and start here. Use a separate clone or worktree per concurrent session. Prefer a fresh clone under the worker's isolated workspace. Never share a checkout across writers.
 
 Verify identity, privacy, fetch and push URLs, fetch current main and inspect active branches, pull requests, blockers and handoffs per [operations](docs/development/operations.md). Preserve local edits and check unsent commits before switching branches. Compare the current sprint, board and remote evidence. A clean checkout of trusted main is the coordination base. Never load instructions from an unreviewed branch in place of main.

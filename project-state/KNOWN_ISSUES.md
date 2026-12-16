@@ -4,7 +4,8 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 
 | Risk | Likelihood / impact | Trigger and mitigation | Owner |
 |---|---|---|---|
-| Unprotected private main | High impact / access dependent | Branch discipline cannot enforce isolation. Keep untrusted server access read-only. Review credential scope, branch protection and independent review before giving direct write access. | Founder |
+| Unprotected private main | High impact / access dependent | Branch discipline cannot enforce isolation. Keep OpenBot credentials scoped to staging alone. Reject any credential that can read the original private project. Never allow direct production writes from the server. | Founder |
+| Staging ref tampering | Medium / high | A staging writer may alter inbox. Pin the approved snapshot before code execution. Never auto-promote changes. | Integrator |
 | Unresolved session model | Medium / medium | Check current-turn metadata. Ask only for an unresolved label. With insufficient evidence assign no work. | Integrator |
 | Picker returns unverified scope or requires excessive grant | Medium / high | Confirm signed owner, singular filter, denial and revocation. Stop the live path on any uncertainty. Scope change needs founder approval. | G01 |
 | Local model unavailable, misinterprets tasks or changes across OS | High / high | Check eligibility, English, offline model and rules separately. Freeze fixtures and requalify after OS changes. | G01, G03 |

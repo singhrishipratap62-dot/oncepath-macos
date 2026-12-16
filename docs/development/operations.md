@@ -2,6 +2,8 @@
 
 ## Branch discipline
 
+These commands apply to the canonical checkout. The [separate staging procedure](staging.md) reserves portable cards for the Oracle worker. Use [OPENBOT.md](../../OPENBOT.md) on the server.
+
 Use the private repository `singhrishipratap62-dot/oncepath-macos`. One operator integrates a single reviewed change at a time. Planning uses controlled checkpoints on main plus isolated branches. Each product card requires a private PR and [independent feasibility review](review.md). Product tasks always use a named branch. Separate local clones under ignored `.work/` or Git worktrees under the environment's approved worktree location can isolate simultaneous edits. Commit all durable material to project paths and the verified private remote. Never rely on an auxiliary checkout for recovery. Avoid assigning two people the same tester, signer, project file, machine permissions or UI session even when source files differ.
 
 ~~~sh

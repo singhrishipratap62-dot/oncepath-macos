@@ -1,5 +1,7 @@
 # Oncepath agent guide
 
+**Staging override** — If this checkout is `oncepath-openbot-staging` or you are its Oracle worker, read [OPENBOT.md](OPENBOT.md) first. Use only the verified `inbox` snapshot and `scripts/openbot.py`. Never add the original repository as a remote or use its live routing, claim, push or merge procedures. Only explicit `openbot-staging` assignments are eligible.
+
 Read [status](project-state/STATUS.md), [current sprint](project-state/CURRENT_SPRINT.md), [handoff](project-state/HANDOFF.md) and [known issues](project-state/KNOWN_ISSUES.md) before changing anything. The [master index](README.md) leads to all evidence. This folder is the permanent workspace. No external memory, service or conversation is needed to understand a decision. Never put secrets or private evidence here.
 
 **Start every coding session with [SESSION.md](SESSION.md).** OpenBot, OpenBoard, Hermes and all agents on Oracle or another remote server must also read [OPENBOT.md](OPENBOT.md). Workers deliver private PRs from isolated checkouts. Only the trusted integrator may change main or shared state. A separate reviewer must assess feasibility and compatibility before product integration.

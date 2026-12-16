@@ -1,6 +1,6 @@
 # Project status • 16 December 2026
 
-**Sprint 1 approved for the next coding session.** The founder accepted the narrow MVP, Balanced schedule and Apache-2.0. Oncepath remains a working name. No product card has started. Private main is the durable baseline. No runtime, binary, real permissions, active credentials, provider integrations, beta, announcements or paid services. No product benchmarks have run.
+**Sprint 1 approved for the next coding session.** The founder accepted the narrow MVP, Balanced schedule and Apache-2.0. Oncepath remains a working name. No product card has started. Private main is the durable baseline. The [isolated OpenBot staging repository](../OPENBOT.md) is for reviewed snapshots and proposals. The server credential and link must be verified on Oracle before use. No runtime, binary, real permissions, active credentials, provider integrations, beta, announcements or paid services. No product benchmarks have run.
 
 The project has a proposed specification, 78 MVP cards, 88 post-MVP cards and six integration gates. Planning checks validate the repository, never an app. [Current sprint](CURRENT_SPRINT.md) has the approved scope. [Board](board.json) governs assignments. [Completed](COMPLETED.md) lists evidence, [handoff](HANDOFF.md) is the next-session entry and [issues](KNOWN_ISSUES.md) records unresolved risks.
 
