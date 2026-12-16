@@ -2,6 +2,8 @@
 
 G01 merged at `784c905eebf250db0b24dfcf046dc0aa5594b261`. Sprint 1 is complete for files-only input. Sprint 2 authorizes B01–B13 and G02 in dependency order under D8 and D9.
 
-Start B01 policy, B02 Stop admission and B03 private roots in isolated checkouts. Use synthetic fixtures. B04 remains blocked until separate disposable-account Keychain approval. B06 follows B03, B07 follows B01 and B02, and B12 follows B06. Follow the [board](board.json) and [task dependencies](../planning/tasks/README.md) for the remaining cards. G02 requires independent review of privileged paths.
+See the board for active work and verified merges. Use synthetic fixtures. B04 remains blocked until separate disposable-account Keychain approval. B06 follows B03, B07 follows B01 and B02, and B12 follows B06. Follow the [board](board.json) and [task dependencies](../planning/tasks/README.md) for the remaining cards. G02 requires independent review of privileged paths.
 
 The founder designated GPT-6.3 Astra on this Mac as sole integrator. Move to the next sprint only after the gate passes and its integration is verified. Human tests, spending, new permissions, live services and publication require separate approval. No window or model probes. See [G01](../docs/development/evidence/G01.md) and the [decisions](../docs/decisions/README.md).
+
+- B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.

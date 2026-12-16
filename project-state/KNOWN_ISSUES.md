@@ -62,3 +62,5 @@ Any future test requires an approved design and separate founder-operated synthe
 ## Sprint 2
 
 G01 froze the files-only interfaces. B01 must deny window effects even with an existing grant. Record omitted window benchmark cases B08–B10 separately without credit. AI remains unverified. Runtime Stop ordering and filesystem containment still require tests. B04 needs an approved disposable account and test Keychain access.
+
+- B01 • The driver must supply current trusted state. Expiry and admission remain separate.

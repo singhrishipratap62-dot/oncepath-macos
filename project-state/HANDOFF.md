@@ -21,4 +21,6 @@ For OpenBot, use [the isolated setup](../OPENBOT.md). Canonical main and staging
 5. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. A08 merged at `ca83ce590de5bcdb9dee7a25ac5debd365a25d5b` under D8. Generation remains unproven.
 6. A07 merged at `ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e` as unsupported. G01 merged at `784c905eebf250db0b24dfcf046dc0aa5594b261`. Sprint 1 is complete for files-only input. Sprint 2 authorizes B01–B13 and G02 in dependency order under D8 and D9.
 7. The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval. See [D8](../docs/decisions/README.md).
-8. Start with B01, B02 and B03. Hold B04 for approved disposable Keychain access. A separate review must cover each exact candidate before integration.
+8. Use live routing after each integration. Hold B04 for approved disposable Keychain access. A separate review must cover each exact candidate before integration.
+
+- B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.

@@ -5,3 +5,5 @@
 The project has a proposed specification, 78 MVP cards, 88 post-MVP cards and six integration gates. Planning checks validate the repository, never an app. [Current sprint](CURRENT_SPRINT.md) has the approved scope. [Board](board.json) governs assignments. [Completed](COMPLETED.md) lists evidence, [handoff](HANDOFF.md) is the next-session entry and [issues](KNOWN_ISSUES.md) records unresolved risks.
 
 Start with [the founder brief](../README.md). The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval. Ordinary workers must obtain a verified branch reservation before edits. Exclusive tasks and transfers require the integrator's explicit assignment. See [remote setup](../OPENBOT.md) and [review](../docs/development/review.md). No outside distribution or new spending follows from scope approval.
+
+- B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.
