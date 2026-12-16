@@ -37,3 +37,9 @@ The integrator owns the [operating procedure](../development/operations.md). Bra
 17 December 2026. Window capture remains blocked pending security review. No broad permission, stream or new test authorized. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. Generation remains unproven. No live retry or cloud fallback. Preserve the observed failure and require fresh review before integration. G01 still requires A07.
 
 The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval.
+
+## D9 • Files-only MVP after the capture review
+
+17 December 2026. The founder delegated the choice after the A07 security assessment. The integrator selected the existing files-only fallback. Accept user-selected project PNG and JPEG files. Do not expose window selection, capture APIs, streams or broad Screen Recording access. Preserve the four failed or partial runs and retire both probe entry points. No further capture attempt is authorized.
+
+A07 can close as an unsupported feasibility finding after independent review. The live capture criterion failed and remains a prerequisite for any future capture support. G01 may assess the reduced scope after A07 merges. Apply this restriction to later cards and tests, retain negative coverage and record all omitted capture cases. Reopening requires a security design review, explicit scope change and separately approved human test. D8 still governs AI and all external approvals.
