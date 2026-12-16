@@ -31,3 +31,9 @@ Prefer Apache-2.0 and a free source beta. A polished notarized distribution requ
 16 December 2026. The founder requested model detection, multiple simultaneous clients and mobile work through an Oracle agent. The integrator keeps approval and completion on private main. One verified task branch reserves each ordinary card. This avoids competing board edits or dependence on an online laptop. A separate reviewer checks feasibility, compatibility and the exact combined revision before integration. Missing Mac checks stay on hold. Model choice follows evidence and the actual executor across providers. The two-lane estimate remains the baseline, with independent parallel claims permitted where the dependency graph allows.
 
 The integrator owns the [operating procedure](../development/operations.md). Branch reservations and reviews coordinate cooperative agents. They cannot contain a malicious writer on unprotected main. The [access review](../development/review.md) describes safer deployment options. Validate with two isolated clones claiming the same task, different tasks progressing together, out-of-scope PR rejection and clean recovery. Revisit on changes to host metadata, access, GitHub rules or work distribution.
+
+## D8 • Sprint 1 feasibility decisions and MVP authority
+
+17 December 2026. Window capture remains blocked pending security review. No broad permission, stream or new test authorized. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. Generation remains unproven. No live retry or cloud fallback. Preserve the observed failure and require fresh review before integration. G01 still requires A07.
+
+The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval.
