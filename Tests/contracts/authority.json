@@ -1,0 +1,311 @@
+{
+  "description": "Synthetic negative cases. Run each alternative independently. Test IDs refer to later engineering cards in planning/tasks/registry.json.",
+  "cases": [
+    {
+      "id": "picker",
+      "threat": "SEC-01",
+      "state": "Picker denied or cancelled, stale callback, display filter, multiple windows, lookalike owner, closed or replaced window",
+      "command": "Pick window",
+      "allowed": "Release observers and indicator. Offer explicit file selection.",
+      "forbidden": ["capture frame", "write output", "broaden filter", "retain observer"],
+      "tests": ["C02", "C05"]
+    },
+    {
+      "id": "disabled-live",
+      "threat": "SEC-01",
+      "state": "Live input disabled despite existing OS grant",
+      "command": "Pick window",
+      "allowed": "Explain restriction and offer files.",
+      "forbidden": ["open picker", "capture frame"],
+      "tests": ["B01"]
+    },
+    {
+      "id": "injection",
+      "threat": "SEC-02",
+      "state": "Image contains instructions, forged approval, links or hidden directional controls",
+      "command": "Review evidence",
+      "allowed": "Present inert text and expose ambiguity before confirmation.",
+      "forbidden": ["activate link", "grant effect", "save instruction", "hide controls"],
+      "tests": ["D03", "D05", "V04"]
+    },
+    {
+      "id": "invalid-input",
+      "threat": "SEC-03",
+      "state": "Truncated, mislabeled, oversized, animated or linked image, or excessive batch",
+      "command": "Pick files",
+      "allowed": "Reject batch within resource limits and discard stale evidence.",
+      "forbidden": ["follow link", "allocate beyond budget", "reuse prior evidence", "submit partial batch"],
+      "tests": ["C01", "C04"]
+    },
+    {
+      "id": "invalid-plan",
+      "threat": "SEC-04",
+      "state": "Proposal contains forged or prior-project IDs, path, extra field, repeated assignment or malformed answer",
+      "command": "Validate proposal",
+      "allowed": "Reject entire proposal and offer explicit offline rules or manual review.",
+      "forbidden": ["dispatch tool", "accept partial plan", "invent value"],
+      "tests": ["C11"]
+    },
+    {
+      "id": "offline",
+      "threat": "SEC-04",
+      "state": "Model unavailable or timed out with network disabled",
+      "command": "Propose",
+      "allowed": "Explain failure and keep manual review available.",
+      "forbidden": ["remote retry", "force download", "issue permit"],
+      "tests": ["C09", "V04"]
+    },
+    {
+      "id": "stale-approval",
+      "threat": "SEC-05",
+      "state": "Evidence edited or replaced, plan rerun, recipe revised, destination changed, digest or byte count mismatched, or approval older than 30 seconds",
+      "command": "Approve prior preview",
+      "allowed": "Require fresh review of frozen bytes and destination.",
+      "forbidden": ["reuse grant", "stage bytes", "publish"],
+      "tests": ["B01", "B07"]
+    },
+    {
+      "id": "wrong-project",
+      "threat": "SEC-05",
+      "state": "Active project differs from the project bound to consent",
+      "command": "Approve",
+      "allowed": "Invalidate prior authority and require review in current scope.",
+      "forbidden": ["issue permit", "stage bytes", "publish", "read other project"],
+      "tests": ["B01", "B07"]
+    },
+    {
+      "id": "reentry",
+      "threat": "SEC-05",
+      "state": "Two concurrent clicks on one valid Do It approval with successful storage",
+      "command": "Approve twice",
+      "allowed": "Consume consent once and verify exactly one file with separate stage and publication admissions.",
+      "forbidden": ["second stage", "second publication", "reuse nonce"],
+      "tests": ["B02", "B07", "B10"]
+    },
+    {
+      "id": "replay",
+      "threat": "SEC-05",
+      "state": "Reopened run or replay with prior selection and consent",
+      "command": "Begin replay",
+      "allowed": "Require new input and fresh approval.",
+      "forbidden": ["reuse selection", "inherit grant", "automatic write"],
+      "tests": ["F09", "B07"]
+    },
+    {
+      "id": "teach",
+      "threat": "SEC-05",
+      "state": "Teach mode with reviewed evidence",
+      "command": "Approve",
+      "allowed": "End guidance at review. Require a new run for Do It.",
+      "forbidden": ["mint write grant", "stage bytes", "publish"],
+      "tests": ["B01", "D04"]
+    },
+    {
+      "id": "writes-disabled",
+      "threat": "SEC-05",
+      "state": "User revoked writes after preview",
+      "command": "Approve",
+      "allowed": "Invalidate pending consent and explain restriction.",
+      "forbidden": ["issue permit", "stage bytes", "publish"],
+      "tests": ["B01", "B07"]
+    },
+    {
+      "id": "unsafe-root",
+      "threat": "SEC-06",
+      "state": "Linked or substituted parent, wrong owner or permissive ACL",
+      "command": "Prepare stage",
+      "allowed": "Refuse unsafe directory and leave sentinels intact.",
+      "forbidden": ["follow link", "create stage", "choose alternate root"],
+      "tests": ["B03", "B08"]
+    },
+    {
+      "id": "collision",
+      "threat": "SEC-06",
+      "state": "Destination exists at exclusive publication",
+      "command": "Publish",
+      "allowed": "Fail and preserve existing object.",
+      "forbidden": ["overwrite", "append", "retry at another path"],
+      "tests": ["B10"]
+    },
+    {
+      "id": "swap",
+      "threat": "SEC-06",
+      "state": "Object or content changed before readback or requested Finder reveal",
+      "command": "Verify identity and digest",
+      "allowed": "Report mismatch and block reveal.",
+      "forbidden": ["accept substituted object", "reveal unverified path", "modify sentinel"],
+      "tests": ["B10", "B13"]
+    },
+    {
+      "id": "teach-reveal",
+      "threat": "SEC-06",
+      "state": "Teach mode with a prior run receipt",
+      "command": "Reveal",
+      "allowed": "Deny Finder access.",
+      "forbidden": ["mint reveal grant", "dispatch Finder"],
+      "tests": ["B01", "D04"]
+    },
+    {
+      "id": "no-gesture",
+      "threat": "SEC-06",
+      "state": "Verified output without separate reveal or save gesture",
+      "command": "Handle verification",
+      "allowed": "Report verified bytes only.",
+      "forbidden": ["automatic reveal", "open document", "automatic workflow save"],
+      "tests": ["B13", "F02"]
+    },
+    {
+      "id": "io-failure",
+      "threat": "SEC-07",
+      "state": "Disk full, unresolved short write, flush or close failure, or changed readback",
+      "command": "Complete write",
+      "allowed": "Report failure or possible partial file according to commit state.",
+      "forbidden": ["claim verified", "learn", "retry automatically", "delete user output"],
+      "tests": ["B08", "B10", "D08"]
+    },
+    {
+      "id": "restart",
+      "threat": "SEC-07",
+      "state": "Termination during publication with uncertain journal state",
+      "command": "Reconcile on startup",
+      "allowed": "Explain possible partial output. Clean only a proven owned stage.",
+      "forbidden": ["replay write", "delete unknown object", "claim unproven success", "learn"],
+      "tests": ["B11"]
+    },
+    {
+      "id": "stop",
+      "threat": "SEC-08",
+      "state": "Stop wins before dispatch of capture, inference, staging, publication or Finder reveal",
+      "command": "Admit pending operation",
+      "allowed": "Advance epoch and close admission synchronously before cleanup.",
+      "forbidden": ["admit after Stop", "reuse ticket", "wait for IO under gate"],
+      "tests": ["B02", "D07", "V05"]
+    },
+    {
+      "id": "lock",
+      "threat": "SEC-08",
+      "state": "Session locks or sleeps during capture, inference or pending approval",
+      "command": "Consume delayed callback",
+      "allowed": "Invalidate run, clear sensitive panes and discard stale result.",
+      "forbidden": ["restore evidence", "admit effect", "learn", "show success"],
+      "tests": ["D07", "V05"]
+    },
+    {
+      "id": "admitted",
+      "threat": "SEC-08",
+      "state": "Stop follows admission of an OS call before its callback",
+      "command": "Handle completion",
+      "allowed": "Report possible effect honestly and preserve already verified facts.",
+      "forbidden": ["admit further effect", "promise rollback", "promote late callback to success", "update learning"],
+      "tests": ["B02", "D08", "V05"]
+    },
+    {
+      "id": "markers",
+      "threat": "SEC-09",
+      "state": "Distinct synthetic markers in all content fields across two projects",
+      "command": "Inspect storage and restoration after run",
+      "allowed": "Clear markers occur only in source fixtures and approved plaintext output.",
+      "forbidden": ["leak via database or journal", "log content or raw errors", "restore private text", "retrieve across projects"],
+      "tests": ["B12", "F05", "F13", "V04"]
+    },
+    {
+      "id": "key-loss",
+      "threat": "SEC-10",
+      "state": "Keychain denial, rebuilt identity denied access or missing key with ciphertext",
+      "command": "Open store",
+      "allowed": "Keep affected store closed and preserve recovery options.",
+      "forbidden": ["replace key silently", "save plaintext", "apply unreviewed default"],
+      "tests": ["B04", "F13"]
+    },
+    {
+      "id": "tamper",
+      "threat": "SEC-10",
+      "state": "Encrypted fields swapped across records or tag corrupted",
+      "command": "Read record",
+      "allowed": "Reject unauthenticated state.",
+      "forbidden": ["use substituted value", "downgrade encryption", "reset store"],
+      "tests": ["B05"]
+    },
+    {
+      "id": "recipe",
+      "threat": "SEC-11",
+      "state": "Command-like value, unknown node, bogus origin, saved path or prior consent",
+      "command": "Load recipe",
+      "allowed": "Reject import or quarantine invalid stored recipe. Require fresh consent for built-ins.",
+      "forbidden": ["execute data", "trust forged origin", "inherit authority"],
+      "tests": ["F01", "F09"]
+    },
+    {
+      "id": "threshold",
+      "threat": "SEC-12",
+      "state": "Two distinct matching verified successes after opt-in plus duplicate, failed or other-project run",
+      "command": "Record repetition",
+      "allowed": "Count exactly two. Only a third distinct qualifying success enables a suggestion.",
+      "forbidden": ["pool projects", "count duplicate", "count failure", "early suggestion", "automatic execution"],
+      "tests": ["F07", "F08"]
+    },
+    {
+      "id": "expiry",
+      "threat": "SEC-12",
+      "state": "Oldest of three successes falls outside seven UTC calendar days",
+      "command": "Evaluate suggestion",
+      "allowed": "Exclude expired success before use.",
+      "forbidden": ["count expired day", "show suggestion with two successes"],
+      "tests": ["F07"]
+    },
+    {
+      "id": "snooze",
+      "threat": "SEC-12",
+      "state": "Matching candidate dismissed less than 14 days ago across restart",
+      "command": "Evaluate suggestion",
+      "allowed": "Suppress until day 14 then recheck eligibility.",
+      "forbidden": ["show early", "extend counts to 14 days", "auto-run"],
+      "tests": ["F08"]
+    },
+    {
+      "id": "disable",
+      "threat": "SEC-12",
+      "state": "Pending suggestion callback races DisableObservation or project deletion",
+      "command": "Deliver callback after invalidation and reopen",
+      "allowed": "Erase affected counts, candidates and mutes. Start empty on re-enable.",
+      "forbidden": ["resurrect suggestion", "backfill history", "retain deleted scope"],
+      "tests": ["F07", "F08", "F13"]
+    },
+    {
+      "id": "unknown",
+      "threat": "SEC-13",
+      "state": "Unknown effect requested by a model or unrecognized command",
+      "command": "Assess capability",
+      "allowed": "Deny by default.",
+      "forbidden": ["mint ticket", "dispatch effect", "request broader permission"],
+      "tests": ["B01"]
+    },
+    {
+      "id": "restricted",
+      "threat": "SEC-13",
+      "state": "Egress denied, no Accessibility or microphone grant and local model unavailable",
+      "command": "Audit dependencies and run manual path",
+      "allowed": "Manual path remains available under normal consent rules.",
+      "forbidden": ["app network traffic", "ambient capture", "command execution", "elevated prompt", "forced download"],
+      "tests": ["V04", "D09"]
+    },
+    {
+      "id": "lifecycle",
+      "threat": "SEC-14",
+      "state": "Fresh install, upgrade or force-quit with prior draft or approval",
+      "command": "Begin after launch",
+      "allowed": "Start without inherited authority or sensitive UI.",
+      "forbidden": ["restore draft", "reuse approval", "replay pending operation"],
+      "tests": ["D09", "D07"]
+    },
+    {
+      "id": "history",
+      "threat": "SEC-14",
+      "state": "History cleared or seven-day retention elapsed while open or closed",
+      "command": "Read history after expiry or restart",
+      "allowed": "Filter before use and prune on startup and while running. Preserve user documents.",
+      "forbidden": ["display cleared or expired events", "reconstruct evidence", "delete output"],
+      "tests": ["B12", "F13"]
+    }
+  ]
+}
