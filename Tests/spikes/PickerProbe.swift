@@ -70,6 +70,7 @@ struct FilterFindings {
     var noDisplayListed = false
     var ownerReported = false
     var ownerMatchesWindowServer = false
+    var ownerNamedAsExpected = false
     var ownerSigned = false
     var grant: Grant?
 }
@@ -84,11 +85,29 @@ func inspect(_ filter: SCContentFilter, expecting app: AllowedApp) -> FilterFind
     found.ownerReported = true
     guard let facts = onScreenWindows().first(where: { $0.id == window.windowID })?.facts else { return found }
     found.ownerMatchesWindowServer = facts.pid == owner.processID && facts.layer == 0
-    found.ownerSigned = owner.bundleIdentifier == app.rawValue && isAppleSigned(pid: facts.pid, as: app)
-    if found.ownerMatchesWindowServer, found.ownerSigned {
+    found.ownerNamedAsExpected = owner.bundleIdentifier == app.rawValue
+    found.ownerSigned = isAppleSigned(pid: facts.pid, as: app)
+    if found.ownerMatchesWindowServer, found.ownerNamedAsExpected, found.ownerSigned {
         found.grant = Grant(windowID: window.windowID, app: app, facts: facts)
     }
     return found
+}
+
+/// The picker can still be animating the window when it returns. Wait until the window server reports the
+/// same facts for half a second, then let `inspect` record them. A window that never settles is denied.
+@MainActor
+func settles(_ filter: SCContentFilter) async -> Bool {
+    guard let id = filter.includedWindows.first?.windowID else { return false }
+    var last: WindowFacts?
+    var repeats = 0
+    for _ in 0..<50 {
+        let now = onScreenWindows().first { $0.id == id }?.facts
+        repeats = now != nil && now == last ? repeats + 1 : 0
+        if repeats == 5 { return true }
+        last = now
+        try? await Task.sleep(for: .milliseconds(100))
+    }
+    return false
 }
 
 /// Run immediately before and after the single capture. Lost, moved or re-owned windows deny.
@@ -201,6 +220,7 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
     private var pressed: CheckedContinuation<Void, Never>?
     private var captures = 0
+    private var finished = false
     private var sessions: [PickerSession] = []
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -232,6 +252,7 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         // Closing the window is Stop. Nothing is captured after this.
+        if finished { return }
         report("session_completed", false)
         exit(0)
     }
@@ -262,10 +283,10 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // The probe is not TextEdit, so a lookalike identity claim must fail the signature check.
         report("lookalike_owner_rejected", !isAppleSigned(pid: getpid(), as: .textEdit))
 
-        await accept(.textEdit, key: "textedit",
-                     text: "Step 1 of 5. Click Choose, then pick the blank TextEdit window named synthetic.txt.")
-        await accept(.preview, key: "preview",
-                     text: "Step 2 of 5. Click Choose, then pick the Preview window that is solid light blue.")
+        await acceptWithOneRetry(.textEdit, key: "textedit",
+                                 text: "Step 1 of 5. Click Choose, then pick the blank TextEdit window named synthetic.txt.")
+        await acceptWithOneRetry(.preview, key: "preview",
+                                 text: "Step 2 of 5. Click Choose, then pick the Preview window that is solid light blue.")
         await rejectFinder()
         await cancel()
         await rejectClosedWindow()
@@ -277,7 +298,18 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         report("standing_screen_access_after", CGPreflightScreenCaptureAccess())
         await ask("All steps are done. Close the synthetic TextEdit, Preview and Finder windows, then click Finish.",
                   button: "Finish")
+        finished = true
         report("session_completed", true)
+    }
+
+    /// A second try is offered only when nothing was captured. Its lines carry their own prefix,
+    /// so the first refusal stays in the record.
+    private func acceptWithOneRetry(_ app: AllowedApp, key: String, text: String) async {
+        let before = captures
+        await accept(app, key: key, text: text)
+        guard captures == before else { return }
+        await accept(app, key: "\(key)_second_try",
+                     text: "That window was refused and nothing was captured. Please try once more. " + text)
     }
 
     private func accept(_ app: AllowedApp, key: String, text: String) async {
@@ -287,14 +319,17 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
         report("\(key)_picked", true)
+        let settled = await settles(filter)
+        report("\(key)_window_settled", settled)
         let found = inspect(filter, expecting: app)
         report("\(key)_style_is_window", found.styleIsWindow)
         report("\(key)_exactly_one_window", found.exactlyOneWindow)
         report("\(key)_no_display_listed", found.noDisplayListed)
         report("\(key)_owner_reported", found.ownerReported)
         report("\(key)_owner_matches_window_server", found.ownerMatchesWindowServer)
+        report("\(key)_owner_named_as_expected", found.ownerNamedAsExpected)
         report("\(key)_owner_apple_signed", found.ownerSigned)
-        guard let grant = found.grant else {
+        guard settled, let grant = found.grant else {
             report("\(key)_accepted", false)
             return
         }
@@ -308,6 +343,11 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         report("\(key)_cover_overlapped", coverIsAbove(cover, grant: grant))
         guard isStillCurrent(grant) else {
             report("\(key)_current_before_capture", false)
+            let now = onScreenWindows().first { $0.id == grant.windowID }?.facts
+            report("\(key)_still_on_screen", now != nil)
+            report("\(key)_same_layer", now?.layer == grant.facts.layer)
+            report("\(key)_same_position", now?.bounds.origin == grant.facts.bounds.origin)
+            report("\(key)_same_size", now?.bounds.size == grant.facts.bounds.size)
             return
         }
         report("\(key)_current_before_capture", true)
@@ -360,11 +400,14 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func rejectClosedWindow() async {
         await ask("Step 5 of 5. Click Choose and pick the blank TextEdit window again.", button: "Choose")
         let before = captures
-        guard case .picked(let filter) = await pick(), let grant = inspect(filter, expecting: .textEdit).grant else {
+        guard case .picked(let filter) = await pick(), await settles(filter),
+              let grant = inspect(filter, expecting: .textEdit).grant else {
             report("stale_window_picked", false)
             return
         }
         report("stale_window_picked", true)
+        // Without this the refusal below could pass for the wrong reason.
+        report("stale_window_current_before_closing", isStillCurrent(grant))
         await ask("Now close that TextEdit window, then click Continue.", button: "Continue")
         try? await Task.sleep(for: .milliseconds(500))
         report("stale_window_refused_without_capture", !isStillCurrent(grant) && captures == before)
