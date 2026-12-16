@@ -310,10 +310,31 @@ def validate_manifest(data: Any) -> dict[str, int]:
     }
 
 
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """JSON object hook that refuses repeated keys at any depth."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ManifestValidationError(
+                f"Duplicate JSON object key {json.dumps(key)[:80]}"
+            )
+        result[key] = value
+    return result
+
+
 def validate_file(path: Path) -> dict[str, int]:
     """Load and validate a JSON benchmark manifest file."""
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=_reject_duplicate_keys,
+        )
+    except ManifestValidationError:
+        raise
+    except RecursionError as exc:
+        raise ManifestValidationError(
+            f"Manifest {path} is nested too deeply to parse"
+        ) from exc
     except OSError as exc:
         raise ManifestValidationError(f"Unable to read manifest {path}: {exc}") from exc
     except json.JSONDecodeError as exc:

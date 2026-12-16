@@ -120,6 +120,65 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
                     self.assertIn(error, result.stderr)
                     self.assertEqual(len(result.stderr.splitlines()), 1)
 
+    def _run_cli(self, text, expected):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cases.json"
+            path.write_text(text, encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "benchmarks" / "validate.py"), str(path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, "")
+        self.assertTrue(result.stderr.startswith("Manifest validation failed: "))
+        self.assertIn(expected, result.stderr)
+        self.assertEqual(len(result.stderr.splitlines()), 1)
+        self.assertNotIn("Traceback", result.stderr)
+        return path
+
+    def _duplicate_texts(self):
+        base = self.base_manifest
+        compact = json.dumps(base)
+        source_a = json.dumps(base["sources"]["A"])
+        dup_source = compact.replace(
+            '"sources": {', '"sources": {"A": ' + source_a + ",", 1
+        )
+        dup_top = compact.replace(
+            '"schema": "oncepath.benchmarks.v1"',
+            '"schema": "oncepath.benchmarks.v1", "schema": "oncepath.benchmarks.v1"',
+            1,
+        )
+        dup_nested = compact.replace(
+            '"canvas":', '"canvas": [1, 1], "canvas":', 1
+        )
+        return {
+            "source": dup_source,
+            "top-level": dup_top,
+            "nested": dup_nested,
+        }
+
+    def test_rejects_duplicate_json_keys_via_api(self):
+        for name, text in self._duplicate_texts().items():
+            with self.subTest(name=name):
+                self.assertIn('"', text)
+                with tempfile.TemporaryDirectory() as directory:
+                    path = Path(directory) / "cases.json"
+                    path.write_text(text, encoding="utf-8")
+                    with self.assertRaises(validate.ManifestValidationError) as ctx:
+                        validate.validate_file(path)
+                    self.assertIn("Duplicate JSON object key", str(ctx.exception))
+
+    def test_cli_rejects_duplicate_json_keys(self):
+        for name, text in self._duplicate_texts().items():
+            with self.subTest(name=name):
+                self._run_cli(text, "Duplicate JSON object key")
+
+    def test_cli_rejects_deeply_nested_json_cleanly(self):
+        text = '{"results":' + "[" * 200000 + "]" * 200000 + "}"
+        self._run_cli(text, "nested too deeply")
+
     def test_rejects_malformed_generator_settings(self):
         bad_cases = [
             ("font_px", None),
