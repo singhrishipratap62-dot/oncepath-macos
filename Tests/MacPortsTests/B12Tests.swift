@@ -101,7 +101,7 @@ struct B12Tests {
         }
     }
 
-    @Test(arguments: ["duplicate", "list", "single"])
+    @Test(arguments: ["duplicate", "list", "single", "invalid"])
     func failedAccessStillPurges(_ operation: String) async throws {
         try await fixture { id, file in
             let clock = ManualClock(startMs: 0, utcSeconds: 0)
@@ -111,7 +111,12 @@ struct B12Tests {
             clock.setUTC(seconds: daySeconds)
             try await audit.record(run: recent, outcome: .guided, stage: .guided, elapsedMs: 1)
             clock.setUTC(seconds: 7 * daySeconds)
-            if operation == "duplicate" {
+            if operation == "invalid" {
+                await #expect(throws: Audit.Failure.invalidReason) {
+                    try await audit.record(run: UUID(), outcome: .verified, stage: .verified,
+                                           elapsedMs: 1, errorCode: .io)
+                }
+            } else if operation == "duplicate" {
                 await #expect(throws: Database.Failure.statement) {
                     try await audit.record(run: recent, outcome: .guided, stage: .guided, elapsedMs: 2)
                 }

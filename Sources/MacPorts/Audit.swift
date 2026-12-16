@@ -122,13 +122,18 @@ actor Audit {
         errorCode: Reason? = nil
     ) async throws -> Entry {
         try Task.checkCancellation()
-        let inserted: Entry? = try await database.transaction { [clock] db in
+        let result: Result<Entry?, Failure> = try await database.transaction { [clock] db in
             let window = Self.retentionWindow(utcSeconds: clock.utcSeconds())
-            let entry = try Entry(
-                run: run, day: window.upperBound, outcome: outcome, stage: stage,
-                durationBucket: DurationBucket(elapsedMs: elapsedMs), errorCode: errorCode
-            )
             try Self.purgeOutside(window, in: db)
+            let entry: Entry
+            do throws(Failure) {
+                entry = try Entry(
+                    run: run, day: window.upperBound, outcome: outcome, stage: stage,
+                    durationBucket: DurationBucket(elapsedMs: elapsedMs), errorCode: errorCode
+                )
+            } catch {
+                return .failure(error)
+            }
             try db.statement(
                 """
                 INSERT INTO audit (run, day, outcome, stage, durationBucket, errorCode)
@@ -140,9 +145,9 @@ actor Audit {
                     entry.errorCode.map { .text($0.rawValue) } ?? .null
                 ]
             )
-            return try Self.changedCount(in: db) == 1 ? entry : nil
+            return .success(try Self.changedCount(in: db) == 1 ? entry : nil)
         }
-        guard let inserted else { throw Database.Failure.statement }
+        guard let inserted = try result.get() else { throw Database.Failure.statement }
         return inserted
     }
 
