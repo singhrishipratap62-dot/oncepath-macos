@@ -22,8 +22,8 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 ## Sprint 1 integration
 
 - A01 established test discovery. The app shell is still a placeholder. A05 produces an ad hoc signed bundle that passes strict verification. A stale `build/.oncepath-bundle.lock` after SIGKILL needs manual removal. App launch and TCC continuity remain untested.
-- A02 validates structure only. A10 must reject line breaks in row text and replacements, enforce its own canvas, pixel and row-fit limits, and not depend on substitution key order. The validator does not enforce that all cases are present.
-- A10 at `f31b18a` deletes `sources` and `cases` in any output folder, which removes `Sources/` when run with output `.` on a Mac. Never run that revision outside a disposable clone.
+- A02 validates structure only. A10 now rejects line breaks, enforces canvas, pixel and row-fit limits, and ignores substitution key order. The validator does not enforce that all cases are present.
+- A10 is fixed on main, but revision `f31b18a` in its history deletes `Sources/` when run with output `.` on a Mac. Never run that revision outside a disposable clone. A render interrupted while writing leaves a folder without a marker, which must be deleted by hand. Fixture digests depend on the macOS version, so regenerate them after an OS update.
 - A09 doubles have no wait timeout, and several sleepers woken by one `advance` run in scheduler order. They cannot satisfy manual or hardware gates.
 - A03 establishes denial expectations only. Runtime enforcement, including Stop ordering and stale approvals, remains unverified.
 - A06 follow-ups:
