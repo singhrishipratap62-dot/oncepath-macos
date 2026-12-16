@@ -19,6 +19,13 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 | Plan auth terms or regional eligibility change | High / medium | No P0 dependency. Recheck current authority, never import unrelated tokens. | Q01 |
 | Name clearance and release rights | Unknown / high | No trademark clearance or outside contributions assumed. Apache-2.0 was selected. Confirm ownership, rights and name before publication. | Founder |
 
+## Sprint 1 integration
+
+- A01 established test discovery. The app shell is still a placeholder. A05 still needs a signed bundle and strict verification.
+- A02 at `978297e` accepts missing Juniper substitutions, raises OverflowError for oversized JPEG quality and raises ValueError for a 5,000-digit canvas width. The existing author owns fixes, clean CLI failure tests and clarification of ID namespaces. Keep A10 blocked on A02.
+- A03 establishes denial expectations only. Runtime enforcement, including Stop ordering and stale approvals, remains unverified.
+- A04 validates value shapes only. A06 must keep ticket creation private. Consumers must independently check run freshness, project scope and revision before effects.
+
 ## Debt with retirement triggers
 
 - TD1 • One unsandboxed process minimizes packaging work. Before accepting executable plugins or external tools, isolate code and contain egress (E39–E43).
