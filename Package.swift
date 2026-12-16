@@ -13,7 +13,7 @@ let package = Package(
         .target(name: "Core"),
         .target(name: "MacPorts", dependencies: ["Core"]),
         .executableTarget(name: "Oncepath", dependencies: ["Core", "MacPorts"]),
-        .target(name: "TestSupport", path: "Tests/Support"),
+        .target(name: "TestSupport", dependencies: ["Core"], path: "Tests/Support"),
         .testTarget(name: "CoreTests", dependencies: ["Core", "TestSupport"]),
         .testTarget(name: "MacPortsTests", dependencies: ["MacPorts", "TestSupport"]),
         .testTarget(name: "OncepathTests", dependencies: ["Oncepath", "TestSupport"]),
