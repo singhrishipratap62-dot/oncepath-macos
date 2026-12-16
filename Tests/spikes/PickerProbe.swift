@@ -181,9 +181,13 @@ final class PickerSession: NSObject, SCContentSharingPickerObserver {
             picker.present(using: .window)
         }
         deadline.cancel()
-        picker.isActive = false
-        picker.remove(self)
         return result.event
+    }
+
+    /// The picker stays active until the still has returned, in case macOS ties the choice to an active picker.
+    func end() {
+        SCContentSharingPicker.shared.isActive = false
+        SCContentSharingPicker.shared.remove(self)
     }
 
     private func finish(_ result: Transfer) {
@@ -274,11 +278,16 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         await withCheckedContinuation { pressed = $0 }
     }
 
-    private func pick() async -> PickEvent {
+    /// `keepActive` is only for a choice that may lead to a still. The caller must then call `endPicker`.
+    private func pick(keepActive: Bool = false) async -> PickEvent {
         let session = PickerSession()
         sessions.append(session)
-        return await session.pick(timeout: .seconds(120))
+        let event = await session.pick(timeout: .seconds(120))
+        if !keepActive { session.end() }
+        return event
     }
+
+    private func endPicker() { sessions.last?.end() }
 
     private func run() async {
         report("standing_screen_access_before", CGPreflightScreenCaptureAccess())
@@ -317,7 +326,8 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func accept(_ app: AllowedApp, key: String, text: String) async {
         await ask(text, button: "Choose")
-        guard case .picked(let filter) = await pick() else {
+        defer { endPicker() }
+        guard case .picked(let filter) = await pick(keepActive: true) else {
             report("\(key)_picked", false)
             return
         }
@@ -383,6 +393,7 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func still(_ filter: SCContentFilter, _ configuration: SCStreamConfiguration, key: String) async -> CGImage? {
         captures += 1
+        report("\(key)_picker_active_at_request", SCContentSharingPicker.shared.isActive)
         do {
             let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
             stills += 1
