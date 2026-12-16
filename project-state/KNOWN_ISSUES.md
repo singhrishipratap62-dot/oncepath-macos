@@ -23,7 +23,8 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 
 - A01 established test discovery. The app shell is still a placeholder. A05 produces an ad hoc signed bundle that passes strict verification. A stale `build/.oncepath-bundle.lock` after SIGKILL needs manual removal. App launch and TCC continuity remain untested.
 - A02 validates structure only. A10 must reject line breaks in row text and replacements, enforce its own canvas, pixel and row-fit limits, and not depend on substitution key order. The validator does not enforce that all cases are present.
-- A09 at staging head `36b666b` has a test that fails when other processes write to the temp directory. Do not integrate it until that is fixed.
+- A10 at `f31b18a` deletes `sources` and `cases` in any output folder, which removes `Sources/` when run with output `.` on a Mac. Never run that revision outside a disposable clone.
+- A09 doubles have no wait timeout, and several sleepers woken by one `advance` run in scheduler order. They cannot satisfy manual or hardware gates.
 - A03 establishes denial expectations only. Runtime enforcement, including Stop ordering and stale approvals, remains unverified.
 - A06 follow-ups:
   - `Core.Preview` clashes with SwiftUI `Preview`. Consider renaming it before G01 freezes the boundaries.
