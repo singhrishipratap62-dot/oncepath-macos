@@ -179,6 +179,26 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
         text = '{"results":' + "[" * 200000 + "]" * 200000 + "}"
         self._run_cli(text, "nested too deeply")
 
+    def test_cli_rejects_deeply_nested_schema_cleanly(self):
+        text = json.dumps(self.base_manifest).replace(
+            '"oncepath.benchmarks.v1"', "[" * 100000 + "]" * 100000, 1
+        )
+        self._run_cli(text, "Manifest validation failed: ")
+
+    def test_non_string_schema_error_is_short(self):
+        for bad in ([[1, 2, 3]], {"a": [1] * 1000}, 7, None):
+            with self.subTest(bad=type(bad).__name__):
+                data = copy.deepcopy(self.base_manifest)
+                data["schema"] = bad
+                with self.assertRaises(validate.ManifestValidationError) as ctx:
+                    validate.validate_manifest(data)
+                self.assertLess(len(str(ctx.exception)), 120)
+        data = copy.deepcopy(self.base_manifest)
+        data["schema"] = "x" * 10000
+        with self.assertRaises(validate.ManifestValidationError) as ctx:
+            validate.validate_manifest(data)
+        self.assertLess(len(str(ctx.exception)), 200)
+
     def test_rejects_malformed_generator_settings(self):
         bad_cases = [
             ("font_px", None),

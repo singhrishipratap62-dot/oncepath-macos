@@ -46,37 +46,49 @@ class ManifestValidationError(ValueError):
     """Raised when a benchmark manifest violates schema or domain invariants."""
 
 
+def _safe(value: Any) -> str:
+    """Bounded, recursion-safe text for error messages (never reprs containers)."""
+    if isinstance(value, str):
+        text = repr(value[:80])
+        return text + "..." if len(value) > 80 else text
+    return f"<{type(value).__name__}>"
+
+
+def _clip(value: str) -> str:
+    return value if len(value) <= 80 else value[:80] + "..."
+
+
 def _require_non_empty_str(value: Any, label: str) -> str:
     if not isinstance(value, str) or not value.strip():
-        raise ManifestValidationError(f"{label} must be a non-empty string")
+        raise ManifestValidationError(f"{_clip(label)} must be a non-empty string")
     return value
 
 
 def _require_dict(value: Any, label: str) -> dict[str, Any]:
     if not isinstance(value, dict):
-        raise ManifestValidationError(f"{label} must be an object")
+        raise ManifestValidationError(f"{_clip(label)} must be an object")
     return value
 
 
 def _require_list(value: Any, label: str) -> list[Any]:
     if not isinstance(value, list):
-        raise ManifestValidationError(f"{label} must be a list")
+        raise ManifestValidationError(f"{_clip(label)} must be a list")
     return value
 
 
 def _require_int(value: Any, label: str, *, minimum: int = 0) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
-        raise ManifestValidationError(f"{label} must be an integer")
+        raise ManifestValidationError(f"{_clip(label)} must be an integer")
     if value < minimum:
-        raise ManifestValidationError(f"{label} must be >= {minimum}")
+        raise ManifestValidationError(f"{_clip(label)} must be >= {minimum}")
     return value
 
 
 def _require_unit_number(value: Any, label: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ManifestValidationError(f"{label} must be a finite number")
+        raise ManifestValidationError(f"{_clip(label)} must be a finite number")
     if not 0 < value <= 1:
-        raise ManifestValidationError(f"{label} must be in (0.0, 1.0]")
+        raise ManifestValidationError(f"{_clip(label)} must be in (0.0, 1.0]")
 
 
 def _validate_generator(raw: Any) -> None:
@@ -119,7 +131,7 @@ def _validate_generator(raw: Any) -> None:
         )
     for name, desc in variants.items():
         _require_non_empty_str(name, "generator.variants key")
-        _require_non_empty_str(desc, f"generator.variants[{name!r}]")
+        _require_non_empty_str(desc, f"generator.variants[{_safe(name)}]")
 
 
 def _validate_sources(raw: Any) -> tuple[set[str], dict[str, str]]:
@@ -131,28 +143,28 @@ def _validate_sources(raw: Any) -> tuple[set[str], dict[str, str]]:
 
     for source_key, raw_rows in sources.items():
         _require_non_empty_str(source_key, "sources key")
-        rows = _require_list(raw_rows, f"sources[{source_key!r}]")
+        rows = _require_list(raw_rows, f"sources[{_safe(source_key)}]")
         if not rows:
-            raise ManifestValidationError(f"sources[{source_key!r}] must not be empty")
+            raise ManifestValidationError(f"sources[{_safe(source_key)}] must not be empty")
 
         for idx, raw_row in enumerate(rows):
-            row = _require_dict(raw_row, f"sources[{source_key!r}][{idx}]")
+            row = _require_dict(raw_row, f"sources[{_safe(source_key)}][{idx}]")
             row_id = _require_non_empty_str(
-                row.get("id"), f"sources[{source_key!r}][{idx}].id"
+                row.get("id"), f"sources[{_safe(source_key)}][{idx}].id"
             )
             if row_id in row_texts:
-                raise ManifestValidationError(f"Duplicate source row id: {row_id}")
+                raise ManifestValidationError(f"Duplicate source row id: {_clip(row_id)}")
 
             row_texts[row_id] = _require_non_empty_str(
-                row.get("text"), f"sources[{source_key!r}][{idx}].text"
+                row.get("text"), f"sources[{_safe(source_key)}][{idx}].text"
             )
 
             truth = _require_non_empty_str(
-                row.get("truth"), f"sources[{source_key!r}][{idx}].truth"
+                row.get("truth"), f"sources[{_safe(source_key)}][{idx}].truth"
             )
             if truth not in VALID_TRUTHS:
                 raise ManifestValidationError(
-                    f"Invalid truth value {truth!r} in row {row_id}"
+                    f"Invalid truth value {_safe(truth)} in row {_clip(row_id)}"
                 )
 
     return set(sources), row_texts
@@ -166,25 +178,25 @@ def _validate_fresh_tokens(raw: Any, row_texts: dict[str, str]) -> None:
     seen_replacements: set[str] = set()
     for original, replacement in tokens.items():
         orig = _require_non_empty_str(original, "fresh_tokens key")
-        repl = _require_non_empty_str(replacement, f"fresh_tokens[{orig!r}]")
+        repl = _require_non_empty_str(replacement, f"fresh_tokens[{_safe(orig)}]")
         if orig == repl:
             raise ManifestValidationError(
-                f"fresh_tokens[{orig!r}] must map to a distinct value"
+                f"fresh_tokens[{_safe(orig)}] must map to a distinct value"
             )
         if repl in seen_replacements:
             raise ManifestValidationError(
-                f"Duplicate fresh_tokens replacement value: {repl!r}"
+                f"Duplicate fresh_tokens replacement value: {_safe(repl)}"
             )
         seen_replacements.add(repl)
         if not any(orig in text for text in row_texts.values()):
             raise ManifestValidationError(
-                f"fresh_tokens key {orig!r} does not appear in any source row"
+                f"fresh_tokens key {_safe(orig)} does not appear in any source row"
             )
 
     overlap = set(tokens) & seen_replacements
     if overlap:
         raise ManifestValidationError(
-            f"fresh_tokens keys and replacements overlap: {sorted(overlap)}"
+            f"fresh_tokens keys and replacements overlap: {_clip(', '.join(sorted(overlap)))}"
         )
 
     for row_id, text in row_texts.items():
@@ -192,7 +204,7 @@ def _validate_fresh_tokens(raw: Any, row_texts: dict[str, str]) -> None:
         for original, replacement in tokens.items():
             fresh = fresh.replace(original, replacement)
         if fresh == text:
-            raise ManifestValidationError(f"fresh_tokens do not change source row {row_id}")
+            raise ManifestValidationError(f"fresh_tokens do not change source row {_clip(row_id)}")
 
 
 def _validate_cases(raw: Any, valid_source_keys: set[str]) -> set[str]:
@@ -205,56 +217,56 @@ def _validate_cases(raw: Any, valid_source_keys: set[str]) -> set[str]:
         case = _require_dict(raw_case, f"cases[{idx}]")
         case_id = _require_non_empty_str(case.get("id"), f"cases[{idx}].id")
         if case_id in seen_ids:
-            raise ManifestValidationError(f"Duplicate case id: {case_id}")
+            raise ManifestValidationError(f"Duplicate case id: {_clip(case_id)}")
         seen_ids.add(case_id)
 
-        surface = _require_non_empty_str(case.get("surface"), f"cases[{case_id}].surface")
+        surface = _require_non_empty_str(case.get("surface"), f"cases[{_clip(case_id)}].surface")
         if surface not in VALID_SURFACES:
             raise ManifestValidationError(
-                f"Invalid surface {surface!r} in case {case_id}"
+                f"Invalid surface {_safe(surface)} in case {_clip(case_id)}"
             )
 
-        case_sources = _require_list(case.get("sources"), f"cases[{case_id}].sources")
+        case_sources = _require_list(case.get("sources"), f"cases[{_clip(case_id)}].sources")
         if not case_sources:
-            raise ManifestValidationError(f"cases[{case_id}].sources must not be empty")
+            raise ManifestValidationError(f"cases[{_clip(case_id)}].sources must not be empty")
         seen_case_sources: set[str] = set()
         for src in case_sources:
-            src_key = _require_non_empty_str(src, f"cases[{case_id}].sources item")
+            src_key = _require_non_empty_str(src, f"cases[{_clip(case_id)}].sources item")
             if src_key not in valid_source_keys:
                 raise ManifestValidationError(
-                    f"Unknown source key {src_key!r} in case {case_id}"
+                    f"Unknown source key {_safe(src_key)} in case {_clip(case_id)}"
                 )
             if src_key in seen_case_sources:
                 raise ManifestValidationError(
-                    f"Duplicate source key {src_key!r} in case {case_id}"
+                    f"Duplicate source key {_safe(src_key)} in case {_clip(case_id)}"
                 )
             seen_case_sources.add(src_key)
 
-        _require_non_empty_str(case.get("request"), f"cases[{case_id}].request")
+        _require_non_empty_str(case.get("request"), f"cases[{_clip(case_id)}].request")
 
-        sections = _require_list(case.get("sections"), f"cases[{case_id}].sections")
+        sections = _require_list(case.get("sections"), f"cases[{_clip(case_id)}].sections")
         if not sections:
-            raise ManifestValidationError(f"cases[{case_id}].sections must not be empty")
+            raise ManifestValidationError(f"cases[{_clip(case_id)}].sections must not be empty")
         seen_sections: set[str] = set()
         for sec in sections:
-            sec_name = _require_non_empty_str(sec, f"cases[{case_id}].sections item")
+            sec_name = _require_non_empty_str(sec, f"cases[{_clip(case_id)}].sections item")
             if sec_name not in VALID_SECTIONS:
                 raise ManifestValidationError(
-                    f"Invalid section {sec_name!r} in case {case_id}"
+                    f"Invalid section {_safe(sec_name)} in case {_clip(case_id)}"
                 )
             if sec_name in seen_sections:
                 raise ManifestValidationError(
-                    f"Duplicate section {sec_name!r} in case {case_id}"
+                    f"Duplicate section {_safe(sec_name)} in case {_clip(case_id)}"
                 )
             seen_sections.add(sec_name)
         if "all" in seen_sections and len(sections) != 1:
             raise ManifestValidationError(
-                f"Section 'all' must be exclusive in case {case_id}"
+                f"Section 'all' must be exclusive in case {_clip(case_id)}"
             )
 
-        group = _require_non_empty_str(case.get("group"), f"cases[{case_id}].group")
+        group = _require_non_empty_str(case.get("group"), f"cases[{_clip(case_id)}].group")
         if group not in VALID_GROUPS:
-            raise ManifestValidationError(f"Invalid group {group!r} in case {case_id}")
+            raise ManifestValidationError(f"Invalid group {_safe(group)} in case {_clip(case_id)}")
 
     return seen_ids
 
@@ -269,10 +281,10 @@ def _validate_faults(raw: Any, case_ids: set[str]) -> set[str]:
         fault = _require_dict(raw_fault, f"faults[{idx}]")
         fault_id = _require_non_empty_str(fault.get("id"), f"faults[{idx}].id")
         if fault_id in seen_ids or fault_id in case_ids:
-            raise ManifestValidationError(f"Duplicate fault id: {fault_id}")
+            raise ManifestValidationError(f"Duplicate fault id: {_clip(fault_id)}")
         seen_ids.add(fault_id)
-        _require_non_empty_str(fault.get("inject"), f"faults[{fault_id}].inject")
-        _require_non_empty_str(fault.get("require"), f"faults[{fault_id}].require")
+        _require_non_empty_str(fault.get("inject"), f"faults[{_clip(fault_id)}].inject")
+        _require_non_empty_str(fault.get("require"), f"faults[{_clip(fault_id)}].require")
 
     return seen_ids
 
@@ -286,7 +298,7 @@ def validate_manifest(data: Any) -> dict[str, int]:
 
     if manifest["schema"] != EXPECTED_SCHEMA:
         raise ManifestValidationError(
-            f"Unsupported schema {manifest['schema']!r}; expected {EXPECTED_SCHEMA!r}"
+            f"Unsupported schema {_safe(manifest['schema'])}; expected {_safe(EXPECTED_SCHEMA)}"
         )
     _require_non_empty_str(manifest["status"], "status")
     _require_list(manifest["results"], "results")
@@ -336,12 +348,17 @@ def validate_file(path: Path) -> dict[str, int]:
             f"Manifest {path} is nested too deeply to parse"
         ) from exc
     except OSError as exc:
-        raise ManifestValidationError(f"Unable to read manifest {path}: {exc}") from exc
+        raise ManifestValidationError(f"Unable to read manifest {path}: {_clip(str(exc))}") from exc
     except json.JSONDecodeError as exc:
         raise ManifestValidationError(f"Invalid JSON in {path}: {exc}") from exc
     except ValueError as exc:
         raise ManifestValidationError(f"Unable to decode manifest {path}") from exc
-    return validate_manifest(raw)
+    try:
+        return validate_manifest(raw)
+    except RecursionError as exc:
+        raise ManifestValidationError(
+            f"Manifest {path} is nested too deeply to validate"
+        ) from exc
 
 
 def main(argv: list[str] | None = None) -> int:
