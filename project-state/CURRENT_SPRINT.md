@@ -4,7 +4,7 @@ The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c067
 
 ## Remote work
 
-No card is dispatched by the staging setup. Assign eligible portable work on the trusted Mac using [the staging procedure](../docs/development/staging.md). A02 remains with the original Gemini 4 Hydrogen author on PR #2. A03 is reserved on PR #3 pending fresh combined review. OpenBot cannot self-assign from the general board.
+No card is dispatched by the staging setup. Assign eligible portable work on the trusted Mac using [the staging procedure](../docs/development/staging.md). A02 remains with the original Gemini 4 Hydrogen author on PR #2. A03 merged at `258b190dcd79094029a5c5a14a1b572fd1bc4a22` after fresh combined review on PR #3. OpenBot cannot self-assign from the general board.
 
 ## Balanced sequence
 

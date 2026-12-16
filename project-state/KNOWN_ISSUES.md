@@ -23,7 +23,7 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 
 - A01 builds placeholders only. The three smoke tests establish discovery. A05 still needs a signed bundle and strict verification.
 - A02 at `978297e` accepts missing Juniper substitutions and raises OverflowError for oversized JPEG quality. The existing author owns fixes, regression tests and clarification of ID namespaces. Keep A10 blocked on A02.
-- A03 needs a fresh independent decision on the combined candidate after A01.
+- A03 establishes denial expectations only. Runtime enforcement, including Stop ordering and stale approvals, remains unverified.
 
 ## Debt with retirement triggers
 
