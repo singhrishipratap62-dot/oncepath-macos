@@ -1,11 +1,10 @@
 {
   "default": "planned",
   "authorized": [
-    "A07",
     "G01"
   ],
   "active": {
-    "A07": "GPT-6.3 Astra integrator on task/a07-validate-one-window-identity-feasibility. D9 allows documentation and retirement of the probe for files-only MVP. No live test."
+    "G01": "GPT-6.3 Astra integrator on task/g01-review-platform-feasibility-and-interfaces. Review only under D8 and D9."
   },
   "blocked": {},
   "done": {
@@ -17,6 +16,7 @@
     "A06": "92b40128da20424ada82a8c3123af27256524cbc",
     "A09": "0eafb3e659a380ee9ff4b10330a021f1899d2fe9",
     "A10": "1afebebc9cd671b2c0257369a11de988ee16cdae",
-    "A08": "ca83ce590de5bcdb9dee7a25ac5debd365a25d5b"
+    "A08": "ca83ce590de5bcdb9dee7a25ac5debd365a25d5b",
+    "A07": "ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e"
   }
 }
