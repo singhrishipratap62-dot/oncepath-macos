@@ -1,6 +1,6 @@
 # Oncepath • product requirements
 
-Draft 1, 16 December 2026. Owner is the founder. Build authorization is pending. Start with technical Mac users who repeat the same project review at least weekly. Eventual vision is a personal desktop assistant that learns how work gets done, lets users inspect and change that knowledge and can act within explicit boundaries.
+Draft 1, 16 December 2026. Owner is the founder. The founder approved the product direction and authorized Sprint 1 only. Start with technical Mac users who repeat the same project review at least weekly. Eventual vision is a personal desktop assistant that learns how work gets done, lets users inspect and change that knowledge and can act within explicit boundaries.
 
 ## The job to win
 

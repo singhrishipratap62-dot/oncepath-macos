@@ -1,6 +1,6 @@
 # Decision register
 
-Decisions proposed 16 December 2026. Founder review pending. All affect future implementation. Append a numbered record when changing a boundary, API, retention, license, release gate or dependency. Include date, context, options, chosen tradeoff, consequences, evidence, test, owner and superseded IDs. Preserve superseded entries and link the integrating commit. The integration lead owns D1–D5, the founder owns release and licensing.
+Decisions proposed 16 December 2026. Founder accepted the narrow MVP direction, Balanced schedule, Apache-2.0 and provisional name. Authorization covers Sprint 1 only. All affect future implementation. Append a numbered record when changing a boundary, API, retention, license, release gate or dependency. Include date, context, options, chosen tradeoff, consequences, evidence, test, owner and superseded IDs. Preserve superseded entries and link the integrating commit. The integration lead owns D1–D5, the founder owns release and licensing.
 
 ## D1 • Earn permission through one repeated job
 

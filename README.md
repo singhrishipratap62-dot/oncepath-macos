@@ -1,6 +1,6 @@
 # Oncepath
 
-**Private planning milestone • 16 December 2026**
+**Private project • Sprint 1 approved • 16 December 2026**
 
 A proposed open-source Mac assistant that learns a repeatable procedure from a verified task. Oncepath is a working title. No app has been built or released. [Current status](project-state/STATUS.md) · [Founder handoff](project-state/HANDOFF.md) · [Private GitHub repository](https://github.com/singhrishipratap62-dot/oncepath-macos)
 
@@ -10,13 +10,13 @@ Turn project screenshots or one selected TextEdit or Preview window into a hando
 
 Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the on-device Apple model keep the first release independent of paid inference. A manual rules path handles unavailable models. Start with a private source build. Voice, arbitrary computer input, remote models, demonstrations and unattended execution are later scopes. [Why this scope](docs/decisions/README.md) · [Four demonstrations](docs/business/launch.md)
 
-**Recommendation** — Balanced schedule, two isolated coding lanes, 7–16 active workdays to a private replay demo and 12–26 to a qualified source candidate. These are estimates contingent on existing quotas, founder time, model availability and validation hardware. A pilot observation period and public authorization come separately. No purchase is planned. A normal notarized direct download generally requires Apple Developer Program membership.
+**Approved plan** — Balanced schedule, two isolated coding lanes, 7–16 active workdays to a private replay demo and 12–26 to a qualified source candidate. These are estimates contingent on existing quotas, founder time, model availability and validation hardware. A pilot observation period and public authorization come separately. No purchase is planned. A normal notarized direct download generally requires Apple Developer Program membership.
 
 ## Start here
 
 1. Read [AGENTS.md](AGENTS.md), [current sprint](project-state/CURRENT_SPRINT.md) and [known issues](project-state/KNOWN_ISSUES.md).
 2. Run `make check` and `make next` with Git, make and Python 3.9+. These check planning artifacts and display the board. There is no product build target yet.
-3. Wait for build approval. Proposed first pair are [A01](planning/tasks/cards/A01.md) and [A02](planning/tasks/cards/A02.md). [A03](planning/tasks/cards/A03.md) is independent. Every card contains its own prompt.
+3. Sprint 1 only is approved for the next coding session. The first Tier 2 cards are [A01](planning/tasks/cards/A01.md) and [A02](planning/tasks/cards/A02.md). [A03](planning/tasks/cards/A03.md) is independent and available to Tier 1. Every card contains its own prompt.
 
 ## Master index
 

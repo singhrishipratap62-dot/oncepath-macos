@@ -14,7 +14,7 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 | Founder quota, testing time or second machine unavailable | High / high | Measure early, use sequential plan, borrow authorized test hardware or narrow verified claims by decision. No spending assumption. | G06 |
 | Saved extraction has weak repeat value | Medium / high | Manual baseline and return study. Interview users before expanding if retention or comprehension misses. | Founder |
 | Plan auth terms or regional eligibility change | High / medium | No P0 dependency. Recheck current authority, never import unrelated tokens. | Q01 |
-| Working name or license needs review | Unknown / high | No trademark clearance or outside contributions assumed. Confirm ownership, rights and name before publication. | Founder |
+| Name clearance and release rights | Unknown / high | No trademark clearance or outside contributions assumed. Apache-2.0 was selected. Confirm ownership, rights and name before publication. | Founder |
 
 ## Debt with retirement triggers
 

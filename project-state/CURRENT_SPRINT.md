@@ -1,10 +1,10 @@
-# Current sprint • planning review
+# Sprint 1 • build and feasibility
 
-No active implementation. No agent owns a build card. The founder is reviewing the working title, Apache-2.0 recommendation, narrow local handoff scope and balanced schedule. A private phase-one build may begin only after authorization. Keep release and spending decisions independent.
+The founder approved **A01–A10 and G01** for the next coding session. No card has been assigned or started. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
 
-## Proposed sprint 1
+## Balanced sequence
 
-Two agents, separate branches. A third simultaneous lane is optional under the aggressive plan. See [full schedule](../planning/sprints/README.md).
+One session can work serially. Use at most two independent coding lanes with separate branches and checkouts under the Balanced plan. See [full schedule](../planning/sprints/README.md).
 
 | Order | Cards | Constraint |
 |---|---|---|
