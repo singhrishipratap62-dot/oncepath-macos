@@ -18,6 +18,9 @@ def ready(tasks, board):
     allowed, active, blocked, done = [set(board[k]) for k in ('authorized','active','blocked','done')]
     require((allowed | active | blocked | done) <= ids,'Unknown board ID')
     require(active <= allowed and not (active & blocked or (allowed | blocked) & done), 'Inconsistent assignments')
+    for k, reason in board.get('escalated', {}).items():
+        require(k in allowed and tasks[k]['tier']==2 and isinstance(reason,str) and reason.strip(),
+                'Escalations require an authorized Tier 2 card and a reason')
     for k in active | done:
         require(set(tasks[k]['dependencies']) <= done, 'Premature assignment '+k)
     eligible=[k for k,t in tasks.items() if k not in (active|blocked|done) and set(t['dependencies']) <= done]
