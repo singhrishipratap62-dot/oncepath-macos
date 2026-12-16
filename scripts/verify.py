@@ -58,6 +58,8 @@ def verify():
     validate_waves(tasks,read('planning/sprints/schedule.json')['plans'])
     for k,t in tasks.items():
         require(t['tier'] in [1,2] and t['prompt'] and t['models'], k)
+        require(t['platform'] in ('portable', 'macos-arm64'), k)
+        require(t['model_policy']=='capability-based' and 'SESSION.md' in t['prompt'], k)
         require(all((ROOT/r).is_file() and r in t['prompt'] for r in t['read']), k)
         require(all(p in t['prompt'] for p in t['owned']+t['tests']), k)
         require(all(0<a<=b for a,b in [t['tokens'],t['minutes'],t['human_minutes']]), k)

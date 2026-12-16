@@ -117,10 +117,11 @@ def load_tasks():
             ready = 'MVP build authorization' if prio == 'P0' else 'Separate scope approval after MVP'
             if gate != '-':
                 ready += ' plus ' + gate[0].lower() + gate[1:]
+            platform = 'portable' if key in ('A02','A03') or k == 'L' else 'macos-arm64'
             command = 'make check'
             if path.endswith('.py'):
                 command += ' and python3 -m unittest discover -s Tests -p test_' + key.lower() + '.py'
-            if key not in ['A02','A03'] and k != 'L':
+            if platform == 'macos-arm64':
                 command += ' and swift build and scripts/swift-test.sh'
             if key in ['A05','A07','A08','D09','D10','F03','F12','V11','G06']:
                 command += ' and make app and codesign --verify --strict --verbose=2 build/Oncepath.app'
@@ -139,8 +140,8 @@ def load_tasks():
             escalation = ('Stop and transfer to Tier 1 on authority, schema, lifetime, authentication or concurrency changes, '
                           'unclear acceptance or two failed repairs.' if tier == 2 else
                           'Request independent Tier 1 review on invariant or interface changes. Escalate unresolved risk, external access or cost to founder.')
-            integrate = ('Rebase only an unpublished local branch or merge current main, rerun checks and send a private PR '
-                         'or checkpoint to the integrator. Integrator merges after review, records the result and reruns dependent checks.')
+            integrate = ('Open or update one private PR and leave it for independent feasibility and compatibility review. '
+                         'Only the trusted integrator verifies the combined result, merges and updates the board.')
             update = ('Write ' + handoff + ' with status, base, checks and counts, limitations, next ID and blockers. '
                       'Integrator updates STATUS, CURRENT_SPRINT, COMPLETED, KNOWN_ISSUES and HANDOFF under project-state/ and records the merged SHA.')
             tests = [command,oracle]
@@ -151,7 +152,7 @@ def load_tasks():
                 f'Oncepath {key} • {title} ({prio}, {scope}, Tier {tier}). Work only after {ready}. '
                 f'Check your assignment. Required predecessors — {links if deps else "none"}.\n\nRead {", ".join(reads)}. '
                 f'Inspect {", ".join(context) or "the clean planning baseline"} and predecessor handoffs. '
-                f'\n\nUse branch {branch} from verified main. Only edit {", ".join(own)}. '
+                f'\n\nFollow SESSION.md to verify the current claim on {branch} from private main. Only edit {", ".join(own)}. '
                 f'\n\n{change.rstrip(".")}. {constraints} Do not edit other tasks, dependencies, shared state or contracts outside your ownership. '
                 f'\n\nRun {command}. Required proof — {oracle.rstrip(".")}. '
                 f'If a required test cannot run, record blocked and the exact missing evidence. {escalation} '
@@ -160,6 +161,7 @@ def load_tasks():
             prompt = '\n'.join(line.rstrip() for line in prompt.splitlines())
             tasks[key] = dict(id=key,title=title,component=CODES[k],requirements=TRACE[k].split(),
                               priority=prio,scope=scope,tier=tier,models=MODELS[tier],model_policy='capability-based',dependencies=deps,
+                              platform=platform,
                               parallel_eligible=parallel,owned=own,inputs=context or ['Planning baseline'],
                               change=change,constraints=constraints,outputs=own,
                               acceptance=[oracle,'Required checks pass and checkpoint is verified on private origin.'],
@@ -220,7 +222,7 @@ def backlog(tasks):
         deps=', '.join(t['dependencies']) or 'None'
         rows.append(f'| [{k}](cards/{k}.md) | {t["title"]} | {t["priority"]} | T{t["tier"]} | {deps} | {fmt(t["minutes"])} | {fmt(t["human_minutes"])} |')
         card=[f'# {k} • {t["title"]}', '',
-              f'{t["component"]} · {t["scope"]} · {t["priority"]} · {t["complexity"]} · Tier {t["tier"]} · [Any qualifying model](../../model-allocation/README.md)',
+              f'{t["component"]} · {t["scope"]} · {t["priority"]} · {t["complexity"]} · Tier {t["tier"]} · [Any qualifying model](../../model-allocation/README.md) · {t["platform"]}',
               '', f'{fmt(t["tokens"])} tokens · {fmt(t["minutes"])} agent minutes · {fmt(t["human_minutes"])} human minutes',
               '', '**Requires** — '+deps+'. '+t['gate']+'.',
               '', '**Parallel work** — '+('Allowed with distinct files and independent resources after dependencies.' if t['parallel_eligible'] else 'Serial checkpoint or exclusive human test session.'),
