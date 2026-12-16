@@ -3,7 +3,6 @@
   "authorized": [
     "B04",
     "B05",
-    "B07",
     "B08",
     "B09",
     "B10",
@@ -12,7 +11,9 @@
     "B13",
     "G02"
   ],
-  "active": {},
+  "active": {
+    "B12": "GPT-6.3 Astra integrator taking over task/b12-record-sanitized-outcomes at aa9a2f20901255ef52efafc0b6e01f2a0b3ccddc."
+  },
   "blocked": {
     "B04": "Requires separate authorization for test Keychain access in a disposable local account. No access on the primary account."
   },
@@ -31,6 +32,10 @@
     "B01": "41a41d1acf39ee9810be2229d3d124edb10514a6",
     "B03": "8a24b6fe5a7aa434f0132c4e1479faf8a67edfff",
     "B02": "927df18d9d4042a548318ff6a35dc561d7d3b486",
-    "B06": "6fc8aeeb9582d7fc8867a978092f52fb6797497e"
+    "B06": "6fc8aeeb9582d7fc8867a978092f52fb6797497e",
+    "B07": "7c62930525a5b6ea5723fee2355296776f3cc878"
+  },
+  "escalated": {
+    "B12": "Retention on failed access requires Tier 1 review on task/b12-record-sanitized-outcomes."
   }
 }

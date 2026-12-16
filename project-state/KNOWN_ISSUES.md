@@ -70,3 +70,5 @@ G01 froze the files-only interfaces. B01 must deny window effects even with an e
 - B02 • One pending ticket and 32 registered children per fence. Admitted work may still finish and must be reconciled.
 
 - B06 • Power-loss recovery, disk exhaustion and concurrent same-user renames remain untested. Treat postcommit failures as uncertain. Encryption is still pending.
+
+- B07 • The driver must invalidate before changes and supply trusted state. B08 must use the approval gate and verify the bytes and descriptor. No live output was tested.
