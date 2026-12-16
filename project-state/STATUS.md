@@ -9,3 +9,5 @@ Start with [the founder brief](../README.md). The founder designated GPT-6.3 Ast
 - B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.
 
 - B03 merged at `8a24b6fe5a7aa434f0132c4e1479faf8a67edfff`. The private root opens and rechecks fixed local directories by descriptor.
+
+- B02 merged at `927df18d9d4042a548318ff6a35dc561d7d3b486`. Stop closes the generation and cancels registered children outside the lock.
