@@ -30,3 +30,5 @@ For OpenBot, use [the isolated setup](../OPENBOT.md). Canonical main and staging
 - B02 merged at `927df18d9d4042a548318ff6a35dc561d7d3b486`. Stop closes the generation and cancels registered children outside the lock.
 
 - B06 merged at `6fc8aeeb9582d7fc8867a978092f52fb6797497e`. The SQLite boundary is available to B12 for allowlisted audit records.
+
+- B07 merged at `7c62930525a5b6ea5723fee2355296776f3cc878`. Approval binds the reviewed bytes and destination to separate staging and publication tickets with one 30-second deadline. All 100 additional concurrent double-click checks passed.
