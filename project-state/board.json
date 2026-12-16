@@ -1,7 +1,11 @@
 {
   "default": "planned",
   "authorized": ["A02", "A05", "A06", "A07", "A08", "A09", "A10", "G01"],
-  "active": {},
+  "active": {
+    "A02": "integrator transfer of Codex fix on task/a02-validate-synthetic-case-definitions at 12e8f63, awaiting independent review",
+    "A05": "integrator transfer of Codex work on task/a05-assemble-a-stable-local-app-bundle at 0853082, awaiting independent review",
+    "A06": "Codex GPT-6.3 Astra on task/a06-freeze-protocol-signatures at 952a898, awaiting independent Tier 1 review"
+  },
   "blocked": {},
   "done": {"A01": "8cba3d761983c06768acb9270435d60b6d7aa810", "A03": "258b190dcd79094029a5c5a14a1b572fd1bc4a22", "A04": "89647ccb5ade8d8b314d424e434adc6878dd3382"}
 }
