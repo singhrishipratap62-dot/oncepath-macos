@@ -220,6 +220,8 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
     private var pressed: CheckedContinuation<Void, Never>?
     private var captures = 0
+    private var stills = 0
+    private var accessDeclined = false
     private var finished = false
     private var sessions: [PickerSession] = []
 
@@ -292,7 +294,8 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         await rejectClosedWindow()
 
         try? await Task.sleep(for: .seconds(1))
-        report("exactly_two_stills_taken", captures == 2)
+        report("exactly_two_stills_taken", stills == 2)
+        report("no_request_needed_repeating", captures == 2)
         report("late_picker_callbacks", sessions.contains { $0.callbacksAfterClose > 0 })
         report("picker_left_active", SCContentSharingPicker.shared.isActive)
         report("standing_screen_access_after", CGPreflightScreenCaptureAccess())
@@ -359,9 +362,15 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         configuration.showsCursor = false
         configuration.capturesAudio = false
         configuration.ignoreShadowsSingleWindow = true
-        captures += 1
-        let image = try? await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
-        report("\(key)_still_returned", image != nil)
+        var image = await still(filter, configuration, key: key)
+        // One more request is made only when the first returned nothing, and only for an unchanged window.
+        // Declined access is final.
+        if image == nil, !accessDeclined {
+            try? await Task.sleep(for: .seconds(1))
+            let current = isStillCurrent(grant)
+            report("\(key)_current_before_second_request", current)
+            if current { image = await still(filter, configuration, key: "\(key)_second_request") }
+        }
         report("\(key)_current_after_capture", isStillCurrent(grant))
         guard let image, let shares = pixelShares(of: image) else { return }
         let sameShape = abs(filter.contentRect.width - grant.facts.bounds.width) <= 1
@@ -370,6 +379,30 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         report("\(key)_still_has_content", shares.opaque > 0.9)
         report("\(key)_other_surface_absent", shares.magenta < 0.001)
         if app == .preview { report("\(key)_fixture_seen", shares.cyan > 0.2) }
+    }
+
+    private func still(_ filter: SCContentFilter, _ configuration: SCStreamConfiguration, key: String) async -> CGImage? {
+        captures += 1
+        do {
+            let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
+            stills += 1
+            report("\(key)_still_returned", true)
+            return image
+        } catch {
+            report("\(key)_still_returned", false)
+            let code = (error as? SCStreamError)?.code
+            accessDeclined = code == .userDeclined
+            report("\(key)_error_access_declined", accessDeclined)
+            report("\(key)_error_connection", code == .failedApplicationConnectionInvalid
+                || code == .failedApplicationConnectionInterrupted || code == .failedNoMatchingApplicationContext)
+            report("\(key)_error_failed_to_start", code == .failedToStart)
+            report("\(key)_error_missing_entitlement", code == .missingEntitlements)
+            report("\(key)_error_no_source", code == .noCaptureSource || code == .noWindowList)
+            report("\(key)_error_bad_parameter", code == .invalidParameter)
+            report("\(key)_error_internal", code == .internalError)
+            report("\(key)_error_outside_capture_framework", code == nil)
+            return nil
+        }
     }
 
     private func rejectFinder() async {
@@ -410,7 +443,25 @@ final class Probe: NSObject, NSApplicationDelegate, NSWindowDelegate {
         report("stale_window_current_before_closing", isStillCurrent(grant))
         await ask("Now close that TextEdit window, then click Continue.", button: "Continue")
         try? await Task.sleep(for: .milliseconds(500))
+        report("stale_window_refused_at_first_check", !isStillCurrent(grant))
+        if await !leaves(grant) {
+            // Separates a window that was never closed from a window server that still lists a closed one.
+            report("stale_window_left_after_first_ask", false)
+            await ask("That TextEdit window still looks open. Close it with its red button, then click Continue.",
+                      button: "Continue")
+            report("stale_window_left_after_second_ask", await leaves(grant))
+        } else {
+            report("stale_window_left_after_first_ask", true)
+        }
         report("stale_window_refused_without_capture", !isStillCurrent(grant) && captures == before)
+    }
+
+    private func leaves(_ grant: Grant) async -> Bool {
+        for _ in 0..<50 {
+            if !onScreenWindows().contains(where: { $0.id == grant.windowID }) { return true }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        return false
     }
 
     // MARK: Cover
