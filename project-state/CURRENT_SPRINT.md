@@ -1,6 +1,6 @@
 # Sprint 1 • build and feasibility
 
-The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c06768acb9270435d60b6d7aa810`. A04 (Tier 1) and A05 (Tier 2) can be reserved after live checks. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
+The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c06768acb9270435d60b6d7aa810`. A04 merged at `89647ccb5ade8d8b314d424e434adc6878dd3382` after independent Tier 1 review. A06 (Tier 1) can now be reserved after live checks. A05 (Tier 2) is reserved by its existing worker. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
 
 ## Remote work
 
@@ -13,7 +13,7 @@ The Balanced estimate assumes two authors. Additional independent sessions may w
 | Order | Cards | Constraint |
 |---|---|---|
 | 1 | [A01](../planning/tasks/cards/A01.md) Tier 2 and [A02](../planning/tasks/cards/A02.md) Tier 2 | Package baseline and synthetic case validator own distinct files. |
-| 2 | [A03](../planning/tasks/cards/A03.md) Tier 1 and [A04](../planning/tasks/cards/A04.md) Tier 1 | A03 is independent and can start sooner. A04 requires A01. |
-| Later | A05–A10 and G01 | Follow the generated wave plan. One interactive test session at a time. Freeze interfaces only after the local picker and model probes. |
+| 2 | [A03](../planning/tasks/cards/A03.md) Tier 1 and [A04](../planning/tasks/cards/A04.md) Tier 1 | Both merged and verified. A06 depends on A04. |
+| Later | A05–A10 and G01 | A02 unlocks A10 and A06 unlocks A09 after verified integration. A05 precedes both probes. One interactive test session at a time. Freeze interfaces only after the local picker and model probes. |
 
 If quota limits hit, serialize the same tasks. If a window filter cannot prove identity or the local model is unavailable, record the observed blocker and stop at G01 for a supported scope decision. Never widen permissions or switch to cloud on failure.
