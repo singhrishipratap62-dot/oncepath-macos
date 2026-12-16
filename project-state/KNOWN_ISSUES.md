@@ -46,3 +46,15 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 ## Resolved in design
 
 The review removed disk IO from the Stop lock, made staging journaled, separated 14-day mutes from seven-day counts, moved fixture generation before OCR, and placed sensitive tests under discoverable SwiftPM targets. Each still needs runtime evidence.
+
+## A07 security review • 17 December 2026
+
+An independent GPT-6.3 Astra session inspected A07 head `64e14440b594ef72c2f98569dddd1e60d0252d3b` against `d1bef2b89c2883d1f64069e6d99e558d1dedb0cb`. This was a static assessment. No capture was attempted. Keep window capture blocked. The only successful still followed a broad permission grant. Keeping the picker active did not resolve the denial. A one-frame stream still violates the [threat model](../docs/security/threat-model.md).
+
+Before considering another test, address these findings in the branch's `Tests/spikes/PickerProbe.swift` and obtain independent review.
+
+- Lines 80–91 record whether displays are absent but do not require it before granting access. Reject any display or ambiguous selection.
+- Lines 375–390 allow a retry with the same filter after some errors. Consume the selection once. Require a fresh choice after failure.
+- The post-capture identity check only reports its result. Discard the image before inspecting pixels if identity is stale or uncertain. A closed window can linger in the window list.
+
+Any future test requires an approved design and separate founder-operated synthetic session with a verified clean permission baseline. Check Stop, lock, late callbacks, observer cleanup, absence of unrelated frames and data retention. The probe alone missed a permission change. No approval for a stream, standing permission, new live test or G01 follows from this assessment.
