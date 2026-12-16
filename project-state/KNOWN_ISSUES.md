@@ -68,3 +68,5 @@ G01 froze the files-only interfaces. B01 must deny window effects even with an e
 - B03 • Wrong owners were simulated. All extended ACLs are refused. A concurrent same-user rename between checks remains possible.
 
 - B02 • One pending ticket and 32 registered children per fence. Admitted work may still finish and must be reconciled.
+
+- B06 • Power-loss recovery, disk exhaustion and concurrent same-user renames remain untested. Treat postcommit failures as uncertain. Encryption is still pending.
