@@ -1,11 +1,24 @@
 {
   "default": "planned",
-  "authorized": ["A07", "A08", "G01"],
+  "authorized": [
+    "A07",
+    "A08",
+    "G01"
+  ],
   "active": {
-    "A08": "Integrator session (Claude Opus 5.5, Tier 1) on task/a08-check-on-device-model-readiness. Founder approved one offline synthetic request, no download."
+    "A08": "GPT-6.3 Astra integrator on task/a08-check-on-device-model-readiness for waiver documentation and independent review only. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. Generation remains unproven."
   },
   "blocked": {
-    "A07": "Every still needed the general Screen Recording permission. One more founder run with the picker kept active is undecided. Evidence is on the card branch."
+    "A07": "Window capture remains blocked pending security review. No broad permission, stream or new test authorized."
   },
-  "done": {"A01": "8cba3d761983c06768acb9270435d60b6d7aa810", "A02": "63994fa2e69697efc795f688dea7f2cbfa4c46d2", "A03": "258b190dcd79094029a5c5a14a1b572fd1bc4a22", "A04": "89647ccb5ade8d8b314d424e434adc6878dd3382", "A05": "49d86b327371c07767a4a6f782983c73fce62573", "A06": "92b40128da20424ada82a8c3123af27256524cbc", "A09": "0eafb3e659a380ee9ff4b10330a021f1899d2fe9", "A10": "1afebebc9cd671b2c0257369a11de988ee16cdae"}
+  "done": {
+    "A01": "8cba3d761983c06768acb9270435d60b6d7aa810",
+    "A02": "63994fa2e69697efc795f688dea7f2cbfa4c46d2",
+    "A03": "258b190dcd79094029a5c5a14a1b572fd1bc4a22",
+    "A04": "89647ccb5ade8d8b314d424e434adc6878dd3382",
+    "A05": "49d86b327371c07767a4a6f782983c73fce62573",
+    "A06": "92b40128da20424ada82a8c3123af27256524cbc",
+    "A09": "0eafb3e659a380ee9ff4b10330a021f1899d2fe9",
+    "A10": "1afebebc9cd671b2c0257369a11de988ee16cdae"
+  }
 }
