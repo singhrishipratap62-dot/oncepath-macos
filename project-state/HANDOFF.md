@@ -24,3 +24,5 @@ For OpenBot, use [the isolated setup](../OPENBOT.md). Canonical main and staging
 8. Use live routing after each integration. Hold B04 for approved disposable Keychain access. A separate review must cover each exact candidate before integration.
 
 - B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.
+
+- B03 merged at `8a24b6fe5a7aa434f0132c4e1479faf8a67edfff`. The private root opens and rechecks fixed local directories by descriptor.

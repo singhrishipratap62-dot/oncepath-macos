@@ -7,3 +7,5 @@ The project has a proposed specification, 78 MVP cards, 88 post-MVP cards and si
 Start with [the founder brief](../README.md). The founder designated GPT-6.3 Astra on this Mac as sole integrator through MVP. Advance one sprint after each passed gate and record its scope before assignment. Human tests, permissions, spending, live services and publication still require separate approval. Ordinary workers must obtain a verified branch reservation before edits. Exclusive tasks and transfers require the integrator's explicit assignment. See [remote setup](../OPENBOT.md) and [review](../docs/development/review.md). No outside distribution or new spending follows from scope approval.
 
 - B01 merged at `41a41d1acf39ee9810be2229d3d124edb10514a6`. Policy denies unsupported actions and requests review without issuing tickets.
+
+- B03 merged at `8a24b6fe5a7aa434f0132c4e1479faf8a67edfff`. The private root opens and rechecks fixed local directories by descriptor.

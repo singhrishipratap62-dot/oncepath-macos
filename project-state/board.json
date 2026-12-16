@@ -2,7 +2,6 @@
   "default": "planned",
   "authorized": [
     "B02",
-    "B03",
     "B04",
     "B05",
     "B06",
@@ -31,6 +30,7 @@
     "A08": "ca83ce590de5bcdb9dee7a25ac5debd365a25d5b",
     "A07": "ce01cb2d8dbf9a8c7d2c50c30b331f1f50e8209e",
     "G01": "784c905eebf250db0b24dfcf046dc0aa5594b261",
-    "B01": "41a41d1acf39ee9810be2229d3d124edb10514a6"
+    "B01": "41a41d1acf39ee9810be2229d3d124edb10514a6",
+    "B03": "8a24b6fe5a7aa434f0132c4e1479faf8a67edfff"
   }
 }
