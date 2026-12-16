@@ -21,6 +21,8 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 
 ## Sprint 1 integration
 
+- **Live capture is unsupported.** On macOS build 25E246 `SCScreenshotManager` declined both windows unless the app had the general Screen Recording permission. Keeping the picker active did not help. Window identity, Finder refusal, cancel and closed window refusal worked. Under [D9](../docs/decisions/README.md), MVP input is user-selected image files only. Live capture is unsupported. A single frame from a picker-based stream is untested and the threat model forbids streams. The record is on `task/a07-validate-one-window-identity-feasibility`.
+- **A08 is unverified.** Apple Intelligence is off on the test Mac, so no model request ran. Treat the AI path as unverified. The founder waived the live A08 request and duration for Sprint 1 only. Apple Intelligence was off. Generation remains unproven. A08 merged at `ca83ce590de5bcdb9dee7a25ac5debd365a25d5b` under D8. Generation remains unproven. Three probe fixes are listed in its record and are needed before any live run.
 - A01 established test discovery. The app shell is still a placeholder. A05 produces an ad hoc signed bundle that passes strict verification. A stale `build/.oncepath-bundle.lock` after SIGKILL needs manual removal. App launch and TCC continuity remain untested.
 - A02 validates structure only. A10 now rejects line breaks, enforces canvas, pixel and row-fit limits, and ignores substitution key order. The validator does not enforce that all cases are present.
 - A10 is fixed on main, but revision `f31b18a` in its history deletes `Sources/` when run with output `.` on a Mac. Never run that revision outside a disposable clone. A render interrupted while writing leaves a folder without a marker, which must be deleted by hand. Fixture digests depend on the macOS version, so regenerate them after an OS update.
@@ -44,3 +46,15 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 ## Resolved in design
 
 The review removed disk IO from the Stop lock, made staging journaled, separated 14-day mutes from seven-day counts, moved fixture generation before OCR, and placed sensitive tests under discoverable SwiftPM targets. Each still needs runtime evidence.
+
+## A07 security review • 17 December 2026
+
+An independent GPT-6.3 Astra session inspected A07 head `64e14440b594ef72c2f98569dddd1e60d0252d3b` against `d1bef2b89c2883d1f64069e6d99e558d1dedb0cb`. This was a static assessment. No capture was attempted. Keep window capture blocked. The only successful still followed a broad permission grant. Keeping the picker active did not resolve the denial. A one-frame stream still violates the [threat model](../docs/security/threat-model.md).
+
+Before considering another test, address these findings in the branch's `Tests/spikes/PickerProbe.swift` and obtain independent review.
+
+- Lines 80–91 record whether displays are absent but do not require it before granting access. Reject any display or ambiguous selection.
+- Lines 375–390 allow a retry with the same filter after some errors. Consume the selection once. Require a fresh choice after failure.
+- The post-capture identity check only reports its result. Discard the image before inspecting pixels if identity is stale or uncertain. A closed window can linger in the window list.
+
+Any future test requires an approved design and separate founder-operated synthetic session with a verified clean permission baseline. Check Stop, lock, late callbacks, observer cleanup, absence of unrelated frames and data retention. The probe alone missed a permission change. No approval for a stream, standing permission, new live test or G01 follows from this assessment.
