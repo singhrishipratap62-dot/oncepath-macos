@@ -15,3 +15,5 @@ The founder designated GPT-6.3 Astra on this Mac as sole integrator. Move to the
 - B06 merged at `6fc8aeeb9582d7fc8867a978092f52fb6797497e`. The SQLite boundary is available to B12 for allowlisted audit records.
 
 - B07 merged at `7c62930525a5b6ea5723fee2355296776f3cc878`. Approval binds the reviewed bytes and destination to separate staging and publication tickets with one 30-second deadline. All 100 additional concurrent double-click checks passed.
+
+- B12 merged at `8471f13e5b32a28d5fc30710574e03e996ef60c1`. The seven-day activity log stores allowlisted values only. Expiry commits before duplicate, malformed or invalid records report failure.
