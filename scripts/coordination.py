@@ -56,12 +56,14 @@ def verify_private():
             "Repository identity, privacy or base changed.")
 
 
-def reserve(key, branch, base, cwd=ROOT):
+def reserve(key, branch, base, cwd=ROOT, *, base_branch='main'):
     """Sibling commits on one designated ref. A racing second push cannot fast-forward."""
     require(re.fullmatch(r"[A-Z][0-9]{2}", key) and
             re.fullmatch(r"task/" + key.lower() + r"-[a-z0-9-]+", branch),
             "Only a designated card branch can be claimed.")
     require(re.fullmatch("[0-9a-f]{40}", base), "Expected a full base commit.")
+    require(base_branch in ('main', 'inbox'), 'Unknown base branch')
+    base_ref = 'refs/heads/' + base_branch
 
     def git(*args):
         return command("git", *args, cwd=cwd)
@@ -72,8 +74,8 @@ def reserve(key, branch, base, cwd=ROOT):
     ref = "refs/heads/" + branch
     git("push", "--no-follow-tags", "origin", claim + ":" + ref)
     remote = dict(reversed(line.split("\t")) for line in
-                  git("ls-remote", "origin", ref, "refs/heads/main").splitlines())
-    require(remote.get(ref) == claim and remote.get("refs/heads/main") == base,
+                  git("ls-remote", "origin", ref, base_ref).splitlines())
+    require(remote.get(ref) == claim and remote.get(base_ref) == base,
             "Claim or main changed. Reconcile the remote reservation before any edit.")
     git("switch", "-c", branch, claim)
     return claim
