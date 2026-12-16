@@ -196,6 +196,12 @@ struct FakeTests {
     }
 
     @Test func plannerIsUnavailableUnlessPlanned() async throws {
+        let fresh = FakePlanner()
+        guard case .unavailable(let first) = fresh.capabilities() else {
+            Issue.record("A new planner must report unavailable.")
+            return
+        }
+        #expect(first == .unavailable)
         let planner = FakePlanner(availability: .unavailable(.unsupportedLocale))
         guard case .unavailable(let why) = planner.capabilities() else {
             Issue.record("Expected unavailable.")
@@ -379,11 +385,11 @@ struct FakeTests {
 
     // MARK: Zero OS effects
 
-    @Test func fullScriptedFlowLeavesNoTraceOnDisk() async throws {
+    @Test func fullScriptedFlowRecordsOnlyDispatchesAndLeavesCheckoutUnchanged() async throws {
+        // The shared temporary directory is not compared: other processes write to it.
         let fm = FileManager.default
-        let roots = [fm.currentDirectoryPath, NSTemporaryDirectory()]
-        func listing() -> [[String]] {
-            roots.map { ((try? fm.contentsOfDirectory(atPath: $0)) ?? []).sorted() }
+        func listing() -> [String] {
+            ((try? fm.contentsOfDirectory(atPath: fm.currentDirectoryPath)) ?? []).sorted()
         }
         let before = listing()
 

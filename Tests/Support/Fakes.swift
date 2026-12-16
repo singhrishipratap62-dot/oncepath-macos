@@ -230,7 +230,8 @@ public final class Suspension<Value: Sendable>: Sendable {
         return resume(seq: entry.seq, returning: value)
     }
 
-    /// Returns once at least `count` callers are parked. No polling and no timeout.
+    /// Returns once at least `count` callers are parked. No polling and no timeout: it waits
+    /// forever if that many callers never arrive.
     public func untilParked(_ count: Int) async {
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             let ready = state.withLock { (s: inout State) -> Bool in
@@ -332,7 +333,8 @@ public final class ManualClock: RunClock {
     }
 
     /// Moves time forward and wakes every sleeper whose deadline has passed, earliest deadline
-    /// first. Returns how many were woken.
+    /// first. Returns how many were woken. The wake-ups are issued in deadline order, but the order
+    /// in which the woken tasks then run is up to the scheduler.
     @discardableResult
     public func advance(byMs delta: UInt64) -> Int {
         let now = time.withLock { (t: inout Time) -> UInt64 in
@@ -363,7 +365,8 @@ public final class ManualClock: RunClock {
     public var sleeperCount: Int { sleepers.parkedCount }
     public var pendingDeadlines: [UInt64] { sleepers.parked.map(\.info).sorted() }
 
-    /// Returns once at least `count` sleepers are parked.
+    /// Returns once at least `count` sleepers are parked. It waits forever if that many sleepers
+    /// never arrive.
     public func untilSleeping(_ count: Int) async {
         await sleepers.untilParked(count)
     }
@@ -466,13 +469,15 @@ public final class FakeOCR: OCR {
     }
 }
 
-/// Unavailable until a test plans a proposal.
+/// Unavailable until a test plans a proposal: `capabilities()` reports `.unavailable(.unavailable)`
+/// by default and `propose` fails `.unavailable` until an outcome is planned. Call
+/// `setAvailability(.available)` to report availability.
 public final class FakePlanner: Planner {
     public let log: DispatchLog
     private let current: Mutex<Availability>
     public let proposals = Responder<Proposal, PlannerError>(interrupted: .cancelled)
 
-    public init(availability: Availability = .available, log: DispatchLog = DispatchLog()) {
+    public init(availability: Availability = .unavailable(.unavailable), log: DispatchLog = DispatchLog()) {
         self.current = Mutex(availability)
         self.log = log
     }
