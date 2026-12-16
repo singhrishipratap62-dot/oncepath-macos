@@ -6,7 +6,10 @@ Use [the reusable prompt and session procedure](../SESSION.md). The agent detect
 
 For OpenBot, use [the isolated setup](../OPENBOT.md). Canonical main and staging inbox have different histories. No automatic synchronization or merge. Only a verified, explicitly dispatched task may be claimed in staging. The trusted Mac handles [import and review](../docs/development/staging.md).
 
-1. Fetch the private remote, compare main, check the milestone and run `make check`, `make next`. Inspect the board and check founder instructions. The founder approved A01–A10 and G01 for the next coding session. No product work was performed in the approval session.
-2. Use the active model's tier. Use the verified remote task branch to reserve ordinary work and keep handoffs on the branch. Only the integrator edits shared state. Use [A01](../planning/tasks/cards/A01.md) and [A02](../planning/tasks/cards/A02.md) first. [A03](../planning/tasks/cards/A03.md) can start independently. Use the selected card’s instructions. Keep G01 as a real feasibility review.
-3. Review [risks](KNOWN_ISSUES.md), especially one-window scope, Keychain continuity, model readiness and two-machine access. The Swift Testing wrapper passed an isolated generated-package check. No app or live capture was used.
-4. Require [independent PR review](../docs/development/review.md). Update this file at integration with actual commit, tests, limitations and next authorized ID. A future milestone needs its own tag. Do not infer approval for launch, external messages, spending, remote models or additional data access.
+## Current checkpoint
+
+[A01](tasks/A01.md) merged at `8cba3d761983c06768acb9270435d60b6d7aa810` after independent review on PR #1. Verified on private main. Planning checks passed 23 tests, clean Swift builds passed and all three smoke tests ran. No app behavior, permission or live hardware probe was tested.
+
+1. Recheck PR #3 (A03) on the new base. Reproduce the denial coverage and regressions before integration.
+2. Leave PR #2 (A02) with its original Gemini 4 Hydrogen author for the [open findings](KNOWN_ISSUES.md). Review the revised head before A10.
+3. Reserve A04 (Tier 1) or A05 (Tier 2) from live main. A06 requires merged A04. A07 and A08 still require A05 and their separate test approvals. Only Sprint 1 is authorized.

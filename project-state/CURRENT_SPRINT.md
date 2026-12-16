@@ -1,10 +1,10 @@
 # Sprint 1 • build and feasibility
 
-The founder approved **A01–A10 and G01** for the next coding session. No card was claimed during setup. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
+The founder approved **A01–A10 and G01** only. A01 merged at `8cba3d761983c06768acb9270435d60b6d7aa810`. A04 (Tier 1) and A05 (Tier 2) can be reserved after live checks. Check live branches and PRs before every session. A07 needs the founder to operate the chooser on an isolated Mac. A08 needs eligible offline hardware and an authorized synthetic test. G01 requires actual evidence and founder review of any unsupported findings. Do not infer permission for live access, external messages, payment or a subsequent sprint.
 
 ## Remote work
 
-No card is dispatched by the staging setup. Assign eligible portable work on the trusted Mac using [the staging procedure](../docs/development/staging.md). A02 and A03 remain available subject to current reservations. OpenBot cannot self-assign from the general board.
+No card is dispatched by the staging setup. Assign eligible portable work on the trusted Mac using [the staging procedure](../docs/development/staging.md). A02 remains with the original Gemini 4 Hydrogen author on PR #2. A03 is reserved on PR #3 pending fresh combined review. OpenBot cannot self-assign from the general board.
 
 ## Balanced sequence
 

@@ -1,6 +1,6 @@
 # Completed checkpoints
 
-Only planning work is complete. All implementation, release and live benchmark results remain open. See `git log --graph --oneline --all` and the annotated private planning milestone for the complete chain.
+Sprint 1 integrations follow the planning history below. Release and live benchmarks remain open. See `git log --graph --oneline --all` and the annotated private planning milestone for the complete chain.
 
 | Revision | Evidence |
 |---|---|
@@ -28,3 +28,7 @@ Only planning work is complete. All implementation, release and live benchmark r
 - f311f01 added the private staging isolation checks, tested separate snapshot history and kept the worker queue unassigned. Actions were disabled on the new staging repository. Oracle credential verification is still outstanding.
 
 Future completions require the task ID, merged SHA, actual checks and the corresponding handoff. A row in this log is never a substitute for a tested checkout.
+
+## Sprint 1
+
+- [A01](tasks/A01.md) • [PR #1](https://github.com/singhrishipratap62-dot/oncepath-macos/pull/1) merged and verified at `8cba3d761983c06768acb9270435d60b6d7aa810`. Independent approval for base `d11dca25c50a08790c0cfe184dc816160ab937f3` and head equal to candidate. On macOS 26.4 arm64 with Python 3.15.2 and Swift 6.3, isolated `make check` passed 23 tests, clean `swift build` and product-only rebuild passed, and `scripts/swift-test.sh` discovered and passed 3/3 smoke tests. Core has no dependencies. The executable build excludes TestSupport. Earlier sandbox failures remain in the handoff.
