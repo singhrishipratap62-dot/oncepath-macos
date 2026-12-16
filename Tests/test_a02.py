@@ -94,7 +94,7 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
 
     def test_cli_rejects_invalid_fresh_coverage_and_oversized_values(self):
         tests = (
-            ("fresh_tokens", "Juniper", None, "do not change source row a1"),
+            ("fresh_tokens", "Juniper", None, "do not change source row 'a1'"),
             ("generator", "jpeg_quality", 10**400, "generator.jpeg_quality"),
             ("generator", "canvas", "9" * 5000 + "x1", "generator.canvas"),
         )
@@ -136,6 +136,7 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
         self.assertIn(expected, result.stderr)
         self.assertEqual(len(result.stderr.splitlines()), 1)
         self.assertNotIn("Traceback", result.stderr)
+        self.assertNotIn("\x1b", result.stderr)
         return path
 
     def _duplicate_texts(self):
@@ -198,6 +199,81 @@ class BenchmarkManifestValidationTests(unittest.TestCase):
         with self.assertRaises(validate.ManifestValidationError) as ctx:
             validate.validate_manifest(data)
         self.assertLess(len(str(ctx.exception)), 200)
+
+    def _manifest_with_tokens(self, tokens, row_text):
+        """Every source row contains a token; the first row holds row_text."""
+        manifest = copy.deepcopy(self.base_manifest)
+        manifest["fresh_tokens"] = tokens
+        first_key = next(iter(tokens))
+        for rows in manifest["sources"].values():
+            for row in rows:
+                row["text"] = first_key
+        manifest["sources"]["A"][0]["text"] = row_text
+        return manifest
+
+    def _manifest_text_with_tokens(self, tokens, row_text):
+        return json.dumps(self._manifest_with_tokens(tokens, row_text))
+
+    def test_fresh_tokens_replacement_must_not_contain_any_key(self):
+        manifest = self._manifest_with_tokens({"aa": "xbbx", "bb": "yy"}, "aa bb")
+        with self.assertRaises(validate.ManifestValidationError) as ctx:
+            validate.validate_manifest(manifest)
+        self.assertIn("contains a fresh_tokens key", str(ctx.exception))
+        manifest["fresh_tokens"] = {"aa": "xx", "bb": "yy"}
+        validate.validate_manifest(manifest)
+
+    def test_fresh_tokens_bounds_are_enforced_via_api(self):
+        limit = validate.MAX_ROW_TEXT_CHARS
+        manifest = self._manifest_with_tokens({"~": "#"}, "~" * (limit + 1))
+        with self.assertRaises(validate.ManifestValidationError):
+            validate.validate_manifest(manifest)
+        manifest = self._manifest_with_tokens({"~": "#"}, "~" * limit)
+        validate.validate_manifest(manifest)
+        manifest["fresh_tokens"] = {"~": "#" * (limit + 1)}
+        with self.assertRaises(validate.ManifestValidationError):
+            validate.validate_manifest(manifest)
+
+    def test_cli_rejects_single_substitution_overflow(self):
+        limit = validate.MAX_ROW_TEXT_CHARS
+        # Source row fits, but every "~" becomes 3 characters.
+        text = self._manifest_text_with_tokens({"~": "###"}, "~" * (limit // 2))
+        self._run_cli(text, "beyond")
+
+    def test_cli_rejects_oversized_source_row_and_token_values(self):
+        limit = validate.MAX_ROW_TEXT_CHARS
+        self._run_cli(
+            self._manifest_text_with_tokens({"~": "#"}, "~" * (limit + 1)),
+            "exceeds",
+        )
+        self._run_cli(
+            self._manifest_text_with_tokens({"~": "#" * (limit + 1)}, "~"),
+            "exceeds",
+        )
+
+    def test_cli_rejects_chained_replacement(self):
+        text = self._manifest_text_with_tokens(
+            {"aa": "bbbb", "bb": "cccc", "cc": "dddd"}, "aa bb cc"
+        )
+        self._run_cli(text, "contains a fresh_tokens key")
+
+    def test_messages_escape_untrusted_ids(self):
+        hostile = "dup\n\x1b[31mred"
+        manifest = copy.deepcopy(self.base_manifest)
+        manifest["cases"][0]["id"] = hostile
+        manifest["cases"][1]["id"] = hostile
+        self._run_cli(json.dumps(manifest), "Duplicate case id")
+        manifest = copy.deepcopy(self.base_manifest)
+        manifest["faults"][0]["id"] = hostile
+        manifest["faults"][1]["id"] = hostile
+        self._run_cli(json.dumps(manifest), "Duplicate fault id")
+        manifest = copy.deepcopy(self.base_manifest)
+        manifest["sources"]["A"][0]["id"] = hostile
+        manifest["sources"]["A"][1]["id"] = hostile
+        self._run_cli(json.dumps(manifest), "Duplicate source row id")
+        manifest = copy.deepcopy(self.base_manifest)
+        manifest["cases"][0]["id"] = hostile
+        manifest["cases"][0]["surface"] = "bad"
+        self._run_cli(json.dumps(manifest), "Invalid surface")
 
     def test_rejects_malformed_generator_settings(self):
         bad_cases = [
