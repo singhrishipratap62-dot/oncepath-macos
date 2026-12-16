@@ -8,6 +8,10 @@ The founder approved the narrow MVP direction, Balanced schedule and Apache-2.0 
 
 Oncepath learns a reviewable desktop procedure from a verified run. P0 handles project images or a single supported window, local evidence review, a new confirmed text document, optional Finder reveal, supervised replay and scoped preferences. Read [PRD](docs/product/PRD.md) and the assigned card in [tasks](planning/tasks/README.md). The [contracts](docs/architecture/contracts.md) are shared. For execution read [system](docs/architecture/system.md), for memory [learning](docs/architecture/learning.md), for models [providers](docs/architecture/providers.md). Consult the [threat model](docs/security/threat-model.md) before every effect. Read only relevant cards and predecessor records.
 
+## Model-based sessions
+
+Follow [SESSION.md](SESSION.md) for automatic selection, claims, integration and model handoff. A solo session may act as integrator for coordination in a separate step from its card branch. The assigned tier, independent review and external test requirements still apply.
+
 ## Protocol for one card
 
 1. Inspect status and Git state. Resolve conflicts with the integrator. Verify authenticated identity, repository privacy, origin and base. Fetch first. Never edit another agent's work. Use the branch and ownership list on the card. Every parallel agent needs its own checkout and branch. One integrator owns main, board, shared summaries, schema changes and generated planning files.

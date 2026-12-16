@@ -2,6 +2,8 @@
 
 The workspace began empty. A private recoverable repository was created after verifying the owner. The [index](../README.md) explains every artifact. The [decision record](../docs/decisions/README.md) captures why the proposed product starts with one local job. Treat the target as a hypothesis until real user and hardware evidence exists.
 
+Use [the reusable prompt and session procedure](../SESSION.md). Supply only the current model name. Run the selector again after each verified integration.
+
 1. Fetch the private remote, compare main, check the milestone and run `make check`, `make next`. Inspect the board and check founder instructions. The founder approved A01–A10 and G01 for the next coding session. No product work was performed in the approval session.
 2. Use the active model's tier. Record the current owner and branch before work, then issue only independent cards. Use [A01](../planning/tasks/cards/A01.md) and [A02](../planning/tasks/cards/A02.md) first. [A03](../planning/tasks/cards/A03.md) can start independently. Use the selected card’s instructions. Keep G01 as a real feasibility review.
 3. Review [risks](KNOWN_ISSUES.md), especially one-window scope, Keychain continuity, model readiness and two-machine access. The Swift Testing wrapper passed an isolated generated-package check. No app or live capture was used.

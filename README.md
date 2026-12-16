@@ -14,6 +14,8 @@ Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the
 
 ## Start here
 
+[Copy the reusable coding prompt](SESSION.md) and replace only the model name. The session selects authorized work from the current board.
+
 1. Read [AGENTS.md](AGENTS.md), [current sprint](project-state/CURRENT_SPRINT.md) and [known issues](project-state/KNOWN_ISSUES.md).
 2. Run `make check` and `make next` with Git, make and Python 3.9+. These check planning artifacts and display the board. There is no product build target yet.
 3. Sprint 1 only is approved for the next coding session. The first Tier 2 cards are [A01](planning/tasks/cards/A01.md) and [A02](planning/tasks/cards/A02.md). [A03](planning/tasks/cards/A03.md) is independent and available to Tier 1. Every card contains its own prompt.

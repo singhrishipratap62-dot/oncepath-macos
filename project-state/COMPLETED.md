@@ -16,4 +16,9 @@ Only planning work is complete. All implementation, release and live benchmark r
 | ac743bd | Integrated the operating guide, board, quality checks and private manual CI. |
 | blueprint-v1 | Final planning controls, recovery, navigation, maintenance and verification. Resolve with `git rev-parse blueprint-v1^{}`. |
 
+## Sprint authorization and session setup
+
+- dce0bd9 recorded approval of Sprint 1 only, with all 11 cards unassigned.
+- 6e677e7 added read-only model routing and tests for tier handoffs, gating, conflicts and scope exhaustion. These are planning changes. No implementation card was claimed.
+
 Future completions require the task ID, merged SHA, actual checks and the corresponding handoff. A row in this log is never a substitute for a tested checkout.
