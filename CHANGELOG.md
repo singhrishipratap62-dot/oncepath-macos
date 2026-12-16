@@ -7,3 +7,4 @@
 - Compiled 166 task cards, model recommendations, a dependency graph and three schedules. Added state, CI and recovery procedures.
 - Founder approved Sprint 1 for a subsequent coding session. No product work has started.
 - Added the reusable session prompt and a read-only model selector for authorized tasks, handoffs and external prerequisites.
+- Added no-input session discovery, capability-based model assessment, cross-host task reservations, private pull request preflight, Oracle worker onboarding and independent feasibility review.

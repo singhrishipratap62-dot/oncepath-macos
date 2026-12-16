@@ -4,4 +4,4 @@
 
 The project has a proposed specification, 78 MVP cards, 88 post-MVP cards and six integration gates. Planning checks validate the repository, never an app. [Current sprint](CURRENT_SPRINT.md) has the approved scope. [Board](board.json) governs assignments. [Completed](COMPLETED.md) lists evidence, [handoff](HANDOFF.md) is the next-session entry and [issues](KNOWN_ISSUES.md) records unresolved risks.
 
-Start with [the founder brief](../README.md). Only A01–A10 and G01 are authorized. The integrator must record ownership before edits. Later sprints require a further decision. No outside distribution or new spending follows from scope approval.
+Start with [the founder brief](../README.md). Only A01–A10 and G01 are authorized. Ordinary workers must obtain a verified branch reservation before edits. Exclusive tasks and transfers require the integrator's explicit assignment. See [remote setup](../OPENBOT.md) and [review](../docs/development/review.md). Later sprints require a further decision. No outside distribution or new spending follows from scope approval.

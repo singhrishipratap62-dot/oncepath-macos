@@ -21,3 +21,9 @@ Prefer small exact-scope records over text recall or embeddings. Short sanitized
 ## D5 • Launch economics and quality
 
 Prefer Apache-2.0 and a free source beta. A polished notarized distribution requires a funded membership or applicable exemption. Confirm branding, rights and release separately. Seven to fourteen active days may produce a guided private demonstration. Multi-Mac validation, permission continuity, usability tests and measured reliability determine beta readiness. A highly edited demo cannot substitute for these checks. The planning system estimates engineering work, not the date of external approvals.
+
+## D6 • Coordinate remote coding sessions through GitHub
+
+16 December 2026. The founder requested model detection, multiple simultaneous clients and mobile work through an Oracle agent. The integrator keeps approval and completion on private main. One verified task branch reserves each ordinary card. This avoids competing board edits or dependence on an online laptop. A separate reviewer checks feasibility, compatibility and the exact combined revision before integration. Missing Mac checks stay on hold. Model choice follows evidence and the actual executor across providers. The two-lane estimate remains the baseline, with independent parallel claims permitted where the dependency graph allows.
+
+The integrator owns the [operating procedure](../development/operations.md). Branch reservations and reviews coordinate cooperative agents. They cannot contain a malicious writer on unprotected main. The [access review](../development/review.md) describes safer deployment options. Validate with two isolated clones claiming the same task, different tasks progressing together, out-of-scope PR rejection and clean recovery. Revisit on changes to host metadata, access, GitHub rules or work distribution.

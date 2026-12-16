@@ -11,6 +11,7 @@ Open the project root or attach the verified private repository. Use the same [s
 | [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | [GEMINI.md](../../GEMINI.md) uses a [relative import](https://geminicli.com/docs/reference/memport/). Check the executing model after [routing or fallback](https://geminicli.com/docs/cli/model-routing/). |
 | [Google Antigravity](https://antigravity.google/docs/rules/) | Recognizes workspace AGENTS.md and GEMINI.md. [Orchestrator](https://antigravity.google/docs/models/) can pair a planner with a different executor. Identify the model doing the work. |
 | [Hermes](https://hermesagent.com/docs/user-guide/features/context-files) | Project context can come from .hermes.md or AGENTS.override.md ahead of AGENTS.md. Verify the working directory and follow the shared guide explicitly if needed. |
+| OpenBot and OpenBoard | Start at [Oracle worker instructions](../../OPENBOT.md) in the repository root. Verify the actual host and current coding executor. |
 | Other clients | Open the two shared files directly. Use the current session's available tools. A shell, GitHub CLI and host model status may each be unavailable. |
 
 ## Safe fallback

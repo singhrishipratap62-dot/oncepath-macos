@@ -4,6 +4,8 @@ All entries remain open unless marked resolved. P0 concerns block a claim of rea
 
 | Risk | Likelihood / impact | Trigger and mitigation | Owner |
 |---|---|---|---|
+| Unprotected private main | High impact / access dependent | Branch discipline cannot enforce isolation. Keep untrusted server access read-only. Review credential scope, branch protection and independent review before giving direct write access. | Founder |
+| Unresolved session model | Medium / medium | Check current-turn metadata. Ask only for an unresolved label. With insufficient evidence assign no work. | Integrator |
 | Picker returns unverified scope or requires excessive grant | Medium / high | Confirm signed owner, singular filter, denial and revocation. Stop the live path on any uncertainty. Scope change needs founder approval. | G01 |
 | Local model unavailable, misinterprets tasks or changes across OS | High / high | Check eligibility, English, offline model and rules separately. Freeze fixtures and requalify after OS changes. | G01, G03 |
 | Ad hoc rebuild loses Keychain access or TCC continuity | High / high | Rehearse rebuild and key loss. Keep protected state closed and recover explicitly. | G02, V11 |

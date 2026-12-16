@@ -14,10 +14,10 @@ Start with English and Apple Silicon macOS 26+. Native Swift, Vision OCR and the
 
 ## Start here
 
-[Copy the reusable coding prompt](SESSION.md) and paste it unchanged. The agent identifies its current model, checks its capabilities and selects authorized work from the live board.
+[Copy the reusable coding prompt](SESSION.md) and paste it unchanged. [Oracle and OpenBot setup](OPENBOT.md) · [Client instructions](docs/development/clients.md) · [PR review](docs/development/review.md). The agent identifies its current model, checks its capabilities and selects authorized work from the live board.
 
 1. Read [AGENTS.md](AGENTS.md), [current sprint](project-state/CURRENT_SPRINT.md) and [known issues](project-state/KNOWN_ISSUES.md).
-2. Run `make check` and `make next` with Git, make and Python 3.9+. These check planning artifacts and display the board. There is no product build target yet.
+2. Run `make check` and `make next` with Git, make and Python 3.9+. These check planning artifacts and display the local board. Use `python3 scripts/route.py --live` on fresh main for remote reservations. There is no product build target yet.
 3. Sprint 1 only is approved for the next coding session. The first Tier 2 cards are [A01](planning/tasks/cards/A01.md) and [A02](planning/tasks/cards/A02.md). [A03](planning/tasks/cards/A03.md) is independent and available to Tier 1. Every card contains its own prompt.
 
 ## Master index

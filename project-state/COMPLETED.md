@@ -21,4 +21,8 @@ Only planning work is complete. All implementation, release and live benchmark r
 - dce0bd9 recorded approval of Sprint 1 only, with all 11 cards unassigned.
 - 6e677e7 added read-only model routing and tests for tier handoffs, gating, conflicts and scope exhaustion. These are planning changes. No implementation card was claimed.
 
+- 35706df added current-executor identification and capability-based allocation across providers.
+- 6bde1f0 integrated client entry points and independent PR review guidance.
+- 5679103 added platform filters, live branch reservations and review preflight. Local disposable Git tests exercised competing clones and out-of-scope rejection. No real product task was claimed.
+
 Future completions require the task ID, merged SHA, actual checks and the corresponding handoff. A row in this log is never a substitute for a tested checkout.
